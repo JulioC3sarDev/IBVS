@@ -399,3 +399,11 @@ A pedido, voltaram os raios que giram devagar atrás do sol da home e os dois an
 ## Moderno e minimalista (seção 11ag do CSS)
 
 A pedido ("mescla de modernidade e minimalismo no site todo"): títulos com tracking negativo e `text-wrap: balance`, linhas curtas, raio único de 16px nos cartões, sombras só no cabeçalho, botões com a mesma altura, foco visível em grafite. Cartões de ministério com fio neutro (laranja só ao apontar), no lugar das cores soltas de cada um. Ministérios com tema próprio (Imersão, Arca, Lumi) mantêm a paleta dentro das próprias páginas.
+
+## Celular: áreas de toque (seção 11ah do CSS)
+
+Auditoria em 390px nas 16 páginas: nenhuma rolagem lateral, mas links de texto tinham 18 a 28px de altura. Agora links do rodapé, "Ver no Instagram", "Todos os ministérios", contatos, filtros e campos têm no mínimo 44px de área de toque (campos com fonte de 16px, para o iPhone não dar zoom).
+
+## Rodapé só na home
+
+A pedido, o rodapé existe **somente em `index.html`**; as demais páginas terminam no conteúdo. A frase da abertura da home agora é "Jesus é a porta e espera você entrar." (sem o "só"). Atenção: o crédito da NVI e o link "Área do membro" moravam no rodapé; fora da home, o acesso à área é o botão "Entrar" do menu.

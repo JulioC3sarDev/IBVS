@@ -2443,3 +2443,22 @@ p, li { text-wrap: pretty; }
 
 /* foco visível e sóbrio */
 :focus-visible { outline: 2px solid var(--grafite); outline-offset: 3px; border-radius: 4px; }
+
+/* ==========================================================================
+   11ah. Celular: áreas de toque de pelo menos 44px
+   Links de texto (rodapé, "Ver no Instagram", "Todos os ministérios", contatos)
+   tinham 18 a 28px de altura e filtros 36px. O texto não muda de tamanho; só a
+   área tocável cresce.
+   ========================================================================== */
+@media (max-width: 760px), (pointer: coarse) {
+  .rodape__links { gap: 0 var(--e3); }
+  .rodape__links a, .vinculo, .voltar , .dados a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .filtro, .abas button, .abas a, .area-abas a, .area-link { min-height: 44px; }
+  .filtro { display: inline-flex; align-items: center; }
+  .menu a { min-height: 44px; }
+  .campo input, .campo select, .campo textarea { min-height: 3rem; font-size: 1rem; } /* 16px: o iPhone não dá zoom ao tocar */
+  .insta__tag { font-size: .8125rem; }
+  .dados li { align-items: center; }
+}
