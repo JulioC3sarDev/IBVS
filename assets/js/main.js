@@ -42,24 +42,23 @@
 
       // Quando a porta termina de crescer e cobre a tela, a vinheta some e
       // deixa o site aparecer. O setTimeout é a rede de segurança.
-      var porta = vinheta.querySelector(".vinheta__porta");
-      if (porta) porta.addEventListener("animationend", function (e) { if (e.target === porta) encerrar(); });
-      setTimeout(encerrar, 7400);
+      var nome = vinheta.querySelector(".vinheta__nome");
+      if (nome) nome.addEventListener("animationend", function () { setTimeout(encerrar, 500); });
+      setTimeout(encerrar, 3200);
     }
   }
 
 
-  /* ---- Movimento: aparecer ao rolar, barra de leitura, cabeçalho, inclinação ---- */
+  /* ---- Movimento: barra de leitura, cabeçalho, inclinação ---- */
   document.documentElement.classList.add("js");
   var reduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Barra de leitura, cabeçalho que ganha corpo e rolagem do sol (paralaxe)
+  // Barra de leitura, cabeçalho que ganha corpo e 
   var barra = document.createElement("div");
   barra.className = "progresso";
   barra.setAttribute("aria-hidden", "true");
   document.body.appendChild(barra);
   var topo = document.querySelector(".topo");
-  var alvorada = document.querySelector(".alvorada");
   var agendado = false;
   var atualizarRolagem = function () {
     agendado = false;
@@ -67,46 +66,11 @@
     var total = document.documentElement.scrollHeight - window.innerHeight;
     barra.style.setProperty("--prog", total > 0 ? Math.min(1, y / total).toFixed(4) : 0);
     if (topo) topo.classList.toggle("topo--rolou", y > 24);
-    if (alvorada && !reduzido && y < window.innerHeight * 1.5) alvorada.style.setProperty("--rolagem", y);
   };
   window.addEventListener("scroll", function () {
     if (!agendado) { agendado = true; requestAnimationFrame(atualizarRolagem); }
   }, { passive: true });
   atualizarRolagem();
-
-  // Aparecer ao rolar: cada grupo de irmãos entra em cascata
-  var grupos = [
-    ".faixa h2", ".faixa--titulo h1", ".abertura-do-titulo", ".abertura-claro",
-    ".encontro", ".bento > *", ".redes > *", ".lista-arco > li", ".evento",
-    ".citacao", ".faixa .acoes", ".formulario", ".cartao", ".dados", ".mapa",
-    ".jesus__item", ".jesus__cruz", ".jesus__versiculo", ".m-info > *", ".vizinhos > *", ".m-versiculo blockquote", ".abertura-claro"
-  ];
-  if (!reduzido && "IntersectionObserver" in window) {
-    var observador = new IntersectionObserver(function (itens) {
-      itens.forEach(function (item) {
-        if (!item.isIntersecting) return;
-        var el = item.target;
-        observador.unobserve(el);
-        el.classList.add("revela--visivel");
-        // depois que entra, o elemento volta ao estilo normal (o hover não herda o atraso)
-        var atraso = (parseInt(el.style.getPropertyValue("--i"), 10) || 0) * 85;
-        setTimeout(function () { el.classList.remove("revela", "revela--visivel", "revela--titulo"); }, 1300 + atraso);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-
-    var visto = new Set();
-    grupos.forEach(function (seletor) {
-      Array.prototype.forEach.call(document.querySelectorAll("main " + seletor), function (el) {
-        if (visto.has(el) || el.closest(".alvorada, .proximo, .palco")) return;
-        visto.add(el);
-        var irmaos = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (x) { return x.matches(seletor.split(" ").pop()); }) : [el];
-        el.style.setProperty("--i", Math.min(irmaos.indexOf(el), 6));
-        el.classList.add("revela");
-        if (/h1|h2|abertura/.test(seletor)) el.classList.add("revela--titulo");
-        observador.observe(el);
-      });
-    });
-  }
 
   // Inclinação 3D dos cartões, só com mouse
   if (!reduzido && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -222,8 +186,8 @@
           novo.classList.remove("painel--entra");
           palco.style.height = "";
           trocando = false;
-        }, 620);
-      }, 200);
+        }, 560);
+      }, 140);
     };
     Array.prototype.forEach.call(abas, function (aba, i) {
       aba.addEventListener("click", function () {
@@ -498,7 +462,7 @@
     });
   });
   /* Vídeos do YouTube: o player só carrega ao tocar (poupa dados) */
-  document.querySelectorAll('.video__tocar').forEach(function (b) {
+  function ligarVideo(b) {
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
@@ -508,6 +472,106 @@
       f.className = 'video__quadro';
       b.replaceWith(f);
       f.focus();
+    });
+  }
+  document.querySelectorAll('.video__tocar').forEach(ligarVideo);
+
+  /* Monta um cartão de vídeo a partir de um item de dados/videos.json */
+  function montarVideo(v) {
+    var art = document.createElement('article');
+    art.className = 'video';
+    var b = document.createElement('button');
+    b.className = 'video__tocar';
+    b.type = 'button';
+    b.setAttribute('data-yt', v.id);
+    b.setAttribute('data-titulo', v.titulo);
+    b.setAttribute('aria-label', 'Assistir: ' + v.titulo);
+    var img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+    img.width = 480; img.height = 360; img.loading = 'lazy'; img.alt = '';
+    var play = document.createElement('span');
+    play.className = 'video__play';
+    play.setAttribute('aria-hidden', 'true');
+    b.appendChild(img); b.appendChild(play);
+    ligarVideo(b);
+    var h = document.createElement('h3'); h.textContent = v.titulo;
+    var p = document.createElement('p'); p.textContent = v.texto;
+    art.appendChild(b); art.appendChild(h); art.appendChild(p);
+    return art;
+  }
+
+  /* Vídeos: lê dados/videos.json. Na home (data-rodizio) mostra N e troca a cada visita;
+     em assista.html (data-todos) mostra todos, com filtro e "ver mais". Se falhar, fica o HTML. */
+  var blocoVideos = document.querySelector('.videos[data-rodizio], .videos[data-todos]');
+  if (blocoVideos && window.fetch) {
+    var rVid = (document.querySelector('script[src$="main.js"]').getAttribute('src') || '').replace('assets/js/main.js', '');
+    fetch(rVid + 'dados/videos.json', { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var lista = (d.itens || []).filter(function (v) { return v.id && v.titulo; });
+        if (lista.length < 3) return;
+        if (blocoVideos.hasAttribute('data-rodizio')) {
+          var n = parseInt(blocoVideos.getAttribute('data-rodizio'), 10) || 3;
+          var ini = 0;
+          try {
+            ini = parseInt(localStorage.getItem('ibvs-video-ini') || '0', 10) % lista.length;
+            localStorage.setItem('ibvs-video-ini', String((ini + n) % lista.length));
+          } catch (e) {}
+          var escolhidos = [];
+          for (var i = 0; i < n; i++) escolhidos.push(lista[(ini + i) % lista.length]);
+          blocoVideos.textContent = '';
+          escolhidos.forEach(function (v) { blocoVideos.appendChild(montarVideo(v)); });
+          return;
+        }
+        var filtros = document.querySelector('.filtros');
+        var mais = document.querySelector('[data-mais]');
+        var tag = 'Todas', limite = 9;
+        function desenhar(apartir) {
+          var vis = lista.filter(function (v) { return tag === 'Todas' || v.tag === tag; });
+          blocoVideos.textContent = '';
+          vis.slice(0, limite).forEach(function (v, i) {
+            var el = montarVideo(v);
+            // só entram com animação os cartões novos (filtro: todos; "ver mais": os acrescentados)
+            if (apartir !== null && i >= (apartir || 0)) { el.classList.add('video--entra'); el.style.setProperty('--i', Math.min(i - (apartir || 0), 8)); }
+            blocoVideos.appendChild(el);
+          });
+          if (mais) mais.hidden = vis.length <= limite;
+        }
+        if (filtros) {
+          var tags = ['Todas'];
+          lista.forEach(function (v) { if (v.tag && tags.indexOf(v.tag) < 0) tags.push(v.tag); });
+          tags.forEach(function (t) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'filtro'; b.textContent = t;
+            b.setAttribute('aria-pressed', t === tag ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              tag = t; limite = 9;
+              filtros.querySelectorAll('.filtro').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+              desenhar();
+            });
+            filtros.appendChild(b);
+          });
+          filtros.hidden = false;
+        }
+        if (mais) mais.addEventListener('click', function () { var ant = limite; limite += 9; desenhar(ant); });
+        desenhar(null);
+      })
+      .catch(function () {});
+  }
+
+  /* Reels do Instagram: o player oficial só carrega ao tocar (ele traz scripts e cookies do Instagram) */
+  document.querySelectorAll('.insta__tocar').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cam = (b.getAttribute('data-ig') || '').replace(/^[^/]+\//, '');
+      if (!/^(reel|p)\/[\w-]+$/.test(cam)) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.instagram.com/' + cam + '/embed';
+      f.title = b.getAttribute('data-titulo');
+      f.setAttribute('allowtransparency', 'true');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.className = 'insta__quadro';
+      b.replaceWith(f);
     });
   });
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15142A">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -43,11 +43,12 @@
           <li><a href="index.html">Início</a></li>
           <li><a href="ministerios.html">Ministérios</a></li>
           <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="assista.html">Assista</a></li>
           <li><a href="oracao.html">Oração</a></li>
           <li><a href="contribua.html">Contribua</a></li>
           <li><a href="contato.html">Contato</a></li>
           <li><a href="sobre.html">Sobre</a></li>
-          <li><a class="menu__cta" href="index.html#primeira-vez">Sou novo aqui</a></li>
+          <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
             <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
             <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
@@ -62,21 +63,21 @@
   <section class="faixa faixa--noite faixa--titulo">
     <div class="interno">
       <h1>Contribua</h1>
-      <p class="abertura-do-titulo">O que entra sustenta os ministérios, a ação social no bairro e a manutenção da casa.</p>
+      <p class="abertura-do-titulo">Sustenta os ministérios, o bairro e a casa.</p>
     </div>
   </section>
 
   <section class="faixa faixa--pedra">
-    <div class="interno duas-colunas">
-      <div>
+    <div class="interno quadros">
+      <div class="quadro quadro--sol quadro--pix">
         <h2>PIX</h2>
         <p class="pix__chave">31.366.714/0001-41</p>
         <button class="acao acao--sol" type="button" data-copiar="31366714000141">Copiar a chave</button>
-        <p class="campo__dica" style="margin-top:1.25rem">A chave é o CNPJ. Titular: Igreja Batista Vale do Senhor.</p>
+        <p class="campo__dica">A chave é o CNPJ. Titular: Igreja Batista Vale do Senhor.</p>
         <!-- Se tiver QR Code, salve em assets/img/qrcode-pix.png e descomente:
         <img src="assets/img/qrcode-pix.png" alt="QR Code do PIX" style="width:220px;margin-top:1.5rem"> -->
       </div>
-      <div>
+      <div class="quadro">
         <h2>Transferência</h2>
         <ul class="dados">
           <li><b>Banco</b> <span>Itaú (341)</span></li>
@@ -98,41 +99,20 @@
 </main>
 
 <footer class="rodape">
-  <div class="interno">
-    <div class="rodape__grade">
-      <div class="rodape__marca">
-        <svg class="marca marca--rodape" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
-        <p><b>Igreja Batista Vale do Senhor</b><br>
-        Dois Unidos, Recife &mdash; Pernambuco</p>
-      </div>
-      <div>
-        <h4>Onde fica</h4>
-        <p>Rua Compositor Raul Valença, 73<br>
-        Dois Unidos, Recife/PE<br>
-        CEP 52160-295</p>
-      </div>
-      <div>
-        <h4>Encontros</h4>
-        <ul>
-          <li>Domingo, celebração &mdash; 10h30 e 18h30</li>
-          <li>Terça, círculo de oração &mdash; 14h</li>
-          <li>Quarta, edificação &mdash; 19h30</li>
-          <li>Sábado, consagração &mdash; 06h; redes &mdash; 19h30</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Fale com a gente</h4>
-        <ul>
-          <li><a href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Grupo no WhatsApp</a></li>
-          <li><a href="mailto:contato@ibvs.com.br">contato@ibvs.com.br</a></li>
-          <li><a href="https://www.instagram.com/ibvsoficial">Instagram</a></li>
-          <li><a href="https://youtube.com/@ibvs-igrejabatistavaledose6900">YouTube</a></li>
-        </ul>
-      </div>
+  <div class="interno rodape__simples">
+    <div class="rodape__marca">
+      <svg class="marca marca--rodape" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
+      <p><b>Igreja Batista Vale do Senhor</b><br>
+      Rua Compositor Raul Valença, 73 &middot; Dois Unidos, Recife/PE</p>
     </div>
-    <p class="rodape__versiculo"><i class="icone icone--cruz" aria-hidden="true"></i>&ldquo;Eu sou a porta; se alguém entrar por mim, salvar-se-á, e entrará, e sairá, e achará pastagens.&rdquo;<small>João 10:9</small></p>
-    <p class="rodape__nome" aria-hidden="true">IBVS</p>
-    <p class="rodape__base">&copy; <span data-ano>2026</span> Igreja Batista Vale do Senhor.</p>
+    <ul class="rodape__links">
+      <li><a href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/ibvsoficial" rel="noopener">Instagram</a></li>
+      <li><a href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener">YouTube</a></li>
+      <li><a href="mailto:contato@ibvs.com.br">E-mail</a></li>
+      <li><a href="entrar.html">Área do membro</a></li>
+    </ul>
+    <p class="rodape__base">&copy; <span data-ano>2026</span> Igreja Batista Vale do Senhor. Textos bíblicos: Nova Versão Internacional (NVI®), &copy; Biblica, Inc.</p>
   </div>
 </footer>
 

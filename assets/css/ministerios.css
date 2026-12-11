@@ -14,13 +14,15 @@
 
 /* ---------- 1. Temas (só tokens) ---------- */
 
-.tema-imersao {   /* amarelo e preto: jovens, pegada forte */
-  --ambar: #F2E100; --ambar-meio: #C9B800; --ambar-claro: #FFF36B; --aurora: #FFFBC4; --brasa: #6F6500;
-  --ambar-rgb: 242,225,0; --claro-rgb: 255,243,107; --noite-rgb: 13,13,13;
-  --noite: #0D0D0D; --noite-2: #1B1B14; --pedra: #FFF9C9; --pedra-2: #FFFCE6; --pessego: #FFF08A;
-  --grafite: #141200; --grafite-2: #555026; --tinta-sol: #141200; --marfim: #FFFBE0;
-  --fumaca: rgba(255,243,107,.22); --areia: rgba(20,18,0,.14);
-  --rede-arco: linear-gradient(180deg, #FFF36B, #F2E100 55%, #C9B800);
+.tema-imersao {   /* colagem de cartaz: papel de jornal, tinta preta, rosa e laranja (arte do Instagram da Imersão) */
+  --ambar: #FF4DA6; --ambar-meio: #E02D86; --ambar-claro: #FFD84A; --aurora: #FFE1F0; --brasa: #B3125F;
+  --ambar-rgb: 255,77,166; --claro-rgb: 255,216,74; --noite-rgb: 17,17,17;
+  --noite: #111111; --noite-2: #1E1E1E; --pedra: #F6F1E6; --pedra-2: #FFFDF7; --pessego: #EDE4D0;
+  --grafite: #111111; --grafite-2: #4A4437; --tinta-sol: #111111; --marfim: #F6F1E6;
+  --fumaca: rgba(255,216,74,.28); --areia: rgba(17,17,17,.16);
+  --rede-arco: linear-gradient(180deg, #FF8FC6, #FF4DA6 55%, #E02D86);
+  --laranja: #FF7A1A; --amarelo: #FFD84A; --tinta: #111111;
+  --cartaz: "Anton", "Arial Narrow", Impact, sans-serif;
 }
 .tema-arca {      /* verde: homens, madeira e água */
   --ambar: #3CC38A; --ambar-meio: #1E8F5F; --ambar-claro: #8CE6BE; --aurora: #D3F5E5; --brasa: #0B5B3C;
@@ -37,29 +39,23 @@
   --fumaca: rgba(205,182,255,.24); --areia: rgba(22,12,54,.14);
   --curva: 34px; --curva-p: 20px;
 }
-.tema-mulheres {  /* rosé (provisório) */
-  --ambar: #F0789F; --ambar-meio: #D4507C; --ambar-claro: #FFB3CB; --aurora: #FFE3EC; --brasa: #9A2250;
-  --ambar-rgb: 240,120,159; --claro-rgb: 255,179,203; --noite-rgb: 42,13,30;
-  --noite: #2A0D1E; --noite-2: #3D1429; --pedra: #FFE4EC; --pedra-2: #FFF1F5; --pessego: #FFC9DA;
-  --grafite: #2A0D1E; --grafite-2: #6B3A50; --tinta-sol: #2A0714; --marfim: #FFEFF4;
-  --fumaca: rgba(255,179,203,.24); --areia: rgba(42,13,30,.14);
+/* Mulheres, Louvor e Ação social não têm identidade própria ainda. Tinham
+   rosé, turquesa e coral inventados aqui, que repintavam a página inteira,
+   cabeçalho incluído: três paletas que não vieram de lugar nenhum eram a
+   coisa mais artificial do site. Até a liderança definir a sua, usam a
+   identidade da igreja — branco e laranja — e se distinguem pela arte do
+   topo (flor, barras de som, coração). */
+.tema-mulheres, .tema-louvor, .tema-social {
+  --ambar: #F48333; --ambar-meio: #E06D1B; --ambar-claro: #FFB07A; --aurora: #FFE6D3; --brasa: #B8500A;
+  --ambar-rgb: 244,131,51; --claro-rgb: 255,176,122; --noite-rgb: 35,30,27;
+  --noite: #FDF7F1; --noite-2: #FFFFFF; --pedra: #FFFFFF; --pedra-2: #FBF9F7; --pessego: #F7F4F0;
+  --grafite: #231E1B; --grafite-2: #6B625C; --tinta-sol: #231E1B; --marfim: #231E1B;
+  --fumaca: rgba(35,30,27,.14); --areia: rgba(35,30,27,.13);
 }
-.tema-louvor {    /* turquesa (provisório) */
-  --ambar: #2EC4D6; --ambar-meio: #1799AB; --ambar-claro: #8FE6F0; --aurora: #D6F6FA; --brasa: #0A5F6C;
-  --ambar-rgb: 46,196,214; --claro-rgb: 143,230,240; --noite-rgb: 6,30,38;
-  --noite: #061E26; --noite-2: #0D2F3A; --pedra: #D9F4F8; --pedra-2: #EDFAFC; --pessego: #AEE9F1;
-  --grafite: #061E26; --grafite-2: #3D6670; --tinta-sol: #04181E; --marfim: #E6FAFD;
-  --fumaca: rgba(143,230,240,.24); --areia: rgba(6,30,38,.14);
+/* o topo destes três ficou claro, então o botão volta ao laranja com texto branco */
+body.tema-mulheres, body.tema-louvor, body.tema-social {
+  --sol-fundo: #C2500A; --sol-fundo-2: #A94707; --sol-texto: #FFFFFF;
 }
-.tema-social {    /* coral (provisório) */
-  --ambar: #F0614A; --ambar-meio: #D2432D; --ambar-claro: #FF9F8F; --aurora: #FFE0DA; --brasa: #A02A18;
-  --ambar-rgb: 240,97,74; --claro-rgb: 255,159,143; --noite-rgb: 42,16,12;
-  --noite: #2A100C; --noite-2: #3E1912; --pedra: #FFE3DD; --pedra-2: #FFF1EE; --pessego: #FFC5BA;
-  --grafite: #2A100C; --grafite-2: #6E3B33; --tinta-sol: #2A0A05; --marfim: #FFEFEB;
-  --fumaca: rgba(255,159,143,.24); --areia: rgba(42,16,12,.14);
-}
-/* sobre o laranja/cor viva o texto é escuro; em coral e rosé o contraste do botão precisa de tinta forte */
-.tema-social .acao--sol, .tema-mulheres .acao--sol { color: var(--tinta-sol); }
 
 /* ---------- 2. Topo da página do ministério ---------- */
 
@@ -99,8 +95,8 @@
 @keyframes onda-corre { to { transform: translateX(-50%); } }
 
 /* Artes do Instagram do ministério */
-.cartazes { display: grid; gap: var(--e4); margin-top: var(--e5); align-items: start; justify-content: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 340px)); }
-.cartaz { margin: 0; display: grid; gap: var(--e2); }
+.cartazes { margin-top: var(--e5); columns: 3 220px; column-gap: var(--e4); max-width: 1040px; }
+.cartaz { margin: 0 0 var(--e4); display: grid; gap: var(--e2); break-inside: avoid; }
 .cartaz img { width: 100%; height: auto; border-radius: var(--curva); box-shadow: 0 20px 50px rgba(var(--noite-rgb), .28); transition: transform .45s var(--mola); }
 .cartaz:hover img { transform: translateY(-6px) rotate(-1deg); }
 .cartaz figcaption { font: 600 .98rem/1.4 var(--display); color: var(--grafite-2); max-width: 34ch; }
@@ -122,18 +118,16 @@
 .arte-imersao .gota { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--ambar-claro); opacity: .7; animation: gota-cai var(--v) ease-in infinite var(--a); left: var(--x); top: -20px; }
 @keyframes gota-cai { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .8; } 100% { transform: translateY(62vh); opacity: 0; } }
 
-/* Arca: arco-íris, a arca balançando na água */
-.arte-arca .arco-iris { position: absolute; right: -8%; top: 4%; width: min(80vw, 760px); aspect-ratio: 2 / 1; overflow: hidden; opacity: .9; }
-.arte-arca .arco-iris i {
-  position: absolute; left: 50%; bottom: 0; translate: -50% 0; aspect-ratio: 1; border-radius: 50%;
-  border: clamp(10px, 1.8vw, 22px) solid var(--c); width: var(--w);
-}
-.arte-arca .arca { position: absolute; right: 8%; bottom: 14%; width: min(46vw, 440px); animation: arca-balanca 6s ease-in-out infinite; transform-origin: 50% 90%; }
+/* Arca: a arca balançando sobre a água (duas camadas de onda: uma atrás, outra na frente, para o casco ficar dentro d'água) */
+.arte-arca .arca { position: absolute; right: 8%; bottom: calc(clamp(24px, 5vw, 60px) + clamp(44px, 7vw, 84px) * .12); width: min(46vw, 440px); animation: arca-balanca 6s ease-in-out infinite; transform-origin: 50% 90%; }
 .arte-arca .arca svg { width: 100%; height: auto; overflow: visible; }
-@keyframes arca-balanca { 0%, 100% { transform: rotate(-2.2deg) translateY(0); } 50% { transform: rotate(2.2deg) translateY(-8px); } }
-.arte-arca .agua { position: absolute; left: 0; bottom: 0; width: 100%; line-height: 0; overflow: hidden; opacity: .5; }
+@keyframes arca-balanca { 0%, 100% { transform: rotate(-2deg) translateY(2px); } 50% { transform: rotate(2deg) translateY(-4px); } }
+.arte-arca .agua { position: absolute; left: 0; bottom: clamp(24px, 5vw, 60px); width: 100%; line-height: 0; overflow: hidden; opacity: .5; }
 .arte-arca .agua svg { max-width: none; width: 200%; height: clamp(60px, 10vw, 120px); animation: onda-corre 12s linear infinite; }
-.arte-arca .agua path { fill: var(--ambar-meio); }
+.arte-arca .agua path { fill: var(--ambar); }
+.arte-arca .agua--frente { opacity: 1; z-index: 1; }
+.arte-arca .agua--frente svg { height: clamp(44px, 7vw, 84px); animation-direction: reverse; animation-duration: 9s; }
+.arte-arca .agua--frente path { fill: var(--ambar-meio); }
 
 /* Lumi: luz, estrelas que piscam e bolhas */
 .arte-lumi .luz { position: absolute; right: 6%; top: 6%; width: min(60vw, 560px); aspect-ratio: 1; border-radius: 50%;
@@ -189,7 +183,7 @@
 
 .m-versiculo { text-align: center; }
 .m-versiculo .icone { font-size: 2.2rem; color: var(--ambar); margin-bottom: 1rem; }
-.m-versiculo blockquote { margin: 0 auto; max-width: 30ch; }
+.m-versiculo blockquote { margin: 0 auto; max-width: 48rem; }
 .m-versiculo blockquote p { max-width: none; font: 800 clamp(1.7rem, 1.2rem + 2.4vw, 3rem)/1.12 var(--display); letter-spacing: -.03em; color: var(--marfim); text-wrap: balance; }
 .m-versiculo cite { display: block; margin-top: 1.2rem; font: 700 1rem/1 var(--display); font-style: normal; color: var(--ambar-claro); }
 
@@ -220,3 +214,179 @@
 
 /* a primeira seção depois do topo não sobe sobre ele: a onda faz a emenda */
 main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-radius: 0; }
+/* Arca: a água da frente continua para baixo, sem faixa escura entre ela e a onda da página */
+.arte-arca .agua--frente { overflow: visible; }
+.arte-arca .agua--frente::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: clamp(26px, 5vw, 62px); background: var(--ambar-meio); }
+
+
+/* Direto do Instagram: cada cartão leva ao post; reels abrem aqui ao tocar */
+.insta-grade { margin-top: var(--e5); display: grid; gap: var(--e4) var(--e3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); align-items: start; }
+.insta { display: grid; gap: var(--e1); align-content: start; }
+.insta__midia {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; cursor: pointer; text-decoration: none;
+  border: 0; border-radius: var(--curva); background: rgba(var(--noite-rgb), .12);
+  box-shadow: 0 20px 44px -22px rgba(var(--noite-rgb), .6); transition: transform .45s var(--mola), box-shadow .3s;
+}
+.insta__midia:hover { transform: translateY(-5px); box-shadow: 0 28px 54px -22px rgba(var(--noite-rgb), .7); }
+.insta__midia:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
+.insta__midia img { width: 100%; height: 100%; object-fit: cover; display: block; box-shadow: none; border-radius: 0; }
+.insta__tag {
+  position: absolute; top: .75rem; left: .75rem; display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; border-radius: 999px;
+  font: 700 .78rem/1 var(--display); color: var(--marfim); background: rgba(var(--noite-rgb), .78); backdrop-filter: blur(6px);
+}
+.insta__tag svg { width: 14px; height: 14px; }
+.insta__capa {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, .25), transparent 45%), linear-gradient(160deg, var(--ambar), var(--ambar-meio) 55%, var(--noite));
+}
+.insta__capa > svg { position: absolute; width: 58%; height: auto; max-width: none; color: rgba(255, 255, 255, .13); }
+.insta__capa .video__play { position: relative; }
+.insta h3 { margin: var(--e2) 0 0; font-size: 1.15rem; line-height: 1.2; }
+.insta p { margin: 0; max-width: none; font-size: .98rem; color: var(--grafite-2); }
+.insta .vinculo { justify-self: start; margin-top: .25rem; }
+.insta__quadro { display: block; width: 100%; aspect-ratio: auto; height: 620px; min-height: 0; border: 0; border-radius: var(--curva); background: #fff; }
+.insta--video:has(.insta__quadro) { grid-column: span 1; }
+.insta__nota { margin-top: var(--e4); max-width: none; font-size: .9rem; color: var(--grafite-2); }
+.insta__capa .video__play { position: absolute; left: 50%; top: 50%; right: auto; bottom: auto; translate: -50% -50%; }
+.insta-grade { align-items: stretch; }
+.insta { grid-template-rows: auto auto 1fr auto; }
+.insta .vinculo { align-self: end; }
+
+
+/* ==========================================================
+   Imersão: estética de cartaz (colagem)
+   Segue as artes do @imersaoibvs: papel de jornal, tinta preta,
+   rosa e laranja fortes, letras altas e apertadas, fita adesiva,
+   papel rasgado e traço de marca-texto. Cor forte só em detalhes;
+   o texto corrido fica em papel claro, para ler bem.
+   ========================================================== */
+.tema-imersao body, body.tema-imersao { background: var(--pedra); }
+
+/* títulos em letra de cartaz */
+.tema-imersao h1, .tema-imersao h2 {
+  font-family: var(--cartaz); font-weight: 400; text-transform: uppercase;
+  letter-spacing: .01em; line-height: .98;
+}
+.tema-imersao main h2 { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4rem); color: var(--tinta); position: relative; width: fit-content; max-width: 100%; }
+.tema-imersao main h2::after {   /* traço de marca-texto sob o título */
+  content: ""; display: block; height: .32em; margin-top: .12em; width: 100%;
+  background: var(--ambar); transform: skewX(-18deg) rotate(-.6deg); border-radius: 2px;
+}
+.tema-imersao .faixa--noite h2 { color: var(--marfim); }
+.tema-imersao main h3 { font-family: var(--display); font-weight: 800; }
+
+/* ----- abertura: tinta preta, pontos de retícula, papel rasgado ----- */
+.tema-imersao .faixa--noite.mhero, .tema-imersao .faixa--noite.m-versiculo {
+  --noite: #111111; --noite-2: #1E1E1E; --noite-rgb: 17,17,17;
+  --marfim: #F6F1E6; --ambar-claro: #FFD84A; --fumaca: rgba(255,216,74,.28);
+  background-color: #111111; color: var(--marfim);
+}
+.tema-imersao .mhero {
+  background-image:
+    radial-gradient(circle at 1.5px 1.5px, rgba(255,77,166,.55) 1.4px, transparent 1.9px),
+    radial-gradient(70% 90% at 92% 8%, rgba(255,122,26,.55), transparent 70%),
+    radial-gradient(60% 80% at 4% 100%, rgba(255,77,166,.35), transparent 70%);
+  background-size: 14px 14px, auto, auto;
+  padding-bottom: clamp(5rem, 11vw, 8rem);
+}
+.tema-imersao .mhero .onda, .tema-imersao .arte-imersao .gota, .tema-imersao .arte-imersao .agua { display: none; }
+.tema-imersao .arte-imersao .palavra { color: transparent; -webkit-text-stroke: 2px rgba(246,241,230,.14); opacity: 1; }
+.tema-imersao .mhero::after {   /* borda de papel rasgado */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(22px, 3.2vw, 38px); z-index: 3;
+  background: var(--pedra);
+  clip-path: polygon(0 62%, 4% 38%, 9% 70%, 14% 30%, 19% 66%, 25% 34%, 31% 72%, 37% 36%, 43% 68%, 49% 28%, 55% 64%, 61% 38%, 67% 72%, 73% 32%, 79% 66%, 85% 36%, 91% 70%, 96% 40%, 100% 62%, 100% 100%, 0 100%);
+}
+.tema-imersao .mhero h1 {
+  font-size: clamp(4.6rem, 3rem + 11vw, 11rem); color: var(--marfim); margin: .1em 0 .12em;
+  text-shadow: .045em .045em 0 var(--ambar), .09em .09em 0 var(--laranja);
+  transform: rotate(-2deg); transform-origin: left bottom; letter-spacing: .005em;
+}
+.tema-imersao .mhero__tipo {   /* etiqueta de fita adesiva amarela */
+  display: inline-block; background: var(--amarelo); color: var(--tinta); border: 0; border-radius: 2px;
+  padding: .45rem 1rem; font: 800 .85rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  transform: rotate(-3deg); box-shadow: 0 6px 14px -8px rgba(0,0,0,.6);
+}
+.tema-imersao .mhero .mhero__frase {   /* faixa de marca-texto */
+  display: inline; background: var(--marfim); color: var(--tinta);
+  font: 800 clamp(1.15rem, 1rem + .9vw, 1.6rem)/1.75 var(--display); letter-spacing: -.01em;
+  padding: .12em .5em; -webkit-box-decoration-break: clone; box-decoration-break: clone; max-width: none;
+}
+.tema-imersao .mhero .acoes { margin-top: 2rem; }
+.tema-imersao .acao--sol { background: var(--ambar); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 4px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; box-shadow: 4px 4px 0 var(--tinta); }
+.tema-imersao .acao--sol:hover { transform: none; }
+.tema-imersao .mhero .acao--sol { border-color: var(--marfim); box-shadow: 4px 4px 0 var(--amarelo); }
+.tema-imersao .mhero .acao--sol:hover { box-shadow: 6px 6px 0 var(--amarelo); }
+.tema-imersao .acao--linha { border-radius: 4px; border-width: 2px; font-weight: 800; }
+.tema-imersao .acao--escura { background: var(--tinta); color: var(--marfim); border-radius: 4px; border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--ambar); text-transform: uppercase; letter-spacing: .04em; font-weight: 800; }
+.tema-imersao .acao--escura:hover { transform: none; }
+
+/* ----- "O que é": cartões de papel colados, levemente tortos ----- */
+.tema-imersao .m-info__item, .tema-imersao .m-info__item:nth-child(n) {
+  background: var(--pedra-2); border: 2px solid var(--tinta); border-radius: 4px; box-shadow: 6px 6px 0 var(--tinta);
+  position: relative;
+}
+.tema-imersao .m-info__item:nth-child(1) { transform: rotate(-.9deg); }
+.tema-imersao .m-info__item:nth-child(2) { transform: rotate(.7deg); box-shadow: 6px 6px 0 var(--ambar); }
+.tema-imersao .m-info__item:nth-child(3) { transform: rotate(-.5deg); box-shadow: 6px 6px 0 var(--laranja); }
+.tema-imersao .m-info__item::before {   /* fita adesiva */
+  content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; translate: -50% 0; rotate: -3deg;
+  background: rgba(255,216,74,.85); box-shadow: 0 2px 4px rgba(0,0,0,.18);
+}
+.tema-imersao .m-info__item h3 .icone { color: var(--ambar-meio); }
+.tema-imersao .m-info__item .grande { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
+.tema-imersao .vinculo { text-decoration-color: var(--ambar); text-decoration-thickness: 3px; color: var(--tinta); font-weight: 700; }
+
+/* ----- Instagram: cartazes como colagem ----- */
+.tema-imersao .insta-grade { gap: var(--e5) var(--e4); }
+.tema-imersao .insta__midia { border-radius: 4px; border: 2px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta); }
+.tema-imersao .insta__midia:hover { transform: translate(-2px, -2px) rotate(-.6deg); box-shadow: 8px 8px 0 var(--ambar); }
+.tema-imersao .insta:nth-child(odd) .insta__midia { transform: rotate(-1deg); }
+.tema-imersao .insta:nth-child(even) .insta__midia { transform: rotate(.8deg); box-shadow: 6px 6px 0 var(--ambar); }
+.tema-imersao .insta:nth-child(odd) .insta__midia:hover, .tema-imersao .insta:nth-child(even) .insta__midia:hover { transform: translate(-2px, -2px) rotate(0); }
+.tema-imersao .insta h3 { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: 1.35rem; margin-top: var(--e3); }
+.tema-imersao .insta__tag { border-radius: 2px; background: var(--amarelo); color: var(--tinta); }
+.tema-imersao .insta__capa { background: #111111; }
+.tema-imersao .insta__quadro { border-radius: 4px; border: 2px solid var(--tinta); }
+
+/* ----- versículo: tinta preta e papel rasgado em cima ----- */
+.tema-imersao .m-versiculo { background-image: radial-gradient(circle at 1.5px 1.5px, rgba(255,77,166,.4) 1.4px, transparent 1.9px); background-size: 14px 14px; }
+.tema-imersao .m-versiculo blockquote { background: none; border: 0; padding: 0; }
+.tema-imersao .m-versiculo blockquote::before { display: none; }
+.tema-imersao .m-versiculo blockquote p { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.12; font-size: clamp(1.7rem, 1.2rem + 2.4vw, 3rem); color: var(--marfim); }
+.tema-imersao .m-versiculo cite { display: inline-block; background: var(--amarelo); color: var(--tinta); padding: .35rem .8rem; transform: rotate(-2deg); border-radius: 2px; }
+.tema-imersao .m-versiculo .icone { color: var(--amarelo); }
+
+/* no celular: menos inclinação, para não estourar a largura */
+@media (max-width: 640px) {
+  .tema-imersao .mhero h1 { transform: rotate(-1deg); }
+  .tema-imersao .m-info__item, .tema-imersao .insta__midia { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-imersao .acao--sol, .tema-imersao .acao--escura, .tema-imersao .insta__midia { transition: none; } }
+.tema-imersao .mhero .acao--linha { border-color: var(--marfim); color: var(--marfim); }
+.tema-imersao .mhero .acao--linha:hover { background: var(--marfim); color: var(--tinta); }
+.tema-imersao main .acao--linha:not(.mhero .acao--linha) { border-color: var(--tinta); }
+
+/* cada tema repõe o laranja-de-fundo pela própria cor (ver 11r em style.css) */
+body[class*="tema-"] { --sol-fundo: var(--ambar); --sol-fundo-2: var(--ambar-meio); --sol-texto: var(--tinta-sol); }
+
+/* ---- minimalista: sem caixas nem partículas soltas ---- */
+.m-info__item { background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0; box-shadow: none; padding-inline: 0; }
+body:not(.tema-lumi):not(.tema-imersao) .mhero__arte > i { display: none; }
+body:not(.tema-imersao) .m-versiculo blockquote { background: none; border: 0; box-shadow: none; padding: 0; }
+body:not(.tema-imersao) .m-versiculo blockquote::before { display: none; }
+.insta__midia { box-shadow: none; }
+
+/* No celular a arte do topo (flor, barras, coração) passa por trás do texto.
+   No desktop ela fica à direita, livre; aqui só clareia para não disputar. */
+@media (max-width: 700px) {
+  .mhero__arte { opacity: .45; }
+}
+
+/* ---------- Três pontos do ministério (substitui "o que é" genérico) ---------- */
+.m-pilares { list-style: none; margin: var(--e5, 2.5rem) 0 0; padding: 0; display: grid; gap: var(--e4, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.m-pilares li { padding-top: var(--e3, 1rem); border-top: 3px solid var(--m-cor, var(--ambar)); }
+.m-pilares b { display: block; margin-bottom: .35em; font: 600 clamp(1.5rem, 1.2rem + 1.3vw, 2.1rem)/1.1 var(--serif); color: var(--grafite); }
+.m-pilares span { display: block; max-width: 28ch; color: var(--grafite-2); line-height: 1.5; }
+.tema-imersao .m-pilares li { border-top-width: 4px; }
+.tema-imersao .m-pilares b { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+.m-pilares + .m-info { margin-top: var(--e6, 4rem); }

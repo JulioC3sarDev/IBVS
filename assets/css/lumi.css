@@ -199,7 +199,7 @@
 .lumi-ovelhinha .interno { display: grid; justify-items: center; gap: var(--e4); }
 .lumi-ovelhinha__bicho { width: clamp(150px, 22vw, 230px); height: auto; aspect-ratio: 200 / 196; max-width: none; transform-origin: 50% 100%; animation: lumi-pulo 2.8s ease-in-out infinite; }
 .lumi-balao {
-  position: relative; margin: var(--e1) 0 0; max-width: 36ch;
+  position: relative; margin: var(--e1) 0 0; width: 100%; max-width: 44rem;
   background: #fff; border: 3px solid var(--l-tinta); border-radius: 36px; box-shadow: 6px 6px 0 var(--l-tinta);
   padding: var(--e4) clamp(1.5rem, 4vw, 2.6rem);
 }
