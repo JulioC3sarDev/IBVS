@@ -411,3 +411,7 @@ A pedido, o rodapé existe **somente em `index.html`**; as demais páginas termi
 ## Abertura da home no celular (seção 11ai do CSS)
 
 Até 620px: título em 2 linhas ("Jesus é a porta" / "e espera você entrar."), botões da abertura e do cartão do encontro com a mesma largura, e a hora do encontro separada por um fio. Conferido em 369px, a largura do celular do usuário.
+
+## Versículo da home no celular (seção 11aj do CSS)
+
+Até 760px: a Bíblia vem primeiro, centralizada (13rem), e o versículo vem centralizado, com um traço laranja em cima (no lugar do fio lateral), em 1.6 a 2rem.

@@ -2479,3 +2479,25 @@ p, li { text-wrap: pretty; }
   .proximo__acoes { flex-direction: column; align-items: stretch; gap: var(--e2); }
   .proximo__acoes .acao { width: 100%; justify-content: center; text-align: center; }
 }
+
+/* ==========================================================================
+   11aj. Versículo da home no celular
+   Antes: citação estreita e pequena, Bíblia pequena encostada à esquerda e
+   um vazio grande ao redor. Agora: a Bíblia vem primeiro, centralizada, e o
+   versículo ocupa a largura toda em tamanho de leitura.
+   ========================================================================== */
+@media (max-width: 760px) {
+  main > #jesus { padding-block: var(--e5); }
+  .faixa--jesus .interno { gap: var(--e4); justify-items: stretch; }
+  .jesus__biblia { order: -1; justify-self: center; width: 100%; max-width: 13rem; }
+  .faixa--jesus .jesus__versiculo { padding-left: var(--e3); }
+  .faixa--jesus .jesus__versiculo p { max-width: none; font-size: clamp(1.6rem, 6.4vw, 2rem); line-height: 1.25; }
+  .faixa--jesus .jesus__versiculo cite { font-size: 1rem; }
+}
+
+/* 11aj (ajuste): no celular o versículo fica centralizado, com um traço laranja em cima no lugar do fio lateral */
+@media (max-width: 760px) {
+  .faixa--jesus .jesus__versiculo { text-align: center; border-left: 0; padding-left: 0; }
+  .faixa--jesus .jesus__versiculo::before { content: ""; display: block; width: 3rem; height: 4px; margin: 0 auto var(--e3); background: var(--ambar); border-radius: 2px; }
+  .faixa--jesus .jesus__versiculo p { margin-inline: auto; }
+}
