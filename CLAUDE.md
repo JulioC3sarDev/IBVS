@@ -407,3 +407,7 @@ Auditoria em 390px nas 16 páginas: nenhuma rolagem lateral, mas links de texto 
 ## Rodapé só na home
 
 A pedido, o rodapé existe **somente em `index.html`**; as demais páginas terminam no conteúdo. A frase da abertura da home agora é "Jesus é a porta e espera você entrar." (sem o "só"). Atenção: o crédito da NVI e o link "Área do membro" moravam no rodapé; fora da home, o acesso à área é o botão "Entrar" do menu.
+
+## Abertura da home no celular (seção 11ai do CSS)
+
+Até 620px: título em 2 linhas ("Jesus é a porta" / "e espera você entrar."), botões da abertura e do cartão do encontro com a mesma largura, e a hora do encontro separada por um fio. Conferido em 369px, a largura do celular do usuário.

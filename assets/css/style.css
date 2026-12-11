@@ -2462,3 +2462,20 @@ p, li { text-wrap: pretty; }
   .insta__tag { font-size: .8125rem; }
   .dados li { align-items: center; }
 }
+
+/* ==========================================================================
+   11ai. Abertura da home no celular
+   Antes: título em 3 linhas ("e espera" sozinho), botões de larguras
+   diferentes e a hora "06h" solta embaixo da data. Agora: título em 2 linhas
+   limpas, botões da mesma largura e o cartão do encontro em blocos claros.
+   ========================================================================== */
+@media (max-width: 620px) {
+  .alvorada h1 { font-size: clamp(1.9rem, 8.6vw, 2.6rem); max-width: none; }
+  .alvorada .acoes { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
+  .alvorada .acoes .acao { width: 100%; justify-content: center; text-align: center; }
+
+  .proximo .proximo__hora { padding-top: var(--e3); border-top: 1px solid var(--areia); justify-content: space-between; }
+  .proximo .proximo__hora span { color: var(--grafite-2); }
+  .proximo__acoes { flex-direction: column; align-items: stretch; gap: var(--e2); }
+  .proximo__acoes .acao { width: 100%; justify-content: center; text-align: center; }
+}
