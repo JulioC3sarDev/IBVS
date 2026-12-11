@@ -2501,3 +2501,27 @@ p, li { text-wrap: pretty; }
   .faixa--jesus .jesus__versiculo::before { content: ""; display: block; width: 3rem; height: 4px; margin: 0 auto var(--e3); background: var(--ambar); border-radius: 2px; }
   .faixa--jesus .jesus__versiculo p { margin-inline: auto; }
 }
+
+/* ==========================================================================
+   11ak. Botão do menu (celular)
+   Saíram as três linhas que viravam um X (o ícone e a animação mais comuns da
+   web). Agora é um botão redondo com duas linhas de tamanhos diferentes; ao
+   abrir, o botão ganha o laranja e a linha curta se alonga. Sem X.
+   ========================================================================== */
+@media (max-width: 920px) {
+  .abre-menu {
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px;
+    width: 44px; height: 44px; padding: 0 12px; margin-right: .1rem; border-radius: 50%;
+    background: rgba(var(--ambar-rgb), .14); color: var(--grafite);
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .abre-menu i, .abre-menu[aria-expanded="true"] i:nth-of-type(1), .abre-menu[aria-expanded="true"] i:nth-of-type(2), .abre-menu[aria-expanded="true"] i:nth-of-type(3) {
+    margin: 0; width: 20px; height: 2px; border-radius: 2px; opacity: 1; transform: none; transition: width .25s ease;
+  }
+  .abre-menu i:nth-of-type(2) { width: 12px; }
+  .abre-menu i:nth-of-type(3) { display: none; }
+  .abre-menu:hover { background: rgba(var(--ambar-rgb), .24); }
+  .abre-menu[aria-expanded="true"] { background: var(--sol-fundo); color: var(--sol-texto); }
+  .abre-menu[aria-expanded="true"] i:nth-of-type(2) { width: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .abre-menu, .abre-menu i { transition: none !important; } }

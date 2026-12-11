@@ -415,3 +415,7 @@ Até 620px: título em 2 linhas ("Jesus é a porta" / "e espera você entrar."),
 ## Versículo da home no celular (seção 11aj do CSS)
 
 Até 760px: a Bíblia vem primeiro, centralizada (13rem), e o versículo vem centralizado, com um traço laranja em cima (no lugar do fio lateral), em 1.6 a 2rem.
+
+## Botão do menu no celular (seção 11ak do CSS)
+
+Saiu o hambúrguer de três linhas que virava X. Agora: botão redondo com duas linhas de tamanhos diferentes; aberto, fica laranja e a linha curta se alonga (sem X). Usa `--ambar-rgb` e `--sol-fundo`, então acompanha o tema dos ministérios.
