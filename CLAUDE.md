@@ -211,3 +211,10 @@ reescrever em poucas linhas e linkar o perfil. Para salvar um cartaz: abrir a im
 - Versículo: só CSS. `.jesus__versiculo` e `.m-versiculo blockquote` viram arco com aspas grandes laranja e a referência numa etiqueta; `.rodape__versiculo` ganha filete e etiqueta.
 - Vídeos: seção `#assista` na home, três vídeos do YouTube da igreja. Facade `.video__tocar[data-yt]`: a miniatura vem do YouTube e o iframe (`youtube-nocookie`) só é criado ao tocar (JS em `main.js`). Para trocar, mudar o `data-yt` e a miniatura. Vídeos do Instagram não dá para baixar nem salvar; o site linka os Reels.
 - Menu: **Sobre fica por último** (depois de Contato, antes do botão "Sou novo aqui") em todas as páginas, menos a 404 (sem menu). Em `sobre.html` o banner é uma faixa cheia (`.faixa--banner`), seguido dos pastores (`.lider`, retratos recortados do banner em `pr-eliezer.jpg` e `pastora-edja.jpg`).
+
+## Novidades automáticas (Instagram)
+
+`#novidades` na home é montada por `main.js` a partir de `dados/novidades.json`; os cartões do HTML são só
+reserva. `scripts/atualizar_novidades.py` (Python, só roda no GitHub Actions, `.github/workflows/novidades.yml`)
+busca os posts via API do Instagram, aceita só os que têm `#site` na legenda e baixa a imagem para
+`assets/img/novidades/`. Tokens ficam em secrets do GitHub. Passo a passo em `docs/NOVIDADES.md`. Não testado com a API real.

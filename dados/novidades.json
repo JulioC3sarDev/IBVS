@@ -1,0 +1,44 @@
+{
+  "atualizado": "2026-12-11",
+  "itens": [
+    {
+      "semente": true,
+      "perfil": "imersaoibvs",
+      "tema": "imersao",
+      "etiqueta": "Imersão",
+      "titulo": "Acampamento Imersão 2026: os Improváveis",
+      "texto": "Dias de presença, palavra, louvor e amizades novas para a juventude, em meio à natureza de Guabiraba.",
+      "meta": "30 de outubro a 2 de novembro · Guabiraba, PE",
+      "imagem": "assets/img/artes/imersao-improvaveis.jpg",
+      "alt": "Cartaz do Acampamento Imersão 26: os Improváveis",
+      "link": "https://www.instagram.com/imersaoibvs/",
+      "data": "2026-10-01"
+    },
+    {
+      "semente": true,
+      "perfil": "lumi.ibvs",
+      "tema": "lumi",
+      "etiqueta": "Lumi",
+      "titulo": "A última Rede Lumi do ano",
+      "texto": "Uma noite para ensinar aos pequenos que Deus cuida de cada detalhe da vida deles, com o tema “O Maior Pintor do Mundo” (Jeremias 29:11) e ministração do Pastor Eliezer.",
+      "meta": "20 de novembro · 19h30",
+      "imagem": "assets/img/artes/lumi-maior-pintor.jpg",
+      "alt": "Cartaz da última Rede Lumi do ano: O Maior Pintor do Mundo",
+      "link": "https://www.instagram.com/lumi.ibvs/",
+      "data": "2026-09-30"
+    },
+    {
+      "semente": true,
+      "perfil": "ibvsoficial",
+      "tema": "igreja",
+      "etiqueta": "Conferência",
+      "titulo": "Conferência Valiosas",
+      "texto": "Uma noite de louvor com a cantora Katy Suan, que marcou a conferência.",
+      "meta": "Fotos e vídeos no Instagram",
+      "imagem": "",
+      "alt": "",
+      "link": "https://www.instagram.com/ibvsoficial/",
+      "data": "2026-09-01"
+    }
+  ]
+}

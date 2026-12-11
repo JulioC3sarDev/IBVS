@@ -1499,3 +1499,11 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 .rodape__versiculo { max-width: none; padding-inline: clamp(0rem, 14%, 14rem); }
 .rodape__versiculo small { display: table; margin: .9rem auto 0; }
 .rodape__versiculo { margin-top: var(--e5); padding-top: var(--e4); }
+
+/* Botão e link lado a lado ficam alinhados pelo centro */
+.acoes { align-items: center; }
+.acoes .vinculo { display: inline-flex; align-items: center; min-height: 52px; padding-block: 0; }
+
+/* Novidades vindas do Instagram (dados/novidades.json) */
+.novidade--arca { --tag-fundo: #8FE3B5; --tag-texto: #06301C; }
+.novidade__texto { margin: 0; }

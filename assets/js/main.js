@@ -511,4 +511,46 @@
     });
   });
 
+  /* Novidades: lê dados/novidades.json (atualizado todo dia pelo GitHub Actions).
+     Se não conseguir ler, ficam os cartões escritos no HTML. */
+  var blocoNovidades = document.querySelector('.novidades');
+  if (blocoNovidades && window.fetch) {
+    var raiz = blocoNovidades.getAttribute('data-raiz') || '';
+    fetch(raiz + 'dados/novidades.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var itens = (d.itens || []).filter(function (i) { return i.titulo && i.link; }).slice(0, 6);
+        if (!itens.length) return;
+        var rotulo = { igreja: 'da igreja', imersao: 'do Imersão', arca: 'da Arca', lumi: 'do Lumi' };
+        var tema = /^(imersao|arca|lumi|igreja)$/;
+        blocoNovidades.textContent = '';
+        itens.forEach(function (i) {
+          var a = document.createElement('article');
+          a.className = 'novidade' + (tema.test(i.tema) ? ' novidade--' + i.tema : '');
+          if (i.imagem) {
+            var im = document.createElement('img');
+            im.className = 'novidade__arte'; im.loading = 'lazy'; im.alt = i.alt || '';
+            im.src = raiz + i.imagem; a.appendChild(im);
+          }
+          function add(tag, cls, txt) {
+            if (!txt) return;
+            var e = document.createElement(tag); if (cls) e.className = cls;
+            e.textContent = txt; a.appendChild(e);
+          }
+          add('p', 'novidade__tag', i.etiqueta);
+          add('h3', '', i.titulo);
+          add('p', '', i.texto);
+          add('p', 'novidade__meta', i.meta);
+          if (/^https:\/\/(www\.)?instagram\.com\//.test(i.link)) {
+            var l = document.createElement('a');
+            l.className = 'vinculo'; l.rel = 'noopener'; l.href = i.link;
+            l.textContent = 'Ver no Instagram ' + (rotulo[i.tema] || '');
+            a.appendChild(l);
+          }
+          blocoNovidades.appendChild(a);
+        });
+      })
+      .catch(function () {});
+  }
+
 })();
