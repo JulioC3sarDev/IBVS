@@ -419,3 +419,11 @@ Até 760px: a Bíblia vem primeiro, centralizada (13rem), e o versículo vem cen
 ## Botão do menu no celular (seção 11ak do CSS)
 
 Saiu o hambúrguer de três linhas que virava X. Agora: botão redondo com duas linhas de tamanhos diferentes; aberto, fica laranja e a linha curta se alonga (sem X). Usa `--ambar-rgb` e `--sol-fundo`, então acompanha o tema dos ministérios.
+
+## Linguagem de Ministérios nas outras páginas (seção 11al do CSS)
+
+A pedido ("deixar algumas estéticas mais modernas como a tela de ministérios"): liderança do Sobre, cartão do PIX e campos de formulário seguem o mesmo vocabulário de Ministérios: item aberto com fio fino em cima (`--areia`), sem caixa nem sombra, fio laranja só ao apontar; campos só com linha embaixo (laranja no foco). Ao testar CSS no preview local, recarregar com cache limpo.
+
+## Cartões de Ministérios: laranja só ao apontar (seção 11am do CSS)
+
+Testamos cartões cheios de laranja em repouso e **recusamos** (seis blocos iguais, contraste de ~2,6:1 no texto pequeno, volta o efeito invertido). Ficou: fio fino em repouso e, no hover/foco, o cartão enche de laranja chapado `--ambar` com texto branco em negrito. No celular (`hover: none`) o fio de cima fica laranja e grosso.

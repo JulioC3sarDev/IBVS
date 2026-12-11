@@ -2525,3 +2525,51 @@ p, li { text-wrap: pretty; }
   .abre-menu[aria-expanded="true"] i:nth-of-type(2) { width: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .abre-menu, .abre-menu i { transition: none !important; } }
+
+/* ==========================================================================
+   11al. Linguagem de Ministérios nas outras páginas
+   Itens abertos: fio fino em cima, sem caixa, sem sombra; o laranja só
+   aparece ao apontar. Vale para liderança (Sobre), PIX (Contribua),
+   encontros da Agenda e campos dos formulários.
+   ========================================================================== */
+.faixa .pastores li {
+  background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0;
+  box-shadow: none; padding: var(--e3) 0 var(--e2);
+  transition: border-color .25s ease;
+}
+.faixa .pastores li:hover { border-top-color: var(--ambar); }
+.quadro--sol, .faixa--pedra .quadro--sol, .faixa--noite .quadro--sol {
+  background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0;
+  box-shadow: none; padding-inline: 0; transition: border-color .25s ease;
+}
+.quadro--sol:hover { border-top-color: var(--ambar); }
+.faixa .campo input, .faixa .campo select, .faixa .campo textarea,
+.faixa--pedra .quadro .campo input, .faixa--pedra .quadro .campo select, .faixa--pedra .quadro .campo textarea {
+  background: none; border: 0; border-bottom: 1px solid var(--grafite-2); border-radius: 0;
+  padding-inline: 0; box-shadow: none;
+}
+.faixa .campo textarea { border: 1px solid var(--areia); border-bottom-color: var(--grafite-2); padding: var(--e2); border-radius: 8px 8px 0 0; }
+.faixa .campo input:focus-visible, .faixa .campo select:focus-visible, .faixa .campo textarea:focus-visible {
+  outline: 0; border-bottom-color: var(--ambar); box-shadow: 0 1px 0 var(--ambar);
+}
+
+/* ==========================================================================
+   11am. Cartões de Ministérios: fio fino e laranja só ao apontar
+   Em repouso, item aberto com fio em cima. No hover/foco, enche de laranja
+   chapado (#F48333) com texto branco em negrito. Sem degradê.
+   No celular (sem mouse) o fio fica laranja e grosso.
+   ========================================================================== */
+.mcartoes .mcard.mcard { border-radius: 16px; padding-inline: var(--e3); transition: background-color .25s ease, border-color .25s ease; }
+.mcartoes .mcard.mcard:hover, .mcartoes .mcard.mcard:focus-visible, .mcartoes .mcard.mcard:focus-within {
+  background: var(--ambar); border-top-color: var(--ambar);
+}
+.mcartoes .mcard.mcard:hover h3, .mcartoes .mcard.mcard:focus-visible h3,
+.mcartoes .mcard.mcard:hover .mcard__ver, .mcartoes .mcard.mcard:focus-visible .mcard__ver,
+.mcartoes .mcard.mcard:hover .mcard__ver .seta, .mcartoes .mcard.mcard:focus-visible .mcard__ver .seta { color: #fff; }
+.mcartoes .mcard.mcard:hover .mcard__para, .mcartoes .mcard.mcard:hover .mcard__texto,
+.mcartoes .mcard.mcard:focus-visible .mcard__para, .mcartoes .mcard.mcard:focus-visible .mcard__texto { color: #fff !important; font-weight: 600; }
+.mcartoes .mcard.mcard:focus-visible { outline-color: var(--grafite); }
+@media (hover: none) {
+  .mcartoes .mcard.mcard { border-top: 3px solid var(--ambar); }
+}
+@media (prefers-reduced-motion: reduce) { .mcartoes .mcard.mcard { transition: none; } }
