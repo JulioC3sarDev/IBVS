@@ -1,0 +1,1 @@
+Cada ministerio tem pagina em ministerios/ com body.tema-X (tokens de cor em assets/css/ministerios.css). Mulheres/Louvor/Acao social: paleta provisoria. Brilhos usam var(--ambar-rgb). Elementos biblicos (cruz, biblia, chama) via .icone--*. Jesus no centro: secao #jesus na home. docs/ guarda README e CONTEUDO.

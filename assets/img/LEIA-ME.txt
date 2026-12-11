@@ -1,0 +1,13 @@
+JA PRONTOS (vetorizados a partir da vinheta oficial):
+logo.svg          a logo em vetor, branca - usada no site inteiro
+logo-escuro.svg   mesma logo na cor escura, para fundo claro
+favicon.png       64x64, icone da aba
+icone-apple.png   180x180, atalho no iPhone
+logo-quadrado.png 512x512, para redes sociais
+
+AINDA FALTAM:
+hero.jpg          1920x1080 - foto da igreja, se quiserem usar
+lideranca-1.jpg   600x600 - fotos da lideranca
+lideranca-2.jpg   600x600
+lideranca-3.jpg   600x600
+qrcode-pix.png    400x400 - QR Code do PIX

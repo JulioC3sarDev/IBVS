@@ -1,0 +1,1 @@
+Slogan atual (2026-12): 'A porta está aberta. Entre como você é.' Fita em movimento: A porta está aberta / Entre como você é / Venha como está / Sempre tem lugar. Branco foi trocado por marfim e pêssego; cartão do próximo encontro é escuro. Abertura de 6s em 6 atos (ver CLAUDE.md). Preferência do usuário: animação nível Disney, pouco branco.

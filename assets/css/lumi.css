@@ -1,0 +1,233 @@
+/* ==========================================================
+   Lumi: a rede de crianças
+   Só carrega em ministerios/lumi.html. Estética infantil e bíblica:
+   céu de dia, sol sorridente, ovelhinha (o bom pastor), pomba,
+   estrelas, e cartões em forma de figurinha. "Lumi" quer dizer
+   luz, e a luz é o fio das seções.
+   Fonte dos títulos: Fredoka (arredondada), só nesta página.
+   ========================================================== */
+
+.tema-lumi {
+  --l-tinta:   #2A1A5E;
+  --l-violeta: #6E43E0;
+  --l-rosa:    #FF7FAE;
+  --l-azul:    #4C9BFF;
+  --l-sol:     #FFD23F;
+  --l-verde:   #5CC48A;
+  --l-creme:   #FFF7E6;
+  --titulo: "Fredoka", "Bricolage Grotesque", "Arial Rounded MT Bold", sans-serif;
+}
+.tema-lumi main h1, .tema-lumi main h2, .tema-lumi main h3 {
+  font-family: var(--titulo); font-weight: 700; letter-spacing: -.005em; line-height: 1.08;
+}
+
+/* ---------- Céu ---------- */
+
+.lumi-ceu {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: clamp(34rem, 90vh, 50rem);
+  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(11rem, 21vw, 17rem);
+  background: linear-gradient(180deg, #9FD2FF 0%, #C9E4FF 42%, #EADFFF 78%, #FFF0DA 100%);
+  color: var(--l-tinta);
+}
+.lumi-ceu__arte { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.lumi-ceu__texto { position: relative; z-index: 2; }
+
+.lumi-sol {
+  position: absolute; right: clamp(2%, 8vw, 12%); top: clamp(1rem, 4vw, 3rem);
+  width: clamp(120px, 21vw, 270px); height: auto; max-width: none;
+}
+.lumi-sol__raios { transform-origin: 100px 100px; animation: lumi-gira 36s linear infinite; }
+
+.lumi-nuvem { position: absolute; width: var(--w); height: calc(var(--w) / 2); max-width: none; filter: drop-shadow(0 8px 0 rgba(110, 67, 224, .1)); animation: lumi-deriva var(--v) ease-in-out infinite alternate; }
+.lumi-nuvem--1 { --w: clamp(110px, 16vw, 210px); --v: 14s; left: 6%;  top: 56%; opacity: .95; }
+.lumi-nuvem--2 { --w: clamp(80px, 11vw, 150px);  --v: 18s; left: 44%; top: 10%; opacity: .9; animation-delay: -6s; }
+.lumi-nuvem--3 { --w: clamp(90px, 13vw, 170px);  --v: 16s; right: 24%; top: 40%; opacity: .85; animation-delay: -3s; }
+
+.lumi-pomba {
+  position: absolute; left: 0; top: 24%; width: clamp(72px, 9vw, 120px); height: auto; aspect-ratio: 150 / 80; max-width: none;
+  animation: lumi-voa 28s linear infinite, lumi-bob 3.2s ease-in-out infinite;
+}
+
+.lumi-estrela {
+  position: absolute; left: var(--x); top: var(--y); width: var(--t); height: var(--t); max-width: none;
+  animation: lumi-pisca 3.2s ease-in-out infinite var(--a);
+}
+
+.lumi-morros { position: absolute; left: 0; bottom: -1px; width: 100%; max-width: none; height: clamp(160px, 24vw, 280px); }
+
+.lumi-ovelha {
+  position: absolute; left: clamp(4%, 13vw, 18%); bottom: clamp(2.6rem, 7.6vw, 6.6rem);
+  width: clamp(120px, 17vw, 220px); height: auto; aspect-ratio: 200 / 196; max-width: none;
+  transform-origin: 50% 100%; animation: lumi-pulo 2.8s ease-in-out infinite;
+}
+.lumi-flor {
+  position: absolute; left: var(--x); bottom: clamp(.6rem, 2.4vw, 2.2rem);
+  width: calc(var(--t) * .66); height: var(--t); max-width: none;
+  transform-origin: 50% 100%; animation: lumi-balanca 4s ease-in-out infinite;
+}
+.lumi-flor:nth-of-type(even) { animation-delay: -1.7s; }
+
+/* ---------- Texto do topo ---------- */
+
+.lumi-voltar {
+  display: flex; width: fit-content; align-items: center; gap: .5rem; margin-bottom: var(--e4);
+  font: 600 .98rem/1 var(--titulo); color: var(--l-tinta); text-decoration: none;
+}
+.lumi-voltar:hover { text-decoration: underline; text-underline-offset: .25em; }
+.lumi-voltar:hover .voltar__seta { translate: -4px 0; }
+.lumi-tipo {
+  display: inline-block; margin: 0 0 var(--e3); padding: .55rem 1.1rem; border-radius: 999px;
+  background: var(--l-violeta); color: #fff; font: 600 .98rem/1 var(--titulo);
+  border: 3px solid var(--l-tinta); box-shadow: 3px 3px 0 var(--l-tinta);
+}
+.lumi-ceu h1 { margin: 0 0 .1em; line-height: .9; font-size: 1rem; }
+.lumi-letra {
+  display: inline-block; margin-right: .02em; font-size: clamp(5.2rem, 2rem + 16vw, 12.5rem); font-weight: 700; line-height: .95;
+  color: var(--c); rotate: var(--r);
+  -webkit-text-stroke: .05em var(--l-tinta); paint-order: stroke fill;
+  text-shadow: .045em .06em 0 var(--l-tinta);
+  animation: lumi-entra .85s var(--mola) calc(.1s + var(--n) * .1s) backwards, lumi-pula 3.2s ease-in-out calc(1.3s + var(--n) * .2s) infinite;
+}
+.lumi-letra:nth-child(1) { --c: #8F5BF5; --r: -4deg; }
+.lumi-letra:nth-child(2) { --c: #FF7FAE; --r: 3deg; }
+.lumi-letra:nth-child(3) { --c: #4C9BFF; --r: -2deg; }
+.lumi-letra:nth-child(4) { --c: #FFD23F; --r: 4deg; }
+.lumi-frase { max-width: 20ch; margin: 0 0 var(--e1); font: 600 clamp(1.45rem, 1.1rem + 1.6vw, 2.2rem)/1.2 var(--titulo); color: var(--l-tinta); }
+
+.lumi-botao {
+  background: var(--l-violeta); color: #fff;
+  border: 3px solid var(--l-tinta); box-shadow: 4px 4px 0 var(--l-tinta);
+  font-family: var(--titulo); font-weight: 600;
+  transition: transform .3s var(--mola), box-shadow .2s ease, background-color .2s ease;
+}
+.lumi-botao:hover { background: #7F57EC; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--l-tinta); }
+.lumi-botao:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--l-tinta); }
+.lumi-botao--branco { background: #fff; color: var(--l-tinta); }
+.lumi-botao--branco:hover { background: var(--l-sol); }
+.lumi-ceu .acoes { margin-top: var(--e4); }
+
+/* ---------- O que é: cartões de figurinha ---------- */
+
+.lumi-sobre { background: var(--l-creme); color: var(--l-tinta); }
+.lumi-sobre h2, .lumi-luz h2 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.8rem); }
+.lumi-sobre .abertura-claro { color: #5A4A8C; max-width: 52ch; }
+.lumi-cartoes { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: var(--e5); padding-block: .5rem; }
+.lumi-cartao {
+  position: relative; padding: var(--miolo);
+  background: var(--fundo); color: var(--l-tinta);
+  border: 3px solid var(--l-tinta); border-radius: 28px; box-shadow: 6px 6px 0 var(--l-tinta);
+  rotate: var(--giro, 0deg);
+  transition: rotate .45s var(--mola), translate .45s var(--mola), box-shadow .3s ease;
+}
+.lumi-cartao:hover { rotate: 0deg; translate: -3px -3px; box-shadow: 10px 10px 0 var(--l-tinta); }
+.lumi-cartao--sol  { --fundo: #FFE27A; --giro: -1.4deg; }
+.lumi-cartao--rosa { --fundo: #FFC2D9; --giro: 1deg; }
+.lumi-cartao--azul { --fundo: #BFDDFF; --giro: -1deg; }
+.lumi-cartao__bola {
+  display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: var(--e3);
+  border-radius: 50%; background: #fff; border: 3px solid var(--l-tinta); color: var(--l-tinta);
+}
+.lumi-cartao__bola svg { width: 28px; height: 28px; }
+.lumi-cartao h3 { margin-bottom: .4em; font-size: 1.45rem; }
+.lumi-cartao p { margin: 0 0 .45em; color: var(--l-tinta); }
+.lumi-cartao .lumi-cartao__grande { font: 700 clamp(1.4rem, 1.2rem + 1vw, 1.85rem)/1.15 var(--titulo); }
+.lumi-cartao .vinculo { text-decoration-color: var(--l-tinta); }
+
+/* ---------- A turma da Lumi (artes do Instagram) ---------- */
+
+.lumi-mascotes { background: #CFF1DC; color: var(--l-tinta); overflow: hidden; }
+.lumi-mascotes h2 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.8rem); }
+.lumi-mascotes .abertura-claro { color: #2D4A5E; max-width: 46ch; }
+.lumi-mascotes__grade { display: grid; gap: var(--e5) clamp(2rem, 6vw, 5rem); align-items: center; grid-template-columns: minmax(0, 1fr); }
+.lumi-mascotes__cartazes { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); align-items: start; padding: var(--e3) var(--e1) var(--e5); }
+.lumi-polaroide {
+  margin: 0; padding: .7rem .7rem .9rem; background: #fff;
+  border: 3px solid var(--l-tinta); border-radius: 20px; box-shadow: 6px 6px 0 var(--l-tinta);
+  rotate: var(--giro); transition: rotate .45s var(--mola), translate .45s var(--mola);
+}
+.lumi-polaroide--1 { --giro: -3deg; }
+.lumi-polaroide--2 { --giro: 2.5deg; margin-top: var(--e5); }
+.lumi-polaroide:hover { rotate: 0deg; translate: 0 -6px; }
+.lumi-polaroide img { width: 100%; height: auto; border-radius: 12px; }
+.lumi-polaroide figcaption { margin-top: .7rem; font: 600 .95rem/1.3 var(--titulo); text-align: center; }
+@media (min-width: 860px) {
+  .lumi-mascotes__grade { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+}
+@media (max-width: 480px) {
+  .lumi-mascotes__cartazes { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; }
+  .lumi-polaroide--2 { margin-top: 0; }
+}
+
+/* ---------- Lumi quer dizer luz ---------- */
+
+.lumi-luz {
+  position: relative; overflow: hidden; color: #F4EEFF;
+  background: radial-gradient(70% 70% at 50% 0%, #4B2E9E, transparent 70%), linear-gradient(180deg, #2A1A5E, #1B1040);
+}
+.lumi-luz h2 { color: #fff; }
+.lumi-luz .abertura-do-titulo { color: #E3D8FF; }
+.lumi-luz__estrelas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.lumi-luz .interno { position: relative; z-index: 1; }
+.lumi-luz__arcos { display: grid; gap: var(--e5) var(--e4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: calc(var(--e5) + 2rem); }
+.lumi-arco {
+  position: relative; text-align: center; color: var(--l-tinta);
+  padding: calc(var(--miolo) + 3rem) var(--miolo) calc(var(--miolo) * 1.1);
+  background: var(--l-creme); border: 3px solid var(--l-sol);
+  border-radius: 999px 999px 28px 28px;
+  box-shadow: 0 0 44px rgba(255, 210, 63, .28);
+  transition: translate .45s var(--mola), box-shadow .3s ease;
+}
+.lumi-arco:hover { translate: 0 -8px; box-shadow: 0 0 64px rgba(255, 210, 63, .5); }
+.lumi-arco__bola {
+  position: absolute; top: -2rem; left: 50%; translate: -50% 0;
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+  background: var(--l-sol); border: 3px solid var(--l-tinta); color: var(--l-tinta);
+  box-shadow: 0 0 0 8px rgba(255, 210, 63, .25);
+}
+.lumi-arco:nth-child(2) .lumi-arco__bola { background: var(--l-rosa); }
+.lumi-arco:nth-child(3) .lumi-arco__bola { background: #8CC4FF; }
+.lumi-arco__bola svg { width: 40px; height: 40px; }
+.lumi-arco__bola .icone { font-size: 2.1rem; }
+.lumi-arco h3 { color: var(--l-tinta); font-size: 1.5rem; margin-bottom: .5em; }
+.lumi-arco p { margin: 0 auto; color: var(--l-tinta); max-width: 30ch; }
+.lumi-arco cite { display: block; margin-top: var(--e3); font: 600 1rem/1 var(--titulo); font-style: normal; color: var(--l-violeta); }
+
+/* ---------- A ovelhinha e o versículo das crianças ---------- */
+
+.lumi-ovelhinha { background: #FFE27A; color: var(--l-tinta); text-align: center; }
+.lumi-ovelhinha .interno { display: grid; justify-items: center; gap: var(--e4); }
+.lumi-ovelhinha__bicho { width: clamp(150px, 22vw, 230px); height: auto; aspect-ratio: 200 / 196; max-width: none; transform-origin: 50% 100%; animation: lumi-pulo 2.8s ease-in-out infinite; }
+.lumi-balao {
+  position: relative; margin: var(--e1) 0 0; max-width: 36ch;
+  background: #fff; border: 3px solid var(--l-tinta); border-radius: 36px; box-shadow: 6px 6px 0 var(--l-tinta);
+  padding: var(--e4) clamp(1.5rem, 4vw, 2.6rem);
+}
+.lumi-balao::before {
+  content: ""; position: absolute; top: -17px; left: 50%; width: 28px; height: 28px;
+  background: #fff; border-left: 3px solid var(--l-tinta); border-top: 3px solid var(--l-tinta);
+  rotate: 45deg; translate: -50% 0;
+}
+.lumi-balao p { max-width: none; margin: 0; font: 600 clamp(1.4rem, 1.1rem + 1.5vw, 2.1rem)/1.22 var(--titulo); text-wrap: balance; }
+.lumi-balao cite { display: block; margin-top: var(--e3); font: 600 1rem/1 var(--titulo); font-style: normal; color: var(--l-violeta); }
+.lumi-ovelhinha__nota { margin: 0; font: 600 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.2 var(--titulo); }
+
+/* ---------- Movimento ---------- */
+
+@keyframes lumi-gira    { to { transform: rotate(360deg); } }
+@keyframes lumi-deriva  { from { translate: -3vw 0; } to { translate: 5vw 8px; } }
+@keyframes lumi-voa     { from { transform: translateX(-20vw); } to { transform: translateX(120vw); } }
+@keyframes lumi-bob     { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+@keyframes lumi-pisca   { 0%, 100% { scale: .7; opacity: .6; } 50% { scale: 1.15; opacity: 1; } }
+@keyframes lumi-entra   { from { opacity: 0; transform: translateY(.6em) scale(.7, 1.3); } }
+@keyframes lumi-pula    { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.05em); } }
+@keyframes lumi-balanca { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes lumi-pulo    { 0%, 100% { transform: translateY(0) scaleY(1); } 38% { transform: translateY(-22px) scaleY(1.04); } 55% { transform: translateY(0) scaleY(.94); } 70% { transform: translateY(0) scaleY(1); } }
+
+@media (max-width: 640px) {
+  .lumi-ceu { min-height: 0; }
+  .lumi-sol { right: -6%; top: 4.5rem; width: 130px; opacity: .95; }
+  .lumi-ovelha { left: 4%; }
+  .lumi-nuvem--3 { display: none; }
+  .lumi-balao::before { top: -17px; }
+}

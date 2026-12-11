@@ -1,0 +1,222 @@
+/* ==========================================================
+   IBVS — Páginas dos ministérios
+   Carregado depois do style.css, só em ministerios/*.html.
+
+   Cada ministério tem um tema: uma classe no <body> (.tema-imersao,
+   .tema-arca...) que troca os tokens de cor do :root. Como o site
+   inteiro usa esses tokens, a página toda se repinta sozinha.
+   Cada página também tem a sua arte no topo (.mhero__arte).
+
+   Identidade de Imersão, Arca e Lumi tirada dos perfis no Instagram.
+   Mulheres, Louvor e Ação social ainda não têm identidade própria:
+   as paletas deles são PROVISÓRIAS (trocar quando a liderança definir).
+   ========================================================== */
+
+/* ---------- 1. Temas (só tokens) ---------- */
+
+.tema-imersao {   /* amarelo e preto: jovens, pegada forte */
+  --ambar: #F2E100; --ambar-meio: #C9B800; --ambar-claro: #FFF36B; --aurora: #FFFBC4; --brasa: #6F6500;
+  --ambar-rgb: 242,225,0; --claro-rgb: 255,243,107; --noite-rgb: 13,13,13;
+  --noite: #0D0D0D; --noite-2: #1B1B14; --pedra: #FFF9C9; --pedra-2: #FFFCE6; --pessego: #FFF08A;
+  --grafite: #141200; --grafite-2: #555026; --tinta-sol: #141200; --marfim: #FFFBE0;
+  --fumaca: rgba(255,243,107,.22); --areia: rgba(20,18,0,.14);
+  --rede-arco: linear-gradient(180deg, #FFF36B, #F2E100 55%, #C9B800);
+}
+.tema-arca {      /* verde: homens, madeira e água */
+  --ambar: #3CC38A; --ambar-meio: #1E8F5F; --ambar-claro: #8CE6BE; --aurora: #D3F5E5; --brasa: #0B5B3C;
+  --ambar-rgb: 60,195,138; --claro-rgb: 140,230,190; --noite-rgb: 6,36,26;
+  --noite: #06241A; --noite-2: #0D3626; --pedra: #D8F2E4; --pedra-2: #ECFAF2; --pessego: #B3E6CC;
+  --grafite: #06241A; --grafite-2: #3A6551; --tinta-sol: #03150E; --marfim: #E5FAF0;
+  --fumaca: rgba(140,230,190,.22); --areia: rgba(6,36,26,.14);
+}
+.tema-lumi {      /* roxo e azul: crianças, luz e estrelas */
+  --ambar: #A47BFF; --ambar-meio: #7A4BE8; --ambar-claro: #CDB6FF; --aurora: #EADFFF; --brasa: #4F26B0;
+  --ambar-rgb: 164,123,255; --claro-rgb: 205,182,255; --noite-rgb: 22,12,54;
+  --noite: #160C36; --noite-2: #23144D; --pedra: #E9E0FF; --pedra-2: #F5F0FF; --pessego: #D4C2FF;
+  --grafite: #160C36; --grafite-2: #5A4A8C; --tinta-sol: #120628; --marfim: #F2ECFF;
+  --fumaca: rgba(205,182,255,.24); --areia: rgba(22,12,54,.14);
+  --curva: 34px; --curva-p: 20px;
+}
+.tema-mulheres {  /* rosé (provisório) */
+  --ambar: #F0789F; --ambar-meio: #D4507C; --ambar-claro: #FFB3CB; --aurora: #FFE3EC; --brasa: #9A2250;
+  --ambar-rgb: 240,120,159; --claro-rgb: 255,179,203; --noite-rgb: 42,13,30;
+  --noite: #2A0D1E; --noite-2: #3D1429; --pedra: #FFE4EC; --pedra-2: #FFF1F5; --pessego: #FFC9DA;
+  --grafite: #2A0D1E; --grafite-2: #6B3A50; --tinta-sol: #2A0714; --marfim: #FFEFF4;
+  --fumaca: rgba(255,179,203,.24); --areia: rgba(42,13,30,.14);
+}
+.tema-louvor {    /* turquesa (provisório) */
+  --ambar: #2EC4D6; --ambar-meio: #1799AB; --ambar-claro: #8FE6F0; --aurora: #D6F6FA; --brasa: #0A5F6C;
+  --ambar-rgb: 46,196,214; --claro-rgb: 143,230,240; --noite-rgb: 6,30,38;
+  --noite: #061E26; --noite-2: #0D2F3A; --pedra: #D9F4F8; --pedra-2: #EDFAFC; --pessego: #AEE9F1;
+  --grafite: #061E26; --grafite-2: #3D6670; --tinta-sol: #04181E; --marfim: #E6FAFD;
+  --fumaca: rgba(143,230,240,.24); --areia: rgba(6,30,38,.14);
+}
+.tema-social {    /* coral (provisório) */
+  --ambar: #F0614A; --ambar-meio: #D2432D; --ambar-claro: #FF9F8F; --aurora: #FFE0DA; --brasa: #A02A18;
+  --ambar-rgb: 240,97,74; --claro-rgb: 255,159,143; --noite-rgb: 42,16,12;
+  --noite: #2A100C; --noite-2: #3E1912; --pedra: #FFE3DD; --pedra-2: #FFF1EE; --pessego: #FFC5BA;
+  --grafite: #2A100C; --grafite-2: #6E3B33; --tinta-sol: #2A0A05; --marfim: #FFEFEB;
+  --fumaca: rgba(255,159,143,.24); --areia: rgba(42,16,12,.14);
+}
+/* sobre o laranja/cor viva o texto é escuro; em coral e rosé o contraste do botão precisa de tinta forte */
+.tema-social .acao--sol, .tema-mulheres .acao--sol { color: var(--tinta-sol); }
+
+/* ---------- 2. Topo da página do ministério ---------- */
+
+.mhero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(3.5rem, 8vw, 6rem) 0 calc(clamp(8rem, 18vw, 13rem));
+  background:
+    radial-gradient(70% 90% at 82% 30%, rgba(var(--ambar-rgb), .26), transparent 70%),
+    linear-gradient(180deg, var(--noite), var(--noite-2));
+}
+.mhero .interno { position: relative; z-index: 2; }
+.mhero__tipo {
+  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.2rem;
+  font: 700 .95rem/1 var(--display); color: var(--ambar-claro);
+  background: rgba(var(--ambar-rgb), .16); padding: .55rem 1.05rem; border-radius: 999px;
+}
+.mhero h1 {
+  color: var(--marfim); font-size: clamp(3.4rem, 1.4rem + 10vw, 9rem); letter-spacing: -.055em; line-height: .88;
+  margin-bottom: .22em;
+}
+.mhero__frase {
+  max-width: 24ch; margin: 0 0 .5rem;
+  font: 700 clamp(1.35rem, 1.05rem + 1.4vw, 2.1rem)/1.15 var(--display); letter-spacing: -.02em; color: var(--ambar-claro);
+}
+.mhero .acao--linha { color: var(--marfim); }
+.mhero .acao--linha:hover { background: var(--marfim); color: var(--noite); border-color: var(--marfim); }
+.mhero__arte { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* entrada do título: cada letra sobe com um quique */
+.mhero h1 .l { display: inline-block; animation: m-letra .9s var(--mola) calc(.15s + var(--n) * .07s) backwards; }
+@keyframes m-letra { from { opacity: 0; transform: translateY(.6em) scale(.7, 1.3); } }
+
+/* ondas de baixo, comuns a todos: a cor da próxima seção sobe em onda */
+.onda { position: absolute; left: 0; bottom: -1px; width: 100%; z-index: 1; line-height: 0; overflow: hidden; }
+.onda svg { max-width: none; width: 200%; height: clamp(46px, 8vw, 90px); animation: onda-corre var(--v, 14s) linear infinite; }
+.onda path { fill: var(--pedra); }
+@keyframes onda-corre { to { transform: translateX(-50%); } }
+
+/* Artes do Instagram do ministério */
+.cartazes { display: grid; gap: var(--e4); margin-top: var(--e5); align-items: start; justify-content: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 340px)); }
+.cartaz { margin: 0; display: grid; gap: var(--e2); }
+.cartaz img { width: 100%; height: auto; border-radius: var(--curva); box-shadow: 0 20px 50px rgba(var(--noite-rgb), .28); transition: transform .45s var(--mola); }
+.cartaz:hover img { transform: translateY(-6px) rotate(-1deg); }
+.cartaz figcaption { font: 600 .98rem/1.4 var(--display); color: var(--grafite-2); max-width: 34ch; }
+
+/* ---------- 3. Arte de cada ministério ---------- */
+
+/* Imersão: águas (imersão = batismo) e a palavra gigante em contorno */
+.arte-imersao .palavra {
+  position: absolute; right: -2vw; bottom: 8%; font: 800 clamp(8rem, 24vw, 22rem)/.8 var(--display); letter-spacing: -.07em;
+  color: transparent; -webkit-text-stroke: 2px rgba(var(--ambar-rgb), .35); white-space: nowrap;
+}
+.arte-imersao .agua { position: absolute; left: 0; width: 100%; line-height: 0; overflow: hidden; }
+.arte-imersao .agua svg { max-width: none; width: 200%; height: clamp(60px, 11vw, 140px); animation: onda-corre var(--v) linear infinite; }
+.arte-imersao .agua--1 { bottom: 14%; opacity: .22; --v: 22s; }
+.arte-imersao .agua--2 { bottom: 7%; opacity: .45; --v: 16s; }
+.arte-imersao .agua--3 { bottom: 0; opacity: 1; --v: 11s; }
+.arte-imersao .agua path { fill: var(--ambar); }
+.arte-imersao .agua--3 path { fill: var(--pedra); }
+.arte-imersao .gota { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--ambar-claro); opacity: .7; animation: gota-cai var(--v) ease-in infinite var(--a); left: var(--x); top: -20px; }
+@keyframes gota-cai { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .8; } 100% { transform: translateY(62vh); opacity: 0; } }
+
+/* Arca: arco-íris, a arca balançando na água */
+.arte-arca .arco-iris { position: absolute; right: -8%; top: 4%; width: min(80vw, 760px); aspect-ratio: 2 / 1; overflow: hidden; opacity: .9; }
+.arte-arca .arco-iris i {
+  position: absolute; left: 50%; bottom: 0; translate: -50% 0; aspect-ratio: 1; border-radius: 50%;
+  border: clamp(10px, 1.8vw, 22px) solid var(--c); width: var(--w);
+}
+.arte-arca .arca { position: absolute; right: 8%; bottom: 14%; width: min(46vw, 440px); animation: arca-balanca 6s ease-in-out infinite; transform-origin: 50% 90%; }
+.arte-arca .arca svg { width: 100%; height: auto; overflow: visible; }
+@keyframes arca-balanca { 0%, 100% { transform: rotate(-2.2deg) translateY(0); } 50% { transform: rotate(2.2deg) translateY(-8px); } }
+.arte-arca .agua { position: absolute; left: 0; bottom: 0; width: 100%; line-height: 0; overflow: hidden; opacity: .5; }
+.arte-arca .agua svg { max-width: none; width: 200%; height: clamp(60px, 10vw, 120px); animation: onda-corre 12s linear infinite; }
+.arte-arca .agua path { fill: var(--ambar-meio); }
+
+/* Lumi: luz, estrelas que piscam e bolhas */
+.arte-lumi .luz { position: absolute; right: 6%; top: 6%; width: min(60vw, 560px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.0) 0 0, transparent 0), radial-gradient(circle at 50% 50%, rgba(205,182,255,.55), rgba(76,125,240,.28) 45%, transparent 70%);
+  animation: luz-respira 6s ease-in-out infinite; }
+@keyframes luz-respira { 50% { transform: scale(1.1); opacity: .8; } }
+.arte-lumi .estrela { position: absolute; left: var(--x); top: var(--y); width: var(--t); aspect-ratio: 1; color: var(--ambar-claro);
+  background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: estrela-pisca var(--v) ease-in-out infinite var(--a); }
+.arte-lumi .estrela:nth-child(3n) { color: #7FA6FF; }
+@keyframes estrela-pisca { 0%, 100% { opacity: .15; transform: scale(.5) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.arte-lumi .bolha { position: absolute; bottom: -40px; left: var(--x); width: var(--t); aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid rgba(205,182,255,.6); background: rgba(205,182,255,.12); animation: bolha-sobe var(--v) ease-in infinite var(--a); }
+@keyframes bolha-sobe { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-75vh) translateX(var(--dx)); opacity: 0; } }
+.tema-lumi .mhero h1 { font-size: clamp(3.8rem, 1.6rem + 11vw, 10rem); }
+.tema-lumi .mhero h1 .l:nth-child(odd) { animation-name: m-letra, m-quica; animation-duration: .9s, 3.4s; animation-delay: calc(.15s + var(--n) * .07s), calc(1.4s + var(--n) * .12s); animation-iteration-count: 1, infinite; animation-fill-mode: backwards, none; animation-timing-function: var(--mola), ease-in-out; }
+@keyframes m-quica { 0%, 80%, 100% { transform: none; } 90% { transform: translateY(-.12em) scale(1.03, .98); } }
+
+/* Mulheres: flor que gira devagar */
+.arte-mulheres .flor { position: absolute; right: -6%; top: 50%; width: min(70vw, 620px); translate: 0 -50%; animation: flor-gira 90s linear infinite; }
+.arte-mulheres .flor svg { width: 100%; height: auto; }
+@keyframes flor-gira { to { transform: rotate(360deg); } }
+.arte-mulheres .petala { position: absolute; left: var(--x); top: -30px; width: var(--t); aspect-ratio: 1 / 1.3; border-radius: 80% 0 80% 0; background: var(--ambar-claro); opacity: .55;
+  animation: petala-cai var(--v) linear infinite var(--a); }
+@keyframes petala-cai { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 10% { opacity: .7; } 100% { transform: translate(var(--dx), 75vh) rotate(300deg); opacity: 0; } }
+
+/* Louvor: barras de som que dançam, ondas de som */
+.arte-louvor .barras { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(3px, .8vw, 10px); padding-inline: 2vw; opacity: .55; }
+.arte-louvor .barras i { flex: 1; height: 100%; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--ambar-claro), var(--ambar-meio)); transform-origin: 50% 100%; animation: barra-dança var(--v) ease-in-out infinite var(--a); }
+@keyframes barra-dança { 0%, 100% { transform: scaleY(.12); } 50% { transform: scaleY(var(--h)); } }
+.arte-louvor .onda-som { position: absolute; right: 12%; top: 38%; width: 10px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ambar-claro); opacity: 0; animation: onda-som 4.5s ease-out infinite var(--a); }
+@keyframes onda-som { 0% { opacity: .8; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(46); } }
+
+/* Ação social: coração que bate e ondas de cuidado */
+.arte-social .coracao { position: absolute; right: 12%; top: 50%; width: min(42vw, 360px); translate: 0 -50%; animation: coracao-bate 2.2s ease-in-out infinite; }
+.arte-social .coracao svg { width: 100%; height: auto; filter: drop-shadow(0 0 40px rgba(var(--ambar-rgb), .6)); }
+@keyframes coracao-bate { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } 36% { transform: scale(1.06); } 48% { transform: scale(1); } }
+.arte-social .anel { position: absolute; right: calc(12% + min(21vw, 180px)); top: 50%; width: min(42vw, 360px); aspect-ratio: 1; translate: 50% -50%; border-radius: 50%; border: 2px solid rgba(var(--claro-rgb), .5); opacity: 0; animation: anel-cuidado 4s ease-out infinite var(--a); }
+@keyframes anel-cuidado { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.1); } }
+
+/* ---------- 4. Corpo da página ---------- */
+
+.m-info { display: grid; gap: var(--e3, 1rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin-top: var(--e5, 2.5rem); }
+.m-info__item {
+  padding: clamp(1.3rem, 2.5vw, 1.8rem); border-radius: var(--curva);
+  background: var(--pedra-2); box-shadow: 0 1px 0 var(--areia), 0 10px 30px rgba(var(--noite-rgb), .08);
+}
+.m-info__item h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .6em; }
+.m-info__item h3 .icone { font-size: 1.2em; color: var(--brasa); }
+.m-info__item p { color: var(--grafite-2); margin: 0 0 .4em; }
+.m-info__item p:last-child { margin-bottom: 0; }
+.m-info__item .grande { font: 800 clamp(1.5rem, 1.2rem + 1.2vw, 2rem)/1.1 var(--display); letter-spacing: -.03em; color: var(--grafite); margin-bottom: .3em; }
+
+.m-versiculo { text-align: center; }
+.m-versiculo .icone { font-size: 2.2rem; color: var(--ambar); margin-bottom: 1rem; }
+.m-versiculo blockquote { margin: 0 auto; max-width: 30ch; }
+.m-versiculo blockquote p { max-width: none; font: 800 clamp(1.7rem, 1.2rem + 2.4vw, 3rem)/1.12 var(--display); letter-spacing: -.03em; color: var(--marfim); text-wrap: balance; }
+.m-versiculo cite { display: block; margin-top: 1.2rem; font: 700 1rem/1 var(--display); font-style: normal; color: var(--ambar-claro); }
+
+/* Vizinhos: os outros ministérios, cada um na sua cor */
+.vizinhos { display: grid; gap: var(--e3, 1rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: var(--e5, 2.5rem); }
+.vizinho {
+  display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1.2rem; border-radius: var(--curva-p); text-decoration: none;
+  background: var(--noite); color: var(--marfim); border-left: 6px solid var(--cor);
+  transition: transform .45s var(--mola), box-shadow .3s ease;
+}
+.vizinho b { font: 800 1.25rem/1 var(--display); letter-spacing: -.02em; color: var(--cor-texto, var(--marfim)); }
+.vizinho span { font-size: .92rem; opacity: .8; }
+.vizinho:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 14px 30px rgba(0,0,0,.3), 0 0 0 1px var(--cor); }
+
+.voltar { display: flex; width: fit-content; align-items: center; gap: .5rem; margin-bottom: var(--e4, 1.5rem); font: 700 .95rem/1 var(--display); color: var(--ambar-claro); text-decoration: none; }
+.voltar:hover { text-decoration: underline; text-underline-offset: .25em; }
+.voltar__seta {
+  width: 1.1rem; height: 1.1rem; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 5l-7 7 7 7M4 12h16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 5l-7 7 7 7M4 12h16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate .35s var(--mola);
+}
+.voltar:hover .voltar__seta { translate: -4px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mhero h1 .l { animation: none; }
+}
+
+/* a primeira seção depois do topo não sobe sobre ele: a onda faz a emenda */
+main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-radius: 0; }
