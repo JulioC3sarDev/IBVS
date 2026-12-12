@@ -65,3 +65,6 @@
   .entrar { grid-template-columns: minmax(0, 1fr); gap: var(--e5); }
   .chat__msg { max-width: 92%; }
 }
+
+/* alvo de toque mínimo de 44px também na largura (Sair e Início eram mais estreitos) */
+.area-link, .area-abas a { min-width: 44px; text-align: center; }

@@ -485,10 +485,17 @@
       if (!forma.checkValidity()) { forma.reportValidity(); return; }
       var recado = forma.querySelector(".recado");
       if (recado) {
+        // Ainda não existe servidor: não dizer que recebemos. O texto fica na tela e o recado
+        // aponta o caminho que funciona hoje (grupo da igreja no WhatsApp).
         recado.classList.add("recado--ok");
-        recado.textContent = "Recebemos sua mensagem. Em breve a gente responde.";
+        recado.textContent = "Ainda não dá para enviar por aqui. Seu texto continua na tela: copie e mande pelo ";
+        var link = document.createElement("a");
+        link.href = "https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv";
+        link.rel = "noopener";
+        link.textContent = "grupo da igreja no WhatsApp";
+        recado.appendChild(link);
+        recado.appendChild(document.createTextNode(", ou conte para a gente no culto."));
       }
-      forma.reset();
     });
   });
 
@@ -496,12 +503,15 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-copiar]"), function (botao) {
     botao.addEventListener("click", function () {
       var valor = botao.getAttribute("data-copiar");
-      if (!navigator.clipboard) return;
+      var antes = botao.textContent;
+      var avisa = function (texto) {
+        botao.textContent = texto;
+        setTimeout(function () { botao.textContent = antes; }, 2500);
+      };
+      if (!navigator.clipboard) { avisa("Copie a chave acima"); return; }
       navigator.clipboard.writeText(valor).then(function () {
-        var antes = botao.textContent;
-        botao.textContent = "Chave copiada";
-        setTimeout(function () { botao.textContent = antes; }, 2000);
-      });
+        avisa("Chave copiada");
+      }, function () { avisa("Copie a chave acima"); });
     });
   });
   /* Vídeos do YouTube: o player só carrega ao tocar (poupa dados) */

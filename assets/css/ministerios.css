@@ -152,7 +152,7 @@ body.tema-mulheres, body.tema-louvor, body.tema-social {
 
 /* Ação social: coração que bate e ondas de cuidado */
 .arte-social .coracao { position: absolute; right: 12%; top: 50%; width: min(42vw, 360px); translate: 0 -50%; animation: coracao-bate 2.2s ease-in-out infinite; }
-.arte-social .coracao svg { width: 100%; height: auto; filter: drop-shadow(0 0 40px rgba(var(--ambar-rgb), .6)); }
+.arte-social .coracao svg { width: 100%; height: auto; filter: none; }
 @keyframes coracao-bate { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } 36% { transform: scale(1.06); } 48% { transform: scale(1); } }
 .arte-social .anel { position: absolute; right: calc(12% + min(21vw, 180px)); top: 50%; width: min(42vw, 360px); aspect-ratio: 1; translate: 50% -50%; border-radius: 50%; border: 2px solid rgba(var(--claro-rgb), .5); opacity: 0; animation: anel-cuidado 4s ease-out infinite var(--a); }
 @keyframes anel-cuidado { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.1); } }
@@ -547,4 +547,20 @@ body.tema-mulheres .topo.topo, body.tema-louvor .topo.topo, body.tema-social .to
 @media (max-width: 700px) {
   .m-fotos { grid-template-columns: 1fr; grid-template-rows: none; }
   .m-fotos .m-fotos__grande { grid-row: auto; aspect-ratio: 4 / 3; min-height: 0; }
+}
+
+/* ==========================================================================
+   Acertos da revisão geral
+   - Arca: seis cartões do Instagram em 3 colunas (eram 4 + 2, com vazio ao lado)
+   - Ação social: coração menor e mais discreto, longe do título (como a flor e as barras)
+   ========================================================================== */
+.tema-arca .insta-grade { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .tema-arca .insta-grade { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .tema-arca .insta-grade { grid-template-columns: 1fr; } }
+.arte-social .coracao { right: 5%; width: min(30vw, 280px); opacity: .4; }
+.arte-social .anel { right: calc(5% + min(15vw, 140px)); width: min(30vw, 280px); }
+@media (max-width: 700px) {
+  /* no celular o título ocupa a largura toda: o coração desce para o espaço vazio embaixo do botão */
+  .arte-social .coracao { top: auto; bottom: 8%; translate: 0 0; right: 8%; width: 36vw; }
+  .arte-social .anel { display: none; }
 }

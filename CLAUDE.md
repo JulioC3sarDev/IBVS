@@ -522,3 +522,12 @@ Os três cartões iguais "Venha conhecer / Onde / Fale com a gente" saíram de A
 Cada página de ministério (menos a Lumi) tem, logo depois dos pilares, um bloco `<section class="m-fotos">` **comentado** com `TROCAR`: uma foto grande e duas menores (`{ministerio}-1.jpg` a `-3.jpg` em `assets/img/artes/`). Fica comentado porque não há foto real ainda e não se pode mostrar espaço vazio nem foto inventada. Para ligar: tirar o comentário, salvar as fotos (~1200px, JPEG leve), escrever o `alt` de cada uma. Crianças e adolescentes só com ok dos responsáveis. Tentamos tirar do Instagram: as miniaturas só têm 242px e os quadros de reel são aleatórios e escuros; o jeito certo é a igreja mandar os originais.
 
 **Mulheres = "Valiosas":** o ministério tem perfil próprio, @valiosasibvs ("Valiosas · Ministério de Mulheres da IBVS", bio: "Mulheres que vivem, servem e florescem em Deus. Fé • Comunhão • Propósito"). A página usa essas palavras nos pilares e linka o perfil. O número de WhatsApp que está na bio do perfil **não** foi copiado para o site (número de uma pessoa); pedir à liderança se pode divulgar. Evento de 24/10/2026 ("Lugar de Filha") já passou, então o cartaz não foi usado.
+
+## Revisão geral de 11/12/2026 (formulários, PIX, Sobre, Arca, Ação social)
+
+- **Formulários (`oracao.html`, `contato.html`) não dizem mais "Recebemos sua mensagem"**, porque nada é enviado. O aviso agora diz que ainda não dá para enviar por aqui, mantém o texto na tela (sem `reset()`) e aponta o grupo de WhatsApp da igreja. Quando houver destino real (número de WhatsApp da secretaria, Formspree ou back-end), trocar o bloco em `main.js` ("Formulários").
+- **Botão "Copiar a chave" (PIX)** avisa "Copie a chave acima" quando o navegador bloqueia a cópia.
+- **Sobre:** o `h1` agora é "Quem cuida da casa" (o "Nossa história" está comentado); faltava um `</div>`.
+- **Arca:** grade do Instagram em 3 colunas (6 cartões = 3 + 3). **Ação social:** coração menor, a 40% de opacidade, e no celular desce para baixo do botão. **Lumi:** uma estrela decorativa saía em cima do "L" do título.
+- **Novidades:** o cartão sem imagem (`.novidade` sem `.novidade__arte`) tem título maior e não estica.
+- Método da revisão: páginas em iframes de 1200 e 390 px (scripts de overflow, imagens, alt, h1, alvo de toque, contraste, links e âncoras) mais folhas de captura com todas as telas. Cuidado ao medir contraste: elementos do "aparecer ao rolar" (`animation-timeline: view()`) ficam com opacidade 0 até serem rolados e dão falso 1,0:1.
