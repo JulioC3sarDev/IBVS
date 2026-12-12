@@ -209,7 +209,7 @@ reescrever em poucas linhas e linkar o perfil. Para salvar um cartaz: abrir a im
 
 ## Banner, versículos e vídeos (seção 11g do CSS)
 
-- `assets/img/artes/banner-ibvs.jpg`: banner oficial ("Uma família chamada igreja", Pra. Edja e Pr. Eliezer Bernardo). Usado em `sobre.html`; os nomes dos pastores na liderança vêm dele.
+- `assets/img/artes/banner-ibvs-{1200,1800,2600,3600}.jpg`: banner oficial (gerado do original de 5024×829 que a igreja mandou; `srcset` escolhe o tamanho; nunca regerar a partir de uma versão menor) ("Uma família chamada igreja", Pra. Edja e Pr. Eliezer Bernardo). Usado em `sobre.html`; os nomes dos pastores na liderança vêm dele.
 - Versículo: só CSS. `.jesus__versiculo` e `.m-versiculo blockquote` viram arco com aspas grandes laranja e a referência numa etiqueta; `.rodape__versiculo` ganha filete e etiqueta.
 - Vídeos: seção `#assista` na home, três vídeos do YouTube da igreja. Facade `.video__tocar[data-yt]`: a miniatura vem do YouTube e o iframe (`youtube-nocookie`) só é criado ao tocar (JS em `main.js`). Para trocar, mudar o `data-yt` e a miniatura. Vídeos do Instagram não dá para baixar nem salvar; o site linka os Reels.
 - Menu: **Sobre fica por último** (depois de Contato, antes do botão "Sou novo aqui") em todas as páginas, menos a 404 (sem menu). Em `sobre.html` o banner é uma faixa cheia (`.faixa--banner`), seguido da foto do casal pastoral (`.casal`, `pastores-casal.jpg`, do post DDAj2yIvAwV do @ibvsoficial).
@@ -309,7 +309,7 @@ soltas, e cartões que não sobem nem ganham sombra no hover.
 
 ## Abertura simples (seção 11x do CSS)
 
-A pedido, a vinheta virou só o nome **IBVS** em serifa azul-marinho sobre branco, com um traço laranja que se desenha embaixo (~2,5 s, fundido na saída), uma vez por sessão (`sessionStorage` `ibvs-vinheta`), desligada em `prefers-reduced-motion`. O JS encerra no fim da animação de `.vinheta__nome` (rede de segurança 3,2 s). **Substitui** a descrição das "portas/raios em 6 atos" acima, que não vale mais; sem botão "Pular". As regras antigas `.vinheta__*` seguem no CSS, sem uso.
+A pedido, a vinheta virou só o nome **IBVS** em serifa azul-marinho sobre branco, com um traço laranja que se desenha embaixo (~2,5 s, fundido na saída), uma vez por sessão (`sessionStorage` `ibvs-vinheta`), desligada em `prefers-reduced-motion`. O JS encerra no fim da animação de `.vinheta__nome` (rede de segurança 3,2 s). **Atualizada na 11bk:** fundo marrom da home, sol laranja que nasce no horizonte e IBVS embaixo (~2 s). **Substitui** a descrição das "portas/raios em 6 atos" acima, que não vale mais; sem botão "Pular". As regras antigas `.vinheta__*` seguem no CSS, sem uso.
 
 
 ## Menu (decisão final)
@@ -427,3 +427,98 @@ A pedido ("deixar algumas estéticas mais modernas como a tela de ministérios")
 ## Cartões de Ministérios: laranja só ao apontar (seção 11am do CSS)
 
 Testamos cartões cheios de laranja em repouso e **recusamos** (seis blocos iguais, contraste de ~2,6:1 no texto pequeno, volta o efeito invertido). Ficou: fio fino em repouso e, no hover/foco, o cartão enche de laranja chapado `--ambar` com texto branco em negrito. No celular (`hover: none`) o fio de cima fica laranja e grosso.
+
+## Fio reto e filtros em texto (seções 11am e 11an do CSS)
+
+O fio dos cartões de Ministérios é reto em repouso; os cantos de 16px só aparecem no hover, quando o cartão enche de laranja (com cantos no fio, as pontas curvavam). Filtros do Assista viraram texto cinza com sublinhado; o ativo fica em grafite, negrito, com traço laranja. As abas da Agenda não foram mexidas (têm a pílula deslizante).
+
+## Imersão: limpeza do cartaz (fim de `ministerios.css`)
+
+A pedido ("coisas de design ruins"): saíram o pontilhado e os degradês laranja/rosa do topo, a segunda sombra do título, a fita adesiva e a inclinação dos cartões "Quando/Onde/Fale com a gente" (que ainda ganharam respiro interno: o texto encostava na borda) e o pilar "Todo mês" (repetia o cartão "Quando"). A grade do Instagram tem 3 colunas (2 no tablet, 1 no celular), sem sombra dura nem inclinação; o laranja só aparece ao apontar. Mantidos: Anton, rosa, amarelo e papel rasgado.
+
+## Capas dos Reels (fim de `ministerios.css`)
+
+Cada Reel (`.insta__tocar[data-ig]`) tem a capa real, salva como `assets/img/artes/imersao-reel-*.jpg` e `arca-reel-*.jpg` (230px, ~10-27 KB, recortadas sem o contador de visualizações), dentro de `.insta__capa > img`. As capas mostram pessoas, inclusive adolescentes da Imersão: **o usuário decidiu usar mesmo assim** ("é só baixar as capas e usar"); convém a igreja confirmar a autorização dos responsáveis. Sem a imagem, o cartão cai num fundo de cor chapada com o título (`::after`). Para salvar outra: abrir `instagram.com/PERFIL/reels/`, `zoom` com `save_to_disk` sobre o cartão (mouse fora) e recortar com System.Drawing (PowerShell; o Python daqui não tem Pillow).
+
+## Cliques sem espera (seção 11ao do CSS)
+
+A troca de página (`@view-transition`) levava ~0,6 s e parecia atraso no clique. Agora a página antiga some na hora e a nova faz só um fundido de .12s. `touch-action: manipulation` em links e botões tira o atraso de toque do celular. Não voltar a alongar essa transição.
+
+## Fonte dos títulos: Fraunces (seção 11ap do CSS)
+
+A pedido ("uma fonte mais agradável"), os títulos saíram da EB Garamond (fina e antiga) para a **Fraunces** (serifa de curvas macias, mais calorosa e legível no celular). `--serif` aponta para ela; o link do Google Fonts de todas as páginas pede `Fraunces:opsz,wght@9..144,500;600;700`. Corpo segue em Figtree; Fredoka (Lumi) e Anton (Imersão) não mudaram. Tracking dos títulos afrouxou para -.015em. Versão anterior: EB Garamond.
+
+## Agenda redesenhada (seção 11aq do CSS, `agenda.html` e `main.js`)
+
+A pedido ("a tela de agenda tem que melhorar e muito"). **Semana (REVERTIDA a pedido: o usuário preferia a lista original, uma linha por encontro, como na época do modo escuro; hoje é o HTML original com `.encontro__dia/nome/hora`; o texto a seguir descreve a versão descartada):** a semana inteira, um dia por linha (`.dia` > `.dia__nome` + `.dia__lista` de `.encontro`; dias sem encontro mostram "Sem encontro" apagado), horário em Fraunces, hoje com filete laranja e a palavra "hoje", e no topo `#agenda-proximo` com o próximo encontro ("Sábado, 06h · amanhã"), calculado em `main.js` a partir dos `.encontro[data-dia]` (que continuam sendo a fonte dos dados; para mudar um horário, editar o HTML). **Mês:** calendário sem caixas, hoje = círculo laranja, detalhe do dia no mesmo formato da Semana. **Ano:** voltou ao visual antigo de cartões (o usuário preferiu). As abas (pílula deslizante) não mudaram.
+
+## Pedido de oração refeito (seção 11ar do CSS, `oracao.html`)
+
+A pedido ("não está legal"): o formulário é o assunto. O pedido vem primeiro, num campo grande com caixa; "Sobre o quê" são opções em texto (radios `.assuntos__op`, sublinhado laranja no escolhido, como os filtros do Assista, nenhum vem marcado); nome e contato lado a lado. A lateral ficou só com o versículo (Fp 4:6, em Fraunces grande) e o convite ao círculo de oração de terça; a privacidade aparece só na abertura. Saíram o aviso "Só preencha se quiser que a gente responda" e a caixa "Prefiro que fique só com a equipe de intercessão".
+
+## O sol da home nas páginas internas (seção 11as do CSS)
+
+Retorno: "a home está bem trabalhada e o resto das abas não". Cada banda de título (`main > .faixa--titulo`: Agenda, Assista, Contato, Contribua, Entrar, Ministérios, Oração) ganhou o mesmo sol da home no canto direito, nascendo atrás da folha de baixo: disco laranja chapado (`::after`), dois anéis de luz e raios de laranja liso com máscara (`::before`), parado e atrás do texto. Posição por `--sol-x` e `--sol-y`; na Agenda (banda alta, por causa das abas) o sol fica na altura do título. No celular encosta na borda e os raios ficam a 60%. A chave PIX da Contribua virou o destaque da página (Fraunces grande). As páginas de ministério e o Sobre têm cabeçalho próprio e não ganharam o sol.
+
+## Contato: como chegar primeiro (seção 11at do CSS) e Ministérios maiores
+
+`contato.html`: o endereço vem grande no topo (`.chegar`), com "Traçar rota" e "Abrir no Google Maps" e o mapa ao lado em arco de porta (`.chegar__mapa`); Contatos e "Mandar uma mensagem" ficam na faixa de baixo. A seção "No mapa" no fim e o cartão de vidro sobre o mapa saíram. Em Ministérios, os cartões (`.mcartoes .mcard`) são maiores (nome em até 2,3rem, altura mínima 14rem, "Conhecer" no pé).
+
+## Cabeçalho assentado e logo limpa (seção 11au do CSS)
+
+Retorno: "tudo parece solto e voando". O cabeçalho deixou de ser uma pílula flutuante (com sombra e brilho): é uma barra branca colada no topo, de ponta a ponta, com um fio fino (`--areia`) embaixo e o conteúdo nas mesmas bordas da página (`.interno`: 1180px, goteira de 48px). No celular o menu abre por baixo dela, de ponta a ponta. A logo perdeu o círculo e o brilho: marca laranja (46×34) + "IBVS" em Fraunces + o nome da igreja em cinza. As bandas de título ganharam um fio embaixo, a linha de horizonte do sol (11as). Por cima da home o cabeçalho agora é sólido (antes flutuava sobre a abertura). Atenção: sem rodapé fora da home, as páginas terminam soltas no branco; se a sensação continuar, um fecho simples no fim de cada página é o próximo passo.
+
+## Seções com fundo e caixas (seção 11av do CSS)
+
+Retorno, de novo: "tudo parece solto e voando". A sensação vinha de branco puro sem borda entre as seções, conteúdo só em texto e fios, e títulos de seção do tamanho do título da página. Agora (fora das páginas `body.tema-*`, que têm paleta própria): as folhas **alternam branco e `--papel` (#FFF2E6, pêssego bem claro; era bege #F6F2EE, trocado a pedido)**, as ímpares (1ª, 3ª...) em bege, começando pela banda de título (a abertura da home e o banner do Sobre ficam de fora); os blocos (`.quadro`, `.pastores li`, `.bento__item`, `.lista-arco > li`, `.mcard`, `.novidade`, `.oracao__form`) são **cartões com fundo `--cartao` e borda fina** (bege nas folhas brancas, branco nas bege), raio 16px; títulos de seção menores (até 2,5rem). Esta seção volta um pouco do "sem caixas" do minimalismo (11s/11al), a pedido. Rodapé em todas as páginas ficou de fora de propósito (o usuário escolheu só fundos e caixas).
+
+**Atualização (11av): a cor das faixas.** Bege (#F6F2EE) e pêssego (#FFF2E6) foram recusados ("não fica bonita"). As faixas ímpares agora são **marrom-grafite quente `--papel` #231E1B**, com texto claro, e as pares ficam brancas (cartões `--cartao-claro` #F8F6F4). Dentro das faixas escuras os tokens `--grafite`, `--grafite-2`, `--areia`, `--brasa` e `--cartao` são **invertidos** (mesma técnica da 11p), então o que já usava esses tokens acompanha; cor escrita direto precisa de override (ex.: abas da Agenda, cartões do Ano, `.acao--escura`). Contraste conferido por script nas 9 páginas: só sobram os 2,6:1 do texto branco sobre o laranja `--ambar`, já aceitos pelo projeto.
+
+## TESTE: escuro como cor principal (seções 11aw e 11ax do CSS)
+
+Teste a pedido: todas as faixas, o cabeçalho, a abertura da home, o cartão do próximo encontro e o rodapé ficam em `--papel` (#231E1B), com os tokens invertidos (técnica da 11p). **Fora do teste:** as 6 páginas de ministério (`body.tema-*`), que continuam claras. Para desfazer, apagar as seções 11aw e 11ax. A 11ax preenche o que ficou vazio: versículo da home em painel, formulário de oração em caixas e etiquetas, Contribua com "Para onde vai" em três cartões (ministérios, ação social, casa) e Contato com os horários sob o endereço. Cor escrita direto (`#FFF`) em CSS novo costuma esquecer o escuro: conferir por script (fundo claro e contraste) nas 11 páginas, nos dois tamanhos, antes de dizer que terminou.
+
+## Navegação refeita, mapa e movimento (seções 11ay e 11az do CSS; main.js)
+
+A pedido ("melhore a navbar toda", "mais animações fluidas no site inteiro", "outro formato" de mapa). **Menu no computador:** um traço laranja (`.menu__trilho`, criado pelo `main.js`) desliza sob o link apontado e volta para a página atual; `Entrar` fica separado por um fio; o cabeçalho encolhe (68 para 56px) e ganha sombra ao rolar. **Celular:** gaveta que desce (`visibility`/`opacity`, nunca `display:none`, para poder animar), fundo escurecido (`.menu-fundo`, criado pelo JS, fecha ao tocar) e itens em cascata (`--i` posto pelo JS). **Mapa** de Contato: retângulo de cantos de 24px, 4:3 (o arco cortava o mapa). **Movimento (11az):** entrada do topo de cada página, cartões que sobem 4px ao apontar, sublinhado que cresce nos links, zoom lento nas imagens de cartão e, **onde o navegador suporta `animation-timeline: view()`, cartões que entram ao rolar (só CSS)**. Isso reabre o "sem animação ao rolar" de uma decisão antiga: foi pedido de novo pelo usuário; para tirar, apagar o bloco `@supports` no fim da 11az. Botões continuam sem elástico nem encolher (decisão antiga mantida) e nenhum clique espera animação.
+
+## Ministérios: tela refeita (fim de `ministerios.css`)
+
+Abertura maior (altura mínima ~84vh, nome até 10,5rem, texto em cascata), pilares e "Venha conhecer / Onde / Fale com a gente" em cartões com ícone em disco, e uma seção nova no fim de cada página (`.m-outros`): atalho para os outros cinco ministérios, que herda a paleta da página (só tokens). O Louvor ganhou as barras de som (laranja chapado, `.arte-louvor`) que faltavam; a abertura dele estava vazia. Cada ministério mantém a própria identidade (Imersão cartaz, Arca verde, Lumi infantil; Mulheres, Louvor e Ação social em laranja da igreja). Continuam claros: o teste do escuro (11aw/11ax) não chegou a elas.
+
+## Marca do cabeçalho e cartões de ministério (seção 11bd do CSS)
+
+A pedido, o cabeçalho mostra a **logo da igreja + IBVS** em Fraunces (sem o nome por extenso), em todas as páginas com menu; a logo completa continua no rodapé da home e na 404. O cartão de ministério deixou de ficar laranja "preso" depois de clicar e voltar: o preenchimento laranja vale só para `:hover` e `:focus-visible`, nunca para `:focus-within`.
+
+## Varredura geral (seções 11bd a 11bh do CSS e ajustes em main.js e ministerios.css)
+
+Varredura de todas as 17 páginas, em 390 e 1200 px, com script (overflow, imagem quebrada, contraste, alvo de toque, foco, erros de console) e captura de tela. Corrigido:
+- **Erro de JavaScript real:** em `main.js` a função do traço do menu se chamava `atual`, o mesmo nome de uma variável da Agenda (mesma IIFE, `var` içado), e dava `atual is not a function` na Agenda. Agora é `linkAtualMenu`. Ao criar variável nova em `main.js`, procurar o nome antes (`grep -n "\bnome\b"`).
+- **Texto de exemplo no ar:** `sobre.html` mostrava "Primeiro parágrafo da história", "Primeiro ponto" etc. e `contato.html` mostrava "(81) 00000-0000" com link para número falso. Tudo foi **comentado no HTML** (com o `TROCAR`), não apagado. Descomentar quando a igreja mandar o dado real.
+- Ícone do cartão "Onde" dos ministérios: era a cruz, agora é um pino (`.icone--pino`). Os ícones de `.m-info__item h3` usam máscara: **nunca pôr `background` colorido nem disco no próprio `.icone`**, ele apaga o desenho.
+- Foco visível da Imersão (contorno preto sobre a abertura preta), cartões de Novidades e "outros ministérios" com a mesma altura, cartões da área do membro no mesmo padrão do site, alvos de toque da marca e do "Todos os ministérios" da Lumi, barras do Louvor fora de trás do título, fonte certa nos cartões de "outros ministérios" (Lumi e Imersão), `prefers-reduced-motion` no menu e no cabeçalho.
+- Banner do Sobre refeito a partir do original de 5024×829 (`banner-ibvs-{1200,1800,2600,3600}.jpg`).
+- Em aberto, de propósito: texto branco sobre laranja `--ambar` (2,6:1, decisão antiga do projeto), páginas de ministério ainda claras (fora do teste do escuro), cabeçalhos h1→h3 sem h2 em Agenda, Assista e Ministérios, e-mail `contato@ibvs.com.br` não confirmado pela igreja.
+
+## Reels numa janela (seção 11bi do CSS; `main.js`)
+
+Antes o player do Instagram trocava o cartão por um iframe alto dentro da grade: a página crescia, a rolagem pulava e não havia como fechar. Agora o clique em `.insta__tocar` abre uma janela por cima da página (`.reel`, criada pelo JS): fundo escuro, player no centro (máx. 26rem × 50rem), X de 44px, link "Ver no Instagram". Fecha com X, Esc ou toque fora; o iframe é removido (o vídeo para), a rolagem não muda e o foco volta ao cartão. Tab fica preso dentro da janela. A página não é alterada enquanto ela está aberta (`html.reel-aberto { overflow: hidden }`). O player dos vídeos do YouTube (`.video__tocar`) continua inline, porque tem a mesma proporção da miniatura.
+
+## Desempenho (seções 11bj do CSS; `main.js`)
+
+A pedido ("sinto que o desempenho está diminuindo"), revisão só no código:
+- **CSS morto removido** (~22 KB): regras cujas classes não existem em nenhum HTML/JS (`vinheta__*`, `rede--*`, `fita`, `brasas`...), mais `@keyframes` sem uso. Para repetir: conferir classe por classe (`grep`), e **cuidado com classes montadas em JS** (`novidade--` + tema vêm de `dados/novidades.json`). **Nunca podar CSS com script que use deslocamentos de regras dentro de `@media`**: os índices são relativos ao bloco e apagam o começo do arquivo (aconteceu, foi restaurado do Git).
+- **Brasas da home** (50 pontinhos animados, escondidos por `display:none`) saíram do HTML e do CSS. **Inclinação 3D**: o JS ainda ligava `pointermove` em todos os cartões mesmo com o efeito desligado; removido.
+- **Animação que repete para sempre** (raios do sol, ondas, pétalas, bichinhos da Lumi) agora **para quando a seção sai da tela**: `main.js` põe a classe `pausada` em cada filho de `main` fora da área visível (`IntersectionObserver`).
+- **Cabeçalho**: não muda mais de altura ao rolar (a altura mudava o layout da página inteira e o conteúdo dava um pulo de 12px). Só a marca encolhe, por `transform`.
+- **Fonte do Google** deixou de bloquear a primeira pintura (`media="print"` + `onload`, com `<noscript>`); `display=swap` já estava.
+
+## Ministérios sem o molde repetido (fim de `ministerios.css`)
+
+Os três cartões iguais "Venha conhecer / Onde / Fale com a gente" saíram de Acao social, Arca, Imersão, Louvor e Mulheres. No lugar fica uma faixa só, `.m-participe` ("Como participar": dia e horário, botão do grupo, @ do Instagram quando existe e "Como chegar"). O endereço completo fica em Contato. A Lumi não tinha o bloco. **Mulheres, Louvor e Ação social** passaram para o marrom da home (`body.tema-mulheres/-louvor/-social` repõem os tokens escuros, as faixas e o cabeçalho); Arca, Imersão e Lumi mantêm a paleta própria. Faltam, com `TROCAR`: fotos reais, nome do líder e horário próprio de cada ministério. A intro (11bk do `style.css`) é o sol nascendo no horizonte sobre o marrom.
+
+## Fotos dos ministérios (`.m-fotos`, fim de `ministerios.css`)
+
+Cada página de ministério (menos a Lumi) tem, logo depois dos pilares, um bloco `<section class="m-fotos">` **comentado** com `TROCAR`: uma foto grande e duas menores (`{ministerio}-1.jpg` a `-3.jpg` em `assets/img/artes/`). Fica comentado porque não há foto real ainda e não se pode mostrar espaço vazio nem foto inventada. Para ligar: tirar o comentário, salvar as fotos (~1200px, JPEG leve), escrever o `alt` de cada uma. Crianças e adolescentes só com ok dos responsáveis. Tentamos tirar do Instagram: as miniaturas só têm 242px e os quadros de reel são aleatórios e escuros; o jeito certo é a igreja mandar os originais.
+
+**Mulheres = "Valiosas":** o ministério tem perfil próprio, @valiosasibvs ("Valiosas · Ministério de Mulheres da IBVS", bio: "Mulheres que vivem, servem e florescem em Deus. Fé • Comunhão • Propósito"). A página usa essas palavras nos pilares e linka o perfil. O número de WhatsApp que está na bio do perfil **não** foi copiado para o site (número de uma pessoa); pedir à liderança se pode divulgar. Evento de 24/10/2026 ("Lugar de Filha") já passou, então o cartaz não foi usado.

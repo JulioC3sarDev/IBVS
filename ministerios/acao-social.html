@@ -12,7 +12,8 @@
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/ministerios.css">
 </head>
@@ -82,25 +83,27 @@
       <p class="abertura-claro">O trabalho da igreja no bairro: o que fazemos e como ajudar.</p>
       <ul class="m-pilares"><li><b>Ouvir</b><span>Conhecer o bairro e as necessidades de quem mora por perto.</span></li><li><b>Cuidar</b><span>Levar o amor de Jesus em atitudes práticas, a quem está perto.</span></li><li><b>Acompanhar</b><span>Caminhar com quem precisa, sem pressa e com carinho.</span></li></ul>
 
+      <!-- TROCAR: fotos reais de Ação social (a igreja ainda vai mandar). Para ligar: tirar este comentário,
+           salvar as fotos em assets/img/artes/ (acao-social-1.jpg, acao-social-2.jpg, acao-social-3.jpg; ~1200px, JPEG leve) e
+           escrever o alt de cada uma descrevendo a cena. Só fotos que a igreja autorizou; crianças e adolescentes só com ok dos responsáveis.
+      <section class="m-fotos" aria-label="Ação social em ação">
+        <figure class="m-fotos__grande"><img src="../assets/img/artes/acao-social-1.jpg" alt="DESCREVER A CENA" width="1200" height="900" loading="lazy" decoding="async"></figure>
+        <figure><img src="../assets/img/artes/acao-social-2.jpg" alt="DESCREVER A CENA" width="800" height="600" loading="lazy" decoding="async"></figure>
+        <figure><img src="../assets/img/artes/acao-social-3.jpg" alt="DESCREVER A CENA" width="800" height="600" loading="lazy" decoding="async"></figure>
+      </section>
+      -->
+
       <!-- TROCAR: dia, horário e nome do líder deste ministério, quando a igreja passar -->
-      <div class="m-info">
-        <article class="m-info__item">
-          <h3><i class="icone icone--chama" aria-hidden="true"></i>Venha conhecer</h3>
+      <div class="m-participe">
+        <div class="m-participe__quando">
+          <h3>Como participar</h3>
           <p class="grande">Domingo, 10h30 e 18h30</p>
           <p>Nos cultos você conhece a equipe. Tem culto também na quarta, às 19h30.</p>
-        </article>
-        <article class="m-info__item">
-          <h3><i class="icone icone--cruz" aria-hidden="true"></i>Onde</h3>
-          <p class="grande">Rua Compositor Raul Valença, 73</p>
-          <p>Dois Unidos, Recife/PE &middot; CEP 52160-295</p>
-          <p><a class="vinculo" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener">Como chegar</a></p>
-        </article>
-        <article class="m-info__item">
-          <h3><i class="icone icone--biblia" aria-hidden="true"></i>Fale com a gente</h3>
-          <p class="grande">Grupo no WhatsApp</p>
-          <p><a class="vinculo" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Entrar no grupo da igreja</a></p>
-          <p><a class="vinculo" href="../contato.html">Outros contatos da igreja</a></p>
-        </article>
+        </div>
+        <div class="m-participe__acoes">
+          <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Entrar no grupo</a>
+          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener">Como chegar</a>
+        </div>
       </div>
     </div>
   </section>
@@ -112,6 +115,20 @@
         <p>&ldquo;Em verdade lhes digo que tudo o que vocês fizeram a algum desses meus pequenos irmãos, a mim o fizeram.&rdquo;</p>
         <cite>Mateus 25:40</cite>
       </blockquote>
+    </div>
+  </section>
+
+  <section class="faixa m-outros" aria-labelledby="outros-titulo">
+    <div class="interno">
+      <h2 id="outros-titulo">Conheça os outros ministérios</h2>
+      <ul class="m-outros__lista">
+        <li><a href="imersao.html"><small>Adolescentes e jovens</small><b>Imersão</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="arca.html"><small>Homens</small><b>Arca</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="lumi.html"><small>Crianças</small><b>Lumi</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="mulheres.html"><small>Mulheres</small><b>Rede de mulheres</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="louvor.html"><small>Música</small><b>Louvor</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+      </ul>
+      <a class="acao acao--linha" href="../ministerios.html">Ver todos os ministérios</a>
     </div>
   </section>
 

@@ -1,10 +1,6 @@
 /* Área do membro (fase 2, protótipo). Só carregada em entrar.html e membro.html.
    Usa os tokens do site; sem cor nova além do laranja e dos neutros. */
 
-.aviso-demo { background: #FFF4EA; border: 1px solid var(--ambar); border-radius: var(--curva-p); padding: var(--e3) var(--e4); margin-bottom: var(--e5); max-width: 62ch; }
-.aviso-demo b { color: var(--brasa); }
-.aviso-demo p { margin: .25rem 0 0; }
-
 .recado--erro { display: block; background: #FFF; color: var(--grafite); border: 1px solid var(--brasa); }
 
 /* Entrar */

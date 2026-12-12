@@ -12,7 +12,8 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -71,51 +72,40 @@
   <section class="faixa faixa--pedra">
     <div class="interno oracao">
       <aside class="oracao__lado">
-        <h2>Você não ora sozinho</h2>
-        <ul class="oracao__passos">
-          <li><b>Quem lê</b> Só a equipe de intercessão da igreja.</li>
-          <li><b>Privacidade</b> Nada do que você escrever é publicado.</li>
-          <li><b>Ore junto</b> Toda terça, às 14h, tem círculo de oração na igreja.</li>
-        </ul>
         <blockquote class="oracao__versiculo">
           <p>&ldquo;Não andem ansiosos por coisa alguma, mas em tudo, por meio da oração e da súplica, com ação de graças, apresentem os seus pedidos a Deus.&rdquo;</p>
           <cite>Filipenses 4:6</cite>
         </blockquote>
+        <p class="oracao__junto">Prefere orar com a gente? Toda terça, às 14h, tem círculo de oração na igreja.</p>
       </aside>
-      <div class="quadro">
+      <div class="oracao__form">
           <form class="forma" data-forma="oracao" novalidate>
             <p class="recado" role="status"></p>
 
-            <div class="campo">
-              <label for="nome">Seu nome</label>
-              <input type="text" id="nome" name="nome" autocomplete="name" required>
-            </div>
-
-            <div class="campo">
-              <label for="contato">WhatsApp ou e-mail</label>
-              <input type="text" id="contato" name="contato" autocomplete="tel">
-              <p class="campo__dica">Só preencha se quiser que a gente responda.</p>
-            </div>
-
-            <div class="campo">
-              <label for="assunto">Sobre o quê</label>
-              <select id="assunto" name="assunto">
-                <option>Saúde</option>
-                <option>Família</option>
-                <option>Trabalho ou estudos</option>
-                <option>Vida espiritual</option>
-                <option>Gratidão</option>
-                <option>Outro</option>
-              </select>
-            </div>
-
-            <div class="campo">
-              <label for="pedido">O pedido</label>
+            <div class="campo campo--pedido">
+              <label for="pedido">Pelo que você quer que a gente ore?</label>
               <textarea id="pedido" name="pedido" required></textarea>
             </div>
 
-            <div class="campo campo--marcar">
-              <label><input type="checkbox" name="reservado"> Prefiro que fique só com a equipe de intercessão</label>
+            <fieldset class="assuntos">
+              <legend>Sobre o quê</legend>
+              <label class="assuntos__op"><input type="radio" name="assunto" value="Saúde"><span>Saúde</span></label>
+              <label class="assuntos__op"><input type="radio" name="assunto" value="Família"><span>Família</span></label>
+              <label class="assuntos__op"><input type="radio" name="assunto" value="Trabalho ou estudos"><span>Trabalho ou estudos</span></label>
+              <label class="assuntos__op"><input type="radio" name="assunto" value="Vida espiritual"><span>Vida espiritual</span></label>
+              <label class="assuntos__op"><input type="radio" name="assunto" value="Gratidão"><span>Gratidão</span></label>
+              <label class="assuntos__op"><input type="radio" name="assunto" value="Outro"><span>Outro</span></label>
+            </fieldset>
+
+            <div class="oracao__duplo">
+              <div class="campo">
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" name="nome" autocomplete="name" required>
+              </div>
+              <div class="campo">
+                <label for="contato">WhatsApp ou e-mail</label>
+                <input type="text" id="contato" name="contato" autocomplete="tel">
+              </div>
             </div>
 
             <button class="acao acao--sol" type="submit">Enviar pedido</button>

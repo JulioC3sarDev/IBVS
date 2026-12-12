@@ -72,22 +72,12 @@
   }, { passive: true });
   atualizarRolagem();
 
-  // Inclinação 3D dos cartões, só com mouse
-  if (!reduzido && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    Array.prototype.forEach.call(document.querySelectorAll("main .rede, main .bento__item, main .evento"), function (cartao) {
-      cartao.setAttribute("data-inclina", "");
-      cartao.addEventListener("pointermove", function (ev) {
-        var r = cartao.getBoundingClientRect();
-        var px = (ev.clientX - r.left) / r.width - 0.5;
-        var py = (ev.clientY - r.top) / r.height - 0.5;
-        cartao.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
-        cartao.style.setProperty("--rx", (-py * 7).toFixed(2) + "deg");
-      });
-      cartao.addEventListener("pointerleave", function () {
-        cartao.style.removeProperty("--ry");
-        cartao.style.removeProperty("--rx");
-      });
-    });
+  /* ---- Economia: animações que repetem para sempre ficam paradas quando a seção está fora da tela ---- */
+  if ("IntersectionObserver" in window) {
+    var observaTela = new IntersectionObserver(function (itens) {
+      itens.forEach(function (i) { i.target.classList.toggle("pausada", !i.isIntersecting); });
+    }, { rootMargin: "80px 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main > *"), function (el) { observaTela.observe(el); });
   }
 
   /* ---- Menu no celular ---- */
@@ -117,6 +107,57 @@
     });
   }
 
+  /* ---- Menu: gaveta no celular (fundo escurecido, itens em cascata) ---- */
+  if (botao && menu) {
+    var fundo = document.createElement("div");
+    fundo.className = "menu-fundo";
+    fundo.setAttribute("aria-hidden", "true");
+    document.body.appendChild(fundo);
+    Array.prototype.forEach.call(menu.querySelectorAll("ul > li"), function (li, i) { li.style.setProperty("--i", i); });
+    var sincronizaFundo = function () { fundo.classList.toggle("ativo", menu.classList.contains("aberto")); };
+    new MutationObserver(sincronizaFundo).observe(menu, { attributes: true, attributeFilter: ["class"] });
+    fundo.addEventListener("click", function () {
+      menu.classList.remove("aberto");
+      botao.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  /* ---- Menu no computador: traço laranja que desliza entre os links ---- */
+  var lista = menu && menu.querySelector("ul");
+  if (lista && window.matchMedia) {
+    var trilho = document.createElement("span");
+    trilho.className = "menu__trilho menu__trilho--sem-anima";
+    trilho.setAttribute("aria-hidden", "true");
+    lista.appendChild(trilho);
+    var largo = window.matchMedia("(min-width: 921px)");
+    var linksMenu = function () {
+      return Array.prototype.filter.call(lista.querySelectorAll("a"), function (a) {
+        return !a.classList.contains("menu__cta") && !a.classList.contains("menu__rede");
+      });
+    };
+    var vaiPara = function (a, animado) {
+      if (!a || !largo.matches) { trilho.classList.remove("menu__trilho--ativo"); return; }
+      trilho.classList.toggle("menu__trilho--sem-anima", !animado);
+      var r = a.getBoundingClientRect(), l = lista.getBoundingClientRect();
+      var pad = 10;
+      trilho.style.setProperty("--x", (r.left - l.left + pad) + "px");
+      trilho.style.setProperty("--w", Math.max(0, r.width - pad * 2) + "px");
+      trilho.classList.add("menu__trilho--ativo");
+    };
+    var linkAtualMenu = function () { return lista.querySelector('a[aria-current="page"]'); };
+    var voltaAoAtual = function (animado) { vaiPara(linkAtualMenu(), animado); };
+    linksMenu().forEach(function (a) {
+      a.addEventListener("mouseenter", function () { vaiPara(a, true); });
+      a.addEventListener("focus", function () { vaiPara(a, true); });
+    });
+    lista.addEventListener("mouseleave", function () { voltaAoAtual(true); });
+    lista.addEventListener("focusout", function () { voltaAoAtual(true); });
+    window.addEventListener("resize", function () { voltaAoAtual(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { voltaAoAtual(false); });
+    window.addEventListener("load", function () { voltaAoAtual(false); });
+    window.__menuTrilho = voltaAoAtual;
+  }
+
   /* ---- Marca a página atual no menu ---- */
   var arquivo = location.pathname.split("/").pop() || "index.html";
   // dentro de /ministerios/, o item "Ministérios" do menu fica marcado
@@ -124,6 +165,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#menu a"), function (link) {
     if (link.getAttribute("href") === arquivo) link.setAttribute("aria-current", "page");
   });
+  if (window.__menuTrilho) window.__menuTrilho(false);
 
   /* ---- Agenda: abas (semana, mês, ano) e calendário ----
      Os eventos ficam em <ul id="eventos-dados"> no agenda.html, um <li>
@@ -230,6 +272,7 @@
       };
     });
     var hoje = new Date();
+
     var vistoAno = hoje.getFullYear(), vistoMes = hoje.getMonth();
     var escolhido = hoje.getDate();
 
@@ -559,20 +602,58 @@
       .catch(function () {});
   }
 
-  /* Reels do Instagram: o player oficial só carrega ao tocar (ele traz scripts e cookies do Instagram) */
+  /* Reels do Instagram: abrem numa janela por cima da página (a página não muda de tamanho nem de posição).
+     O player oficial só carrega ao tocar (ele traz scripts e cookies do Instagram).
+     Fecha com o X, com Esc ou tocando fora; o vídeo para e o foco volta para o cartão que foi tocado. */
+  var janelaReel = null, abriuReel = null;
+  function teclaReel(e) {
+    if (!janelaReel) return;
+    if (e.key === 'Escape') { e.preventDefault(); fechaReel(); return; }
+    if (e.key !== 'Tab') return;
+    var itens = janelaReel.querySelectorAll('button, a[href]');
+    if (!itens.length) return;
+    var primeiro = itens[0], ultimo = itens[itens.length - 1];
+    if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+  }
+  function fechaReel() {
+    if (!janelaReel) return;
+    janelaReel.remove(); janelaReel = null;
+    document.documentElement.classList.remove('reel-aberto');
+    document.removeEventListener('keydown', teclaReel);
+    if (abriuReel) { abriuReel.focus({ preventScroll: true }); abriuReel = null; }
+  }
+  function abreReel(b) {
+    var cam = (b.getAttribute('data-ig') || '').replace(/^[^/]+\//, '');
+    if (!/^(reel|p)\/[\w-]+$/.test(cam) || janelaReel) return;
+    var titulo = b.getAttribute('data-titulo') || 'Vídeo do Instagram';
+    abriuReel = b;
+    var j = document.createElement('div');
+    j.className = 'reel'; j.setAttribute('role', 'dialog'); j.setAttribute('aria-modal', 'true'); j.setAttribute('aria-label', titulo);
+    var fundo = document.createElement('div'); fundo.className = 'reel__fundo';
+    fundo.addEventListener('click', fechaReel);
+    var caixa = document.createElement('div'); caixa.className = 'reel__caixa';
+    var fechar = document.createElement('button');
+    fechar.type = 'button'; fechar.className = 'reel__fechar'; fechar.setAttribute('aria-label', 'Fechar vídeo');
+    fechar.innerHTML = '<span aria-hidden="true"></span>';
+    fechar.addEventListener('click', fechaReel);
+    var f = document.createElement('iframe');
+    f.className = 'reel__quadro'; f.src = 'https://www.instagram.com/' + cam + '/embed'; f.title = titulo;
+    f.setAttribute('allowtransparency', 'true');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    var l = document.createElement('a');
+    l.className = 'reel__link'; l.href = 'https://www.instagram.com/' + cam + '/'; l.target = '_blank'; l.rel = 'noopener';
+    l.textContent = 'Ver no Instagram';
+    caixa.appendChild(fechar); caixa.appendChild(f); caixa.appendChild(l);
+    j.appendChild(fundo); j.appendChild(caixa);
+    document.body.appendChild(j);
+    janelaReel = j;
+    document.documentElement.classList.add('reel-aberto');
+    document.addEventListener('keydown', teclaReel);
+    fechar.focus({ preventScroll: true });
+  }
   document.querySelectorAll('.insta__tocar').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var cam = (b.getAttribute('data-ig') || '').replace(/^[^/]+\//, '');
-      if (!/^(reel|p)\/[\w-]+$/.test(cam)) return;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.instagram.com/' + cam + '/embed';
-      f.title = b.getAttribute('data-titulo');
-      f.setAttribute('allowtransparency', 'true');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.className = 'insta__quadro';
-      b.replaceWith(f);
-    });
+    b.addEventListener('click', function () { abreReel(b); });
   });
 
   /* Novidades: lê dados/novidades.json (atualizado todo dia pelo GitHub Actions).
@@ -616,5 +697,34 @@
       })
       .catch(function () {});
   }
+
+  /* Adianta o que a próxima página vai pedir: ao apontar, focar ou tocar num link do
+     menu, o navegador já busca a página (e, no Sobre, as duas fotos grandes). Só
+     acontece com intenção, para não gastar dados de quem não clicou. */
+  (function () {
+    var feitos = {};
+    var extras = { 'sobre.html': ['assets/img/artes/banner-ibvs-1200.jpg', 'assets/img/artes/pastores-casal.jpg'] };
+    function adianta(url, tipo) {
+      if (feitos[url]) return; feitos[url] = 1;
+      var l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = url; if (tipo) l.as = tipo;
+      document.head.appendChild(l);
+    }
+    function alvo(e) {
+      var a = e.target.closest && e.target.closest('#menu a[href]');
+      if (!a || a.origin !== location.origin || a.pathname === location.pathname) return;
+      adianta(a.href);
+      var nome = a.pathname.split('/').pop();
+      if (nome === 'contato.html') ['https://maps.google.com', 'https://www.google.com'].forEach(function (o) {
+        if (feitos[o]) return; feitos[o] = 1;
+        var c = document.createElement('link'); c.rel = 'preconnect'; c.href = o; if (o.indexOf('www') > -1) c.crossOrigin = '';
+        document.head.appendChild(c);
+      });
+      (extras[nome] || []).forEach(function (img) { adianta(new URL(img, a.href).href, 'image'); });
+    }
+    ['pointerover', 'focusin', 'touchstart'].forEach(function (ev) {
+      document.addEventListener(ev, alvo, { passive: true });
+    });
+  })();
 
 })();

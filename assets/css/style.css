@@ -36,7 +36,7 @@
 
   /* --- Tipografia --- */
   --display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* interface: botões, horários, etiquetas */
-  --serif:   "EB Garamond", Garamond, "Palatino Linotype", Georgia, serif;           /* títulos e versículos */
+  --serif:   "Fraunces", "Iowan Old Style", Georgia, serif;           /* títulos e versículos */
   --corpo:   "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* --- Medidas --- */
@@ -140,10 +140,6 @@ main > .faixa:not(:first-child) {
 }
 
 /* Os arcos antigos do HTML não são mais usados */
-.arco { display: none; }
-
-.divisor-arco { height: 1px; margin: 2.5rem 0; background: var(--areia); border: 0; }
-.faixa--noite .divisor-arco { background: var(--fumaca); }
 
 /* ==========================================================
    3. Ações
@@ -235,7 +231,6 @@ main > .faixa:not(:first-child) {
 .menu a:hover { background: rgba(var(--ambar-rgb),.16); color: var(--marfim); }
 /* página atual: texto laranja sobre um fundo suave, sem competir com o botão "Entrar" */
 .menu a[aria-current="page"] { color: var(--ambar-claro); background: rgba(var(--ambar-rgb),.14); }
-
 
 .menu .menu__social { display: flex; gap: .3rem; margin-left: .4rem; }
 .menu .menu__rede {
@@ -442,11 +437,7 @@ main > .faixa:not(:first-child) {
 .lista-arco h3 a { text-decoration-color: var(--ambar); }
 .lista-arco p { color: var(--grafite-2); margin: 0; }
 .faixa--noite .lista-arco p { color: var(--marfim); opacity: .85; }
-.lista-arco .lista-arco__quando {
-  font-family: var(--display); font-weight: 600; font-size: .95rem;
-  line-height: 1.5; color: var(--brasa); margin: 0;
-}
-.faixa--noite .lista-arco__quando { color: var(--ambar-claro); }
+
 @media (min-width: 760px) {
   .lista-arco > li:has(.lista-arco__quando) { grid-template-columns: minmax(0, 1fr) 13rem; align-items: start; }
   .lista-arco__quando { text-align: right; }
@@ -461,13 +452,7 @@ main > .faixa:not(:first-child) {
   box-shadow: 0 1px 0 var(--areia), 0 8px 24px rgba(var(--noite-rgb),.05);
 }
 .faixa--clara .evento { background: var(--pedra); box-shadow: none; }
-.evento .evento__data {
-  font-family: var(--display); text-align: center; line-height: 1; margin: 0;
-  border-radius: 999px 999px 14px 14px;
-  background: var(--ambar); color: var(--tinta-sol); padding: .9rem .3rem .8rem;
-}
-.evento__data b { display: block; font-size: 1.7rem; font-weight: 800; letter-spacing: -.04em; }
-.evento__data span { display: block; font-size: .78rem; font-weight: 600; margin-top: .2rem; }
+
 .evento h3 { margin-bottom: .15em; }
 .evento p { color: var(--grafite-2); margin: 0; }
 
@@ -486,7 +471,7 @@ main > .faixa:not(:first-child) {
 .faixa--noite .citacao cite { color: var(--ambar-claro); }
 
 /* Cartões de redes e ministérios em destaque */
-.redes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
 .rede {
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .6rem;
   padding: clamp(1.4rem, 3vw, 1.9rem); min-height: 250px;
@@ -504,23 +489,13 @@ main > .faixa:not(:first-child) {
 .rede > * { position: relative; }
 .rede h3 { color: var(--marfim); font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.2rem); margin: 0; }
 .rede p { margin: 0; opacity: .88; max-width: min(20ch, 64%); }
-.rede .rede__quando { margin-top: auto; padding-top: 1rem; font: 600 .95rem/1.5 var(--display); color: var(--ambar-claro); opacity: 1; max-width: 64%; }
+
 .faixa--noite .rede { background: var(--noite-2); border: 1px solid var(--fumaca); }
-.rede--link:hover::before { transform: translateY(-8px); }
-.rede--link:focus-visible { outline-offset: 4px; }
+
 @media (min-width: 900px) { .rede--larga { grid-column: 1 / -1; min-height: 220px; } .rede--larga p { max-width: 46ch; } }
 
 /* Cada rede tem a cor da sua própria identidade (tiradas dos perfis no Instagram) */
-.rede--imersao { --rede-arco: linear-gradient(180deg, #F5DF92, #E9C85A 55%, #C9A63A); --rede-brilho: rgba(233,200,90,.32); }
-.rede--arca    { --rede-arco: linear-gradient(180deg, #3CC38A, #1E8F5F 55%, #0B5B3C); --rede-brilho: rgba(30,143,95,.45); }
-.rede--lumi    { --rede-arco: linear-gradient(180deg, #B28CFF, #8F5BF5 50%, #4C7DF0); --rede-brilho: rgba(143,91,245,.45); }
-.rede--mulheres { --rede-arco: linear-gradient(180deg, #FFB3CB, #F0789F 55%, #C04070); --rede-brilho: rgba(240,120,159,.4); }
-.rede--louvor   { --rede-arco: linear-gradient(180deg, #8FE6F0, #2EC4D6 55%, #1799AB); --rede-brilho: rgba(46,196,214,.4); }
-.rede--social   { --rede-arco: linear-gradient(180deg, #FF9F8F, #F0614A 55%, #C23A26); --rede-brilho: rgba(240,97,74,.4); }
-.rede--imersao .rede__quando, .rede--arca .rede__quando, .rede--lumi .rede__quando,
-.rede--mulheres .rede__quando, .rede--louvor .rede__quando, .rede--social .rede__quando { color: var(--marfim); }
-.rede__ver { margin-top: auto; padding-top: 1rem; font: 700 .95rem/1 var(--display); color: var(--marfim); }
-.rede__ver .icone { margin-left: .35rem; font-size: .8em; }
+
 /* na lista de ministérios, um pequeno arco com a cor da rede antes do nome */
 .lista-arco > li[class*="rede--"] h3::before {
   content: ""; display: inline-block; width: .5em; height: .65em; margin-right: .5em;
@@ -583,7 +558,7 @@ main > .faixa:not(:first-child) {
 .rodape li { margin-bottom: .5rem; }
 .rodape a { text-decoration: none; }
 .rodape a:hover { text-decoration: underline; text-decoration-color: var(--ambar); text-underline-offset: .22em; }
-.rodape__grade { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
 .rodape .marca { color: var(--ambar); }
 .rodape__base { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--fumaca); font-size: .9rem; opacity: .75; }
 
@@ -793,19 +768,7 @@ html { scrollbar-color: var(--ambar) var(--noite); }
 
 /* grade da primeira visita: o lema ocupa a peça laranja */
 .bento { display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr); }
-.bento__sol {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
-  background: var(--ambar); color: var(--tinta-sol);
-  border-radius: var(--curva); padding: clamp(1.6rem, 3.5vw, 2.4rem);
-}
-.bento__sol::after {
-  content: ""; position: absolute; right: -12%; bottom: -30%; width: 58%; aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 0 0; background: rgba(29,15,2,.12); pointer-events: none;
-}
-.bento__sol > * { position: relative; z-index: 1; }
-.bento__sol .citacao { max-width: 16ch; font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.7rem); }
-.bento__sol .citacao cite { color: var(--tinta-sol); opacity: .8; }
-.bento__sol .acao { align-self: flex-start; }
+
 .bento__item {
   background: var(--pedra-2); border-radius: var(--curva); padding: clamp(1.3rem, 2.5vw, 1.8rem);
   box-shadow: 0 1px 0 var(--areia), 0 10px 30px rgba(var(--noite-rgb),.06);
@@ -818,15 +781,6 @@ html { scrollbar-color: var(--ambar) var(--noite); }
 }
 
 /* o nome da igreja, enorme, sumindo no fim da página */
-.rodape__nome {
-  font-family: var(--display); font-weight: 800; line-height: .78; letter-spacing: -.06em;
-  font-size: clamp(6rem, 36vw, 24rem); max-width: none;
-  margin: 3rem 0 0; text-align: center; user-select: none;
-  background: linear-gradient(180deg, rgba(var(--ambar-rgb),.95), rgba(var(--ambar-rgb),.0) 82%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  overflow: hidden;
-}
-.rodape__nome + .rodape__base { margin-top: 1rem; }
 
 /* ==========================================================
    11d. Movimento
@@ -887,29 +841,12 @@ body.vinheta-ativa:not(.vinheta-fim) .alvorada h1 .linha > span,
 body.vinheta-ativa:not(.vinheta-fim) .alvorada__lugar,
 body.vinheta-ativa:not(.vinheta-fim) .alvorada .acoes,
 body.vinheta-ativa:not(.vinheta-fim) .alvorada .acoes .acao,
-body.vinheta-ativa:not(.vinheta-fim) .alvorada__brasas { animation: none; opacity: 0; }
 
 @keyframes sol-nasce  { from { opacity: 0; transform: translateY(46%) scale(.82); } to { opacity: 1; transform: none; } }
 @keyframes sol-respira { 50% { scale: 1.035; } }
 @keyframes entra-pop  { from { opacity: 0; transform: translateY(18px) scale(.5) rotate(-8deg); } to { opacity: 1; transform: none; } }
 @keyframes linha-sobe { from { opacity: 0; transform: translateY(115%) rotate(4deg); } to { opacity: 1; transform: none; } }
 @keyframes sobe-suave { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-
-/* Brasas: pontos de luz que sobem devagar pelo céu da abertura */
-.alvorada__brasas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.alvorada__brasas i {
-  position: absolute; bottom: -12px; left: var(--x);
-  width: var(--t); height: var(--t); border-radius: 50%;
-  background: var(--ambar-claro); box-shadow: 0 0 12px 3px rgba(var(--ambar-rgb),.75);
-  opacity: 0;
-  animation: brasa-sobe var(--v) linear var(--a) infinite;
-}
-@keyframes brasa-sobe {
-  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
-  12%  { opacity: .95; }
-  50%  { transform: translate(var(--dx), -42vh) scale(.85); }
-  100% { opacity: 0; transform: translate(calc(var(--dx) * -.6), -90vh) scale(.2); }
-}
 
 /* ---- Botões elásticos, com um brilho que passa ---- */
 .acao { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .45s var(--mola), box-shadow .3s ease; }
@@ -935,20 +872,8 @@ body.vinheta-ativa:not(.vinheta-fim) .alvorada__brasas { animation: none; opacit
 }
 
 /* ---- Fita em movimento (frase que corre) ---- */
-.faixa--fita { padding-block: clamp(1.2rem, 3vw, 2rem) calc(clamp(1.2rem, 3vw, 2rem) + var(--raio-faixa) * .6); overflow: hidden; }
-main > .faixa.faixa--fita:not(:first-child) { padding-top: calc(clamp(1.2rem, 3vw, 2rem) + var(--raio-faixa) * .5); }
-.fita__grupo { display: flex; flex: none; }
-.fita__trilho { display: flex; width: max-content; animation: fita 38s linear infinite; }
-.fita__trilho span {
-  display: flex; align-items: center; gap: clamp(1.4rem, 4vw, 3rem); padding-right: clamp(1.4rem, 4vw, 3rem);
-  font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: 1; white-space: nowrap;
-  font-size: clamp(2rem, 1.2rem + 4.5vw, 4.5rem); color: var(--tinta-sol);
-}
-.fita__trilho span::after {
-  content: ""; width: .5em; aspect-ratio: 3 / 4; flex: none; border-radius: 999px 999px 0 0; background: var(--tinta-sol); opacity: .85;
-}
+
 @keyframes fita { to { transform: translateX(-50%); } }
-.faixa--fita:hover .fita__trilho { animation-play-state: paused; }
 
 /* ==========================================================
    11e. Elementos bíblicos
@@ -988,10 +913,6 @@ a:hover > .seta, a:hover .seta { translate: 4px 0; }
 }
 
 /* na fita, a cruz separa as frases */
-.fita__trilho span::after {
-  width: .6em; aspect-ratio: 1; border-radius: 0; opacity: .9; background: var(--tinta-sol);
-  -webkit-mask: var(--i-cruz) center / contain no-repeat; mask: var(--i-cruz) center / contain no-repeat;
-}
 
 /* ---- Seção "Jesus no centro" ---- */
 .faixa--jesus { overflow: hidden; text-align: center; }
@@ -1005,14 +926,8 @@ a:hover > .seta, a:hover .seta { translate: 4px 0; }
   mask-image: radial-gradient(circle, #000 12%, transparent 62%);
   animation: gira 200s linear infinite;
 }
-.jesus__cruz {
-  position: relative; width: clamp(64px, 10vw, 96px); aspect-ratio: 1; margin: 0 auto 1.6rem;
-  color: var(--ambar); font-size: clamp(64px, 10vw, 96px);
-  filter: drop-shadow(0 0 22px rgba(var(--ambar-rgb), .75));
-  animation: cruz-luz 5s ease-in-out infinite;
-}
-.jesus__cruz .icone { width: 100%; height: 100%; }
-@keyframes cruz-luz { 50% { filter: drop-shadow(0 0 40px rgba(var(--ambar-rgb), 1)); scale: 1.05; } }
+
+
 .faixa--jesus h2 { max-width: 16ch; margin-inline: auto; }
 .jesus__versiculo { margin: 1.6rem auto 0; max-width: 34ch; }
 .jesus__versiculo p {
@@ -1023,27 +938,8 @@ a:hover > .seta, a:hover .seta { translate: 4px 0; }
 .jesus__versiculo cite, .jesus__item cite {
   display: block; margin-top: 1rem; font: 700 1rem/1 var(--display); font-style: normal; color: var(--ambar-claro);
 }
-.jesus__trio { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); text-align: left; }
-.jesus__item {
-  padding: clamp(1.4rem, 3vw, 1.9rem); border-radius: var(--curva);
-  background: rgba(255, 239, 226, .05); border: 1px solid var(--fumaca);
-  transition: transform .5s var(--mola), border-color .3s ease, background-color .3s ease;
-}
-.jesus__item:hover { transform: translateY(-6px); border-color: rgba(var(--claro-rgb), .5); background: rgba(255, 239, 226, .08); }
-.jesus__selo {
-  display: grid; place-items: center; width: 3.6rem; height: 4.3rem; margin-bottom: 1.1rem; font-size: 1.7rem;
-  border-radius: 999px 999px 14px 14px; color: var(--tinta-sol);
-  background: linear-gradient(180deg, var(--ambar-claro), var(--ambar) 60%, var(--ambar-meio));
-  box-shadow: 0 0 0 5px rgba(var(--ambar-rgb), .16);
-}
-.jesus__item h3 { color: var(--marfim); margin-bottom: .5em; }
-.jesus__item p { color: rgba(255, 239, 226, .82); font-size: 1rem; margin: 0; }
-.jesus__nota { margin: 2rem auto 0; font-size: .9rem; opacity: .65; max-width: none; }
 
 /* Versículo no rodapé */
-.rodape__versiculo { margin: 0 0 2.2rem; max-width: none; text-align: center; font: 600 clamp(1rem, .9rem + .5vw, 1.2rem)/1.4 var(--display); color: var(--marfim); }
-.rodape__versiculo .icone { display: block; margin: 0 auto .9rem; font-size: 1.9rem; color: var(--ambar); }
-.rodape__versiculo small { display: block; margin-top: .3rem; font-size: .9rem; color: var(--ambar-claro); font-weight: 600; }
 
 /* ==========================================================
    12. Abertura: a porta se abre para o amanhecer
@@ -1076,104 +972,27 @@ a:hover > .seta, a:hover .seta { translate: 4px 0; }
 body.vinheta-ativa { overflow: hidden; }
 
 /* Ato 1: céu de madrugada, com estrelas âmbar que acendem em ondas */
-.vinheta__estrelas {
-  position: absolute; inset: -4%; opacity: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 20px 30px, #FFD9B8, transparent),
-    radial-gradient(1px 1px at 90px 120px, rgba(255,200,150,.8), transparent),
-    radial-gradient(1.5px 1.5px at 160px 60px, rgba(var(--claro-rgb),.95), transparent),
-    radial-gradient(1px 1px at 230px 180px, #FFD9B8, transparent);
-  background-size: 260px 220px, 310px 260px, 370px 300px, 430px 340px;
-  animation: v-estrelas var(--tempo) ease forwards;
-}
 
 /* Câmera: um avanço lento durante toda a cena, para a imagem nunca ficar parada */
-.vinheta__palco {
-  position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: center;
-  gap: calc(var(--porta-l) * .12);
-  transform: translateY(-2vmin);
-  animation: v-camera var(--tempo) cubic-bezier(.45, 0, .25, 1) both;
-  will-change: transform;
-}
 
 /* O foco: caixa do tamanho da porta; tudo que brilha nasce do centro dela */
-.vinheta__foco { position: relative; width: var(--porta-l); height: calc(var(--porta-l) * 1.3); }
-.vinheta__foco > * { position: absolute; pointer-events: none; }
-
-.vinheta__brilho {
-  left: 50%; top: 55%; width: calc(var(--porta-l) * 3.6); aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(var(--ambar-rgb),.62), transparent 62%);
-  opacity: 0; animation: v-brilho var(--tempo) ease-in-out forwards;
-  will-change: transform, opacity;
-}
 
 /* Raios de sol: abrem em leque, girando devagar o tempo todo */
-.vinheta__raios {
-  left: 50%; top: 55%; width: 230vmin; aspect-ratio: 1;
-  background: repeating-conic-gradient(from 0deg, rgba(var(--claro-rgb),.55) 0 2.4deg, transparent 2.4deg 9deg);
-  -webkit-mask-image: radial-gradient(circle, #000 6%, transparent 60%);
-  mask-image: radial-gradient(circle, #000 6%, transparent 60%);
-  opacity: 0; animation: v-raios var(--tempo) cubic-bezier(.25, .6, .3, 1) forwards;
-  will-change: transform, opacity;
-}
 
 /* Anéis de luz, um atrás do outro, como ondas na água */
-.vinheta__anel {
-  left: 50%; top: 55%; width: calc(var(--porta-l) * 1.1); aspect-ratio: 1; border-radius: 50%;
-  border: 2px solid rgba(var(--claro-rgb),.8); box-shadow: 0 0 24px rgba(var(--ambar-rgb),.5);
-  opacity: 0;
-  animation: v-anel 2s cubic-bezier(.15, .6, .25, 1) calc(var(--tempo) * .46 + var(--i, 0) * .28s) forwards;
-}
-.vinheta__anel:nth-of-type(2) { --i: 1; }
-.vinheta__anel:nth-of-type(3) { --i: 2; }
 
 /* Ato 2: o sol, uma bola de luz que sobe do chão */
-.vinheta__luz {
-  left: 50%; top: 50%; width: calc(var(--porta-l) * .26); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #FFD9B8, var(--ambar-claro) 40%, var(--ambar));
-  box-shadow: 0 0 22px 6px rgba(var(--claro-rgb),.75), 0 0 80px 22px rgba(var(--ambar-rgb),.5);
-  opacity: 0; transform-origin: 50% 100%;
-  animation: v-sol var(--tempo) both;
-  will-change: transform, opacity;
-}
 
 /* Ato 3: a porta. Brota do chão com elástico e, no fim, a câmera a atravessa */
-.vinheta__porta {
-  inset: 0; border-radius: 999px 999px 0 0;
-  background: linear-gradient(180deg, var(--ambar-claro), var(--ambar) 52%, var(--ambar-meio));
-  box-shadow: 0 0 60px rgba(var(--ambar-rgb),.55);
-  transform-origin: 50% 88%; will-change: transform;
-  animation: v-porta var(--tempo) both;
-}
+
 /* Ato 4: a logo abre as asas dentro da porta */
-.vinheta__marca {
-  position: absolute; left: 50%; top: 58%; width: 84%;
-  color: var(--noite);
-  opacity: 0; will-change: transform, opacity;
-  animation: v-marca var(--tempo) both;
-}
 
 /* Reflexo de lente: uma linha de luz que cruza a tela no auge */
-.vinheta__raio-h {
-  left: -100vmax; width: 200vmax; top: 55%; height: 2px;
-  background: linear-gradient(90deg, transparent, #FFB07A 30%, #FFE6D3 50%, #FFB07A 70%, transparent);
-  box-shadow: 0 0 20px 3px rgba(var(--claro-rgb),.7);
-  opacity: 0; animation: v-raioh var(--tempo) ease forwards;
-}
 
 /* Faíscas: sobem em arco, balançando */
-.vinheta__faiscas { inset: 0; }
-.vinheta__faiscas i {
-  position: absolute; left: calc(50% + var(--x)); bottom: 28%;
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--ambar-claro); box-shadow: 0 0 10px 2px rgba(var(--ambar-rgb),.9);
-  opacity: 0;
-  animation: v-faisca 2.4s cubic-bezier(.2, .6, .3, 1) calc(var(--tempo) * .45 + var(--d)) forwards;
-}
 
 /* Ato 5: nome e assinatura */
-.vinheta__texto { text-align: center; animation: v-texto-sai var(--tempo) cubic-bezier(.5, 0, .75, 0) forwards; }
+
 .vinheta__nome {
   display: flex; justify-content: center; gap: .02em; margin: 0; max-width: none;
   font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -.04em;
@@ -1187,107 +1006,31 @@ body.vinheta-ativa { overflow: hidden; }
 .vinheta__nome span:nth-child(2) { --n: 1; }
 .vinheta__nome span:nth-child(3) { --n: 2; }
 .vinheta__nome span:nth-child(4) { --n: 3; }
-.vinheta__sub {
-  margin: .2em 0 0; max-width: none;
-  font-family: var(--display); font-weight: 600; font-size: clamp(.8rem, 2.3vmin, 1.1rem);
-  color: var(--ambar-claro); opacity: 0;
-  animation: v-sub 1.1s cubic-bezier(.2, .8, .2, 1) calc(var(--tempo) * .68) forwards;
-}
-
-.vinheta__pular {
-  position: absolute; bottom: 1.5rem; right: 1.5rem; z-index: 3;
-  font-family: var(--display); font-weight: 600; font-size: .9rem;
-  background: rgba(var(--ambar-rgb),.12); color: var(--aurora);
-  border: 1px solid rgba(var(--claro-rgb),.4); border-radius: 999px;
-  padding: .6rem 1.2rem; min-height: 44px; cursor: pointer;
-  opacity: 0; animation: v-surge .4s ease 1s forwards;
-  transition: background-color .2s ease, transform .3s var(--elastico);
-}
-.vinheta__pular:hover { background: rgba(var(--ambar-rgb),.3); transform: translateY(-2px); }
 
 /* ---- Roteiro (percentuais da duração total) ---- */
 
-@keyframes v-camera {
-  0%   { transform: translateY(-2vmin) scale(1.12); }
-  64%  { transform: translateY(-2vmin) scale(1.0); }
-  100% { transform: translateY(-2vmin) scale(1.0); }
-}
 
-@keyframes v-estrelas {
-  0%   { opacity: 0; transform: translateY(2%); }
-  16%  { opacity: .55; }
-  26%  { opacity: .95; }
-  34%  { opacity: .6; }
-  46%  { opacity: 1; }
-  70%  { opacity: .9; transform: translateY(-1%); }
-  84%, 100% { opacity: 0; transform: translateY(-1%); }
-}
+
+
 
 /* O sol: agacha (antecipação), estica na subida, achata ao chegar, some na porta */
-@keyframes v-sol {
-  0%, 5%  { opacity: 0; transform: translate(-50%, calc(-50% + 46vmin)) scale(.5, .5); animation-timing-function: ease-out; }
-  11%     { opacity: 1; transform: translate(-50%, calc(-50% + 44vmin)) scale(.8, .8); animation-timing-function: ease-in-out; }
-  17%     { opacity: 1; transform: translate(-50%, calc(-50% + 46vmin)) scale(1.18, .78); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  32%     { opacity: 1; transform: translate(-50%, calc(-50% - 1vmin)) scale(.82, 1.3); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  37%     { opacity: 1; transform: translate(-50%, calc(-50% + 1.5vmin)) scale(1.22, .8); animation-timing-function: ease-out; }
-  41%     { opacity: 1; transform: translate(-50%, -50%) scale(1, 1); animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
-  47%     { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
-  100%    { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
-}
+
 
 /* A porta: brota do chão, estica além do ponto, achata, assenta; no fim, a câmera a atravessa */
-@keyframes v-porta {
-  0%, 36% { opacity: 0; transform: scale(.7, 0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  37%     { opacity: 1; transform: scale(.7, 0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  46%     { opacity: 1; transform: scale(.94, 1.12); animation-timing-function: ease-in-out; }
-  51%     { opacity: 1; transform: scale(1.06, .95); animation-timing-function: ease-in-out; }
-  55%     { opacity: 1; transform: scale(.98, 1.02); animation-timing-function: ease-out; }
-  58%     { opacity: 1; transform: scale(1, 1); }
-  76%     { opacity: 1; transform: scale(1, 1); animation-timing-function: ease-in-out; }
-  80%     { opacity: 1; transform: scale(.94, .94); animation-timing-function: cubic-bezier(.7, 0, .95, .35); }
-  100%    { opacity: 1; transform: scale(30); }
-}
+
 
 /* A logo: abre as asas com elástico, respira e some antes da câmera chegar */
-@keyframes v-marca {
-  0%, 50% { opacity: 0; transform: translate(-50%, -50%) scale(.3, .3); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-  51%     { opacity: 1; transform: translate(-50%, -50%) scale(.3, .3); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-  63%     { opacity: 1; transform: translate(-50%, -50%) scale(1, 1); animation-timing-function: ease-in-out; }
-  72%     { opacity: 1; transform: translate(-50%, -50%) scale(1.04, 1.04); animation-timing-function: ease-in; }
-  80%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2, 1.2); }
-}
 
-@keyframes v-brilho {
-  0%, 30% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
-  47%     { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  72%     { opacity: .9; transform: translate(-50%, -50%) scale(1.12); }
-  88%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
-}
 
-@keyframes v-raios {
-  0%, 40% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-30deg); }
-  58%     { opacity: 1; transform: translate(-50%, -50%) scale(.9) rotate(-8deg); }
-  80%     { opacity: .8; transform: translate(-50%, -50%) scale(1.45) rotate(14deg); }
-  92%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7) rotate(22deg); }
-}
 
-@keyframes v-anel {
-  0%   { opacity: .9; transform: translate(-50%, -50%) scale(.35); }
-  100% { opacity: 0;  transform: translate(-50%, -50%) scale(3.6); }
-}
 
-@keyframes v-raioh {
-  0%, 44% { opacity: 0; transform: scaleX(0); }
-  51%     { opacity: 1; transform: scaleX(1); }
-  66%, 100% { opacity: 0; transform: scaleX(1.2); }
-}
 
-@keyframes v-faisca {
-  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
-  14%  { opacity: 1; }
-  50%  { transform: translate(calc(var(--dx) * 1.2), -20vmin) scale(.8); }
-  100% { opacity: 0; transform: translate(calc(var(--dx) * -.4), -44vmin) scale(.15); }
-}
+
+
+
+
+
+
 
 /* Cada letra: sobe esticada, passa do ponto, achata ao pousar e assenta (quique) */
 @keyframes v-letra {
@@ -1298,9 +1041,9 @@ body.vinheta-ativa { overflow: hidden; }
   82%  { opacity: 1; transform: translateY(-3%) scale(.98, 1.03); animation-timing-function: ease-in-out; }
   100% { opacity: 1; transform: translateY(0) scale(1, 1); }
 }
-@keyframes v-sub { from { opacity: 0; letter-spacing: .32em; transform: translateY(.4em); } to { opacity: 1; letter-spacing: .04em; transform: none; } }
-@keyframes v-texto-sai { 0%, 74% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; transform: translateY(-1.4vmin) scale(1.06); } }
-@keyframes v-surge { to { opacity: 1; } }
+
+
+
 
 /* ==========================================================
    11f. Ritmo e espaçamento
@@ -1341,7 +1084,7 @@ body.vinheta-ativa { overflow: hidden; }
 .lista-arco > li { padding: var(--miolo); }
 .rede { padding: var(--miolo); gap: var(--e2); }
 .bento__item, .m-info__item { padding: var(--miolo); }
-.jesus__item { padding: var(--miolo); }
+
 .bento__item h3, .m-info__item h3, .jesus__item h3 { margin-bottom: .55em; }
 
 /* texto corrido: ritmo de leitura */
@@ -1354,7 +1097,7 @@ ul, ol { margin-bottom: 1.15em; }
 
 /* rodapé: colunas com mais ar, base separada */
 .rodape { padding-top: calc(var(--respiro) * .9); }
-.rodape__grade { gap: var(--e5) var(--e6); }
+
 .rodape li { margin-bottom: .6rem; }
 .rodape h4 { margin-bottom: var(--e3); }
 .rodape__base { margin-top: var(--e5); padding-top: var(--e4); }
@@ -1404,8 +1147,6 @@ ul, ol { margin-bottom: 1.15em; }
    Versículo = citação com aspas grandes em laranja, filete
    em arco e a referência numa etiqueta. Só CSS: o HTML não muda.
    ========================================================== */
-.banner { margin: 0; border-radius: var(--curva); overflow: hidden; border: 1px solid var(--fumaca); box-shadow: 0 24px 60px -28px rgba(var(--noite-rgb), .55); }
-.banner img { display: block; width: 100%; height: auto; min-height: 9.5rem; object-fit: cover; object-position: 72% 50%; }
 
 .faixa--jesus .jesus__versiculo, .m-versiculo blockquote {
   position: relative; width: 100%; max-width: 54rem; margin-inline: auto; padding: clamp(3.6rem, 6vw, 4.6rem) clamp(1.5rem, 6vw, 4.5rem) clamp(1.8rem, 4vw, 2.6rem);
@@ -1422,13 +1163,6 @@ ul, ol { margin-bottom: 1.15em; }
   font: 700 .9rem/1 var(--display); letter-spacing: .02em; font-style: normal;
   color: var(--ambar-claro); background: rgba(var(--ambar-rgb), .14); border: 1px solid rgba(var(--ambar-rgb), .35);
 }
-.jesus__item { display: flex; flex-direction: column; align-items: flex-start; }
-.jesus__item p { font-size: 1.05rem; line-height: 1.55; font-style: italic; }
-.jesus__item cite { margin-top: auto; }
-.jesus__item p + cite { margin-top: 1.2rem; }
-
-.rodape__versiculo { max-width: 46ch; margin-inline: auto; padding-top: 1.4rem; border-top: 1px solid rgba(var(--ambar-rgb), .28); font-style: italic; }
-.rodape__versiculo small { display: inline-block; margin-top: .7rem; padding: .3rem .8rem; border-radius: 999px; font-style: normal; background: rgba(var(--ambar-rgb), .14); }
 
 /* Vídeos (seção 11g) */
 .videos { display: grid; gap: var(--e3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: var(--e5); text-align: left; }
@@ -1452,7 +1186,7 @@ main > .faixa.faixa--banner { padding: 0; overflow: hidden; }
 @media (max-width: 760px) {
   .faixa--banner img { aspect-ratio: auto; height: 11rem; object-fit: cover; object-position: 4% 50%; }
 }
-.lideres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 260px)); justify-content: center; gap: var(--e5); margin-top: var(--e5); }
+
 .lider { text-align: center; }
 .lider__foto { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--curva) var(--curva); overflow: hidden; border: 1px solid rgba(var(--ambar-rgb), .4); box-shadow: 0 0 0 8px rgba(var(--ambar-rgb), .1), 0 26px 50px -24px rgba(var(--ambar-rgb), .55); background: var(--noite); }
 .lider__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transition: scale .8s var(--suave); }
@@ -1468,17 +1202,13 @@ main > .faixa.faixa--banner { padding: 0; overflow: hidden; }
 main > .faixa:not(.faixa--titulo):not(.faixa--fita):not(.faixa--banner) { padding-bottom: calc(var(--respiro) * .85); }
 .faixa--jesus .jesus__versiculo { margin-top: var(--e4); }
 .faixa--jesus .jesus__versiculo p, .m-versiculo blockquote p { max-width: none; text-wrap: pretty; }
-.jesus__cruz { margin-bottom: var(--e3); }
-.jesus__trio { margin-top: var(--e5); align-items: stretch; }
-.jesus__nota { margin-top: var(--e4); }
-.faixa--fita { padding-block: 2.2rem; }
+
 .videos, .novidades, .lideres { margin-top: var(--e5); }
 
 /* Simetria: a folha seguinte cobre os últimos --raio-faixa de baixo, então
    o padding de baixo soma esse valor e o de cima fica igual ao respiro. */
 main > .faixa:not(.faixa--titulo):not(.faixa--fita):not(.faixa--banner) { padding-bottom: calc(var(--respiro) + var(--raio-faixa)); }
 main > .faixa:not(:first-child):not(.faixa--titulo):not(.faixa--fita):not(.faixa--banner) { padding-top: var(--respiro); }
-main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + var(--raio-faixa)); }
 
 /* Alinhamento: cabeçalho e cartão do próximo encontro seguem as mesmas bordas do conteúdo */
 .topo { max-width: calc(var(--limite) - 2 * var(--goteira)); }
@@ -1496,9 +1226,6 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 
 /* Rodapé: linhas e blocos ocupam a largura do conteúdo (o max-width global dos <p> encurtava) */
 .rodape__base { max-width: none; }
-.rodape__versiculo { max-width: none; padding-inline: clamp(0rem, 14%, 14rem); }
-.rodape__versiculo small { display: table; margin: .9rem auto 0; }
-.rodape__versiculo { margin-top: var(--e5); padding-top: var(--e4); }
 
 /* Botão e link lado a lado ficam alinhados pelo centro */
 .acoes { align-items: center; }
@@ -1507,7 +1234,6 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 /* Novidades vindas do Instagram (dados/novidades.json) */
 .novidade--arca { --tag-fundo: #8FE3B5; --tag-texto: #06301C; }
 .novidade__texto { margin: 0; }
-
 
 /* ==========================================================
    11h. Cartões da página Ministérios
@@ -1524,14 +1250,7 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 }
 .mcard:hover { transform: translateY(-6px); border-color: var(--m1); box-shadow: 0 26px 50px -26px var(--m1); }
 .mcard:focus-visible { outline: 3px solid var(--m1); outline-offset: 4px; }
-.mcard__porta {
-  display: grid; place-items: center; width: 100%; height: clamp(8.5rem, 16vw, 10rem); margin-bottom: var(--e2);
-  border-radius: 999px 999px .9rem .9rem; color: var(--m-tinta); overflow: hidden;
-  background: linear-gradient(180deg, var(--m1), var(--m2));
-  box-shadow: inset 0 -26px 40px -26px rgba(0, 0, 0, .35);
-}
-.mcard__porta svg { width: clamp(5rem, 9vw, 6.4rem); height: auto; max-width: none; margin-top: 1.2rem; transition: transform .6s var(--mola); }
-.mcard:hover .mcard__porta svg { transform: translateY(-4px) scale(1.08) rotate(-3deg); }
+
 .mcard__para { padding: .3rem .75rem; border-radius: 999px; font: 700 .85rem/1 var(--display); color: var(--m1); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); }
 .mcard h3 { margin: var(--e1) 0 0; color: var(--marfim); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
 .mcard .mcard__texto { margin: 0; max-width: none; color: rgba(255, 239, 226, .85); }
@@ -1550,7 +1269,6 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 .mcard--social { --m1: #FF9D86; --m2: #F0644C; --m-tinta: #440D05; }
 @media (prefers-reduced-motion: reduce) { .mcard, .mcard__porta svg, .mcard__ver .seta { transition: none; } .mcard:hover { transform: none; } }
 
-
 /* ==========================================================
    11i. Quadros (Ministérios, Oração, Contribua, Contato)
    Mesmo ritmo da home: folhas índigo como base (60%), pêssego
@@ -1563,7 +1281,7 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 .faixa--noite .quadro { background: var(--noite-2); border: 1px solid var(--fumaca); color: var(--marfim); }
 .faixa--noite .quadro > * { position: relative; }
 .quadro > h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); margin-bottom: var(--e3); }
-.quadro .quadro__sub { margin-top: var(--e5); }
+
 .quadro .forma { max-width: none; }
 .quadro .forma > :last-child { margin-bottom: 0; }
 .quadro .dados li:last-child { border-bottom: 0; }
@@ -1582,14 +1300,11 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 .oracao { display: grid; gap: var(--e5); grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 @media (min-width: 900px) { .oracao { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 5rem); } }
 .oracao__lado h2 { margin-bottom: var(--e3); }
-.oracao__passos { list-style: none; margin: 0 0 var(--e5); padding: 0; display: grid; gap: var(--e2); }
-.oracao__passos li { margin: 0; padding: var(--e2) var(--e3); border-radius: var(--curva-p); background: rgba(255, 255, 255, .06); border-left: 4px solid var(--ambar); }
-.oracao__passos b { display: block; font: 700 1rem/1.3 var(--display); margin-bottom: .15rem; color: var(--marfim); }
+
 .oracao__versiculo { margin: 0; padding-left: var(--e3); border-left: 2px solid rgba(var(--ambar-rgb), .5); }
 .oracao__versiculo p { max-width: none; margin: 0; font: 600 1.1rem/1.5 var(--display); font-style: italic; }
 .oracao__versiculo cite { display: block; margin-top: var(--e2); font: 700 .9rem/1 var(--display); font-style: normal; color: var(--ambar-claro); }
 .faixa--noite .quadro .campo input, .faixa--noite .quadro .campo select, .faixa--noite .quadro .campo textarea { background: var(--noite); border-color: rgba(var(--claro-rgb), .3); }
-
 
 /* ==========================================================
    11j. Página Assista (filtros e grade de vídeos)
@@ -1613,7 +1328,6 @@ main > .faixa.faixa--fita { padding-top: 2.4rem; padding-bottom: calc(2.4rem + v
 @media (max-width: 1280px) and (min-width: 1101px) { .menu a { padding: .55rem .6rem; font-size: .9rem; } }
 @media (max-width: 1100px) and (min-width: 921px) { .menu a { padding: .5rem .38rem; font-size: .84rem; } .menu .menu__cta { padding-inline: .7rem; } }
 @media (min-width: 1281px) { .menu a { padding: .55rem .5rem; font-size: .91rem; } .menu .menu__cta { padding-inline: .9rem; } .topo__interno { gap: .5rem; } .selo > span[aria-hidden="true"] { padding-left: .7rem; } }
-
 
 /* ==========================================================
    11k. Vidro líquido
@@ -1647,7 +1361,7 @@ main > .faixa--noite:not(.faixa--titulo) {
   backdrop-filter: var(--vidro-desfoque);
 }
 .faixa--noite .oracao__lado { padding: clamp(1.6rem, 3.5vw, 2.6rem); border-radius: var(--curva); }
-.oracao__passos li { background: rgba(255, 239, 226, .07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+
 .mcard:hover { box-shadow: var(--vidro-sombra), 0 26px 50px -26px var(--m1); }
 .filtro[aria-pressed="true"] { background: var(--ambar); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 26px -10px rgba(var(--ambar-rgb), .8); }
 .faixa--noite .quadro .campo input, .faixa--noite .quadro .campo select, .faixa--noite .quadro .campo textarea { background: rgba(21, 20, 42, .55); }
@@ -1658,22 +1372,7 @@ main > .faixa--noite:not(.faixa--titulo) {
 }
 
 /* ---- Mapa: moldura em arco com cartão de vidro por cima ---- */
-.mapa-caixa { position: relative; border-radius: clamp(3rem, 12vw, 9rem) clamp(3rem, 12vw, 9rem) var(--curva) var(--curva); overflow: hidden; border: 1px solid rgba(var(--noite-rgb), .25); box-shadow: 0 30px 60px -30px rgba(var(--noite-rgb), .6); background: var(--noite); }
-.mapa-caixa .mapa { display: block; height: clamp(420px, 62vh, 600px); border-radius: 0; background: var(--noite-2); }
-.mapa-vidro {
-  position: absolute; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 2;
-  width: min(23rem, calc(100% - 2rem)); padding: clamp(1.1rem, 2.5vw, 1.6rem);
-  border-radius: var(--curva); color: var(--marfim);
-  background: linear-gradient(145deg, rgba(21, 20, 42, .72), rgba(21, 20, 42, .55));
-  border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-sombra);
-  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
-}
-.mapa-vidro h3 { margin: 0 0 var(--e1); color: var(--marfim); font-size: 1.25rem; }
-.mapa-vidro p { margin: 0 0 var(--e3); max-width: none; color: rgba(255, 239, 226, .88); }
-.mapa-vidro .acoes { margin: 0; gap: var(--e2); }
-.mapa-vidro .acao { padding: .7rem 1.1rem; font-size: .95rem; }
-.mapa-vidro .acao--escura { background: var(--ambar); color: var(--tinta-sol); border-color: var(--ambar); }
-.mapa-vidro .acao--linha { color: var(--marfim); border-color: rgba(255, 239, 226, .4); }
+
 @media (max-width: 640px) {
   .mapa-caixa { overflow: visible; background: none; border: 0; box-shadow: none; border-radius: 0; }
   .mapa-caixa .mapa { height: 340px; border-radius: clamp(3rem, 12vw, 9rem) clamp(3rem, 12vw, 9rem) var(--curva) var(--curva); border: 1px solid rgba(var(--noite-rgb), .25); }
@@ -1684,9 +1383,6 @@ main > .faixa--noite:not(.faixa--titulo) {
 .casal { margin: var(--e5) auto 0; max-width: 26rem; text-align: center; }
 .casal__foto { aspect-ratio: 476 / 568; }
 .casal__foto img { object-position: 50% 20%; }
-.casal__nomes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); margin-top: var(--e4); }
-.casal__nomes span { color: var(--ambar-claro); font-weight: 700; }
-.casal__nomes b { display: block; margin-bottom: .2em; color: var(--marfim); font: 700 1.05rem/1.25 var(--display); }
 
 /* Sobre: título "Nossa história" abre a seção clara */
 .historia__titulo { margin-bottom: var(--e6); }
@@ -1711,7 +1407,6 @@ main > .faixa--noite:not(.faixa--titulo) {
   .lideranca .acoes { justify-content: flex-start; }
 }
 
-
 /* ==========================================================
    11l. Movimento: abas e cartões
    ========================================================== */
@@ -1734,7 +1429,6 @@ main > .faixa--noite:not(.faixa--titulo) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   .painel--entra, .painel--entra > *, .video--entra { animation: none; }
 }
-
 
 /* ==========================================================
    11m. Folhas claras com vidro (equilíbrio claro/escuro)
@@ -1770,8 +1464,7 @@ main > .faixa--pedra:not(:first-child), main > .faixa--clara:not(:first-child) {
 /* oração: o lado de vidro e o versículo no claro */
 .faixa--pedra .oracao__lado { background: var(--vidro-claro); border: 1px solid var(--vidro-claro-borda); box-shadow: var(--vidro-claro-sombra); color: var(--grafite); padding: clamp(1.6rem, 3.5vw, 2.6rem); border-radius: var(--curva); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
 .faixa--pedra .oracao__lado h2 { color: var(--grafite); }
-.faixa--pedra .oracao__passos li { background: rgba(255, 255, 255, .7); box-shadow: inset 0 1px 0 #fff; }
-.faixa--pedra .oracao__passos b { color: var(--grafite); }
+
 .faixa--pedra .oracao__versiculo cite { color: var(--brasa); }
 /* cartões de ministério no claro */
 .faixa--pedra .mcard h3 { color: var(--grafite); }
@@ -1784,7 +1477,6 @@ main > .faixa--pedra:not(:first-child), main > .faixa--clara:not(:first-child) {
 .faixa--pedra .filtro:hover { border-color: var(--ambar); }
 .faixa--pedra .filtro[aria-pressed="true"] { background: var(--ambar); color: var(--tinta-sol); border-color: var(--ambar); }
 @supports not (backdrop-filter: blur(1px)) { .faixa--pedra .quadro, .faixa--pedra .mcard, .faixa--pedra .filtro { background: #fff; } }
-
 
 /* ==========================================================
    11n. Clássico
@@ -1818,17 +1510,15 @@ h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); letter-spacing: 0; line-he
 }
 *, *::before, *::after { -webkit-backdrop-filter: none; }
 .quadro, .oracao__lado, .mcard, .filtro, .pastores li, .rede, .insta__capa, .mapa-vidro { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.mapa-vidro { background: var(--noite); }
+
 .topo { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--noite); }
 .proximo { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(var(--noite-rgb), .88); }
 main > .faixa--noite:not(.faixa--titulo), main > .faixa--pedra:not(:first-child), main > .faixa--clara:not(:first-child) { background-image: none; }
 .faixa--pedra .quadro, .faixa--clara .quadro, .faixa--pedra .mcard, .faixa--clara .mcard, .faixa--pedra .oracao__lado { border-radius: 14px; }
 .quadro, .oracao__lado, .mcard, .pastores li { border-radius: 14px; }
 .mcard::after { display: none; }
-.mcard__porta { border-radius: 999px 999px 0 0; }
 
 /* sem efeitos de demonstração */
-.alvorada__brasas { display: none; }
 [data-inclina], [data-inclina]:hover { transform: none !important; }
 .acao--sol::after { display: none; }
 
@@ -1847,11 +1537,10 @@ main > .faixa--noite:not(.faixa--titulo), main > .faixa--pedra:not(:first-child)
 .faixa--pedra .encontro--proximo { background: linear-gradient(90deg, rgba(var(--ambar-rgb), .22), #FFFCF7 70%); border-color: rgba(var(--ambar-rgb), .8); }
 .faixa--pedra .abertura-do-titulo, .faixa--clara .abertura-do-titulo { color: var(--grafite-2); opacity: 1; }
 .faixa--pedra .encontro__nome, .faixa--clara .encontro__nome { color: var(--grafite); }
-.faixa--fita { font-family: var(--serif); font-weight: 600; }
+
 .faixa--pedra .video h3, .faixa--clara .video h3 { color: var(--grafite); font-family: var(--serif); font-size: 1.35rem; }
 .faixa--pedra .video p, .faixa--clara .video p { color: var(--grafite-2); }
 .faixa--pedra .video__tocar, .faixa--clara .video__tocar, .faixa--pedra .video__quadro { border-color: var(--vidro-claro-borda); }
-
 
 /* ==========================================================
    11o. Laranja e branco
@@ -1883,9 +1572,8 @@ main > .faixa--noite:not(.faixa--titulo), main > .faixa--pedra:not(:first-child)
 .faixa--pedra .lideranca__apoio { color: var(--grafite-2); }
 .faixa--pedra .lideranca h2 { color: var(--grafite); }
 .faixa--pedra .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
-.faixa--pedra .casal__nomes b { color: var(--grafite); }
-.faixa--pedra .lider__foto { border-color: rgba(244, 131, 51, .5); }
 
+.faixa--pedra .lider__foto { border-color: rgba(244, 131, 51, .5); }
 
 /* ==========================================================
    11p. Mais claro
@@ -1947,7 +1635,7 @@ body { background: var(--pessego); }
 .faixa--agenda .mes__legenda, .faixa--noite .vazio, .faixa--agenda .vazio { color: var(--grafite-2); }
 .faixa--noite .jesus__item, .faixa--agenda .mes__dia, .faixa--noite .lista-arco > li,
 .faixa--agenda .abas, .faixa--agenda .ano__mes { background: #FFFFFF; border-color: rgba(var(--ambar-rgb), .3); }
-.faixa--noite .jesus__item:hover { background: #FFFFFF; border-color: var(--ambar); }
+
 .faixa--noite .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
 .faixa--noite .acao--linha:hover { color: var(--grafite); background: #FFFFFF; border-color: var(--ambar); }
 
@@ -1960,15 +1648,12 @@ body { background: var(--pessego); }
 .alvorada h1 em, .alvorada h1 span { color: var(--brasa); }
 
 /* ministérios vizinhos e vinheta, mais claros */
-.vizinhos .vizinho { background: #FFFFFF; color: var(--grafite); border-color: var(--cor); box-shadow: 0 12px 26px -22px rgba(178, 74, 0, .5); }
-.vizinhos .vizinho b { color: var(--grafite); }
-.vizinho:hover { box-shadow: 0 14px 30px -18px rgba(178, 74, 0, .5), 0 0 0 1px var(--cor); }
+
 .vinheta {
   background:
     radial-gradient(90% 55% at 50% 108%, rgba(255, 214, 170, .6), transparent 70%),
     linear-gradient(180deg, #8A4313, #C2641F 55%, #EE9547);
 }
-
 
 /* ==========================================================
    11q. Botões simples
@@ -1986,7 +1671,6 @@ body { background: var(--pessego); }
 .proximo .proximo__contagem { color: var(--grafite-2); }
 .proximo .proximo__contagem b { color: var(--brasa); }
 .proximo .proximo__selo { color: var(--brasa); }
-
 
 /* ==========================================================
    11r. Texto claro sobre o laranja
@@ -2017,11 +1701,8 @@ body { background: var(--pessego); }
 .mes__dia--hoje, .encontro--proximo .encontro__dia::after, .ano__mes--agora h3::after,
 .bento__sol { background: var(--sol-fundo); color: var(--sol-texto); border-color: var(--sol-fundo); }
 .mes__dia--hoje::after { background: var(--sol-texto); }
-.bento__sol .citacao cite { color: var(--sol-texto); }
-.proximo__hora b { color: var(--sol-fundo); }
-.faixa--fita, .faixa--fita .fita__trilho, .faixa--fita .fita__trilho * { color: var(--sol-texto); }
-.faixa--fita i, .faixa--fita .icone { background-color: currentColor; }
 
+.proximo__hora b { color: var(--sol-fundo); }
 
 /* ==========================================================
    11s. Minimalista
@@ -2047,7 +1728,7 @@ body { background: var(--pessego); }
 .mcard--mulheres { --m2: #EF7FA6; } .mcard--louvor { --m2: #35B8D0; } .mcard--social { --m2: #F0644C; }
 
 /* ---- home enxuta ---- */
-.faixa--jesus .jesus__nota { margin-top: var(--e4); font-size: .85rem; color: var(--grafite-2); }
+
 .faixa--jesus h2 { margin-bottom: var(--e4); }
 .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--e5) var(--e6); margin-top: var(--e5); }
 .bento__item, .faixa--pedra .bento__item { background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0; box-shadow: none; padding: var(--e3) 0 0; }
@@ -2065,11 +1746,9 @@ body { background: var(--pessego); }
 /* ---- varredura geral: linhas finas no lugar de caixas, sem enfeite ---- */
 .faixa--titulo::after { display: none; }                       /* porta decorativa das bandas de título */
 .quadro--sol::before, .quadro--sol::after, .bento__sol::before, .bento__sol::after { display: none; }
-.rodape__nome { display: none; }                               /* "IBVS" gigante de marca d'água */
-.rodape__versiculo { padding: var(--e3) 0 0; border-top: 1px solid var(--areia); font-size: 1rem; }
-.rodape__versiculo .icone, .rodape__versiculo small { display: none; }
+                               /* "IBVS" gigante de marca d'água */
+
 .rodape__base { margin-top: var(--e4); border-top: 0; padding-top: 0; font-size: .85rem; }
-.rodape__grade { gap: var(--e4); }
 
 .quadro:not(.quadro--sol), .oracao__lado, .m-info__item, .lista-arco > li, .faixa--noite .lista-arco > li,
 .pastores li, .encontro, .faixa--pedra .encontro, .faixa--clara .encontro, .filtro, .faixa--agenda .abas {
@@ -2088,13 +1767,10 @@ body { background: var(--pessego); }
 .faixa--jesus .jesus__versiculo::before { display: none; }
 .rodape { --noite: #FFFFFF; border-top: 1px solid var(--areia); }
 .oracao__lado, .faixa--pedra .oracao__lado, .faixa--noite .oracao__lado { background: none; border: 0; box-shadow: none; padding: 0 var(--e4) 0 0; }
-.oracao__passos li { background: none; border: 0; border-left: 0; border-top: 1px solid var(--areia); border-radius: 0; padding: var(--e2) 0; box-shadow: none; }
-.oracao__passos li b, .oracao__passos li strong { color: var(--brasa); }
+
 .faixa--pedra .quadro:not(.quadro--sol) { background: none; border: 0; border-left: 1px solid var(--areia); border-radius: 0; padding-left: var(--e4); }
 .faixa--titulo { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); }
 .abertura-do-titulo { font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); }
-.vizinhos .vizinho span { display: none; }
-
 
 /* ==========================================================
    11t. Branco manda, laranja só de acento
@@ -2113,11 +1789,6 @@ body { background: var(--pessego); }
 .faixa--sol .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
 .faixa--sol .acao--linha:hover { background: var(--grafite); color: #FFFFFF; border-color: var(--grafite); }
 .faixa--sol .quadro, .faixa--sol .mapa-vidro { color: var(--grafite); }
-.mapa-vidro { background: #FFFFFF; color: var(--grafite); border: 1px solid var(--areia); }
-.mapa-vidro h3, .mapa-vidro p { color: var(--grafite); }
-.mapa-vidro .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
-.mapa-vidro .acao--escura { background: var(--sol-fundo); color: var(--sol-texto); border-color: var(--sol-fundo); }
-
 
 /* ==========================================================
    11u. Branco, laranja e um neutro quente
@@ -2202,7 +1873,7 @@ body { color: var(--grafite); background: var(--pessego); }
 .novidade, .novidade:hover { transform: none; box-shadow: none; background: none; }
 .video__tocar:hover, .ano__mes:hover, .jesus__item:hover, .vizinho:hover, .filtro:hover { transform: none; box-shadow: none; }
 .mes__dia:hover, .mes__passa:hover { transform: none; }
-.rede--link:hover::before { transform: none; }
+
 /* cartão só com texto não estica: o link fica logo abaixo do texto */
 .novidade .vinculo { margin-top: var(--e2); }
 .novidade h3 { font-size: 1.35rem; }
@@ -2236,7 +1907,6 @@ body { color: var(--grafite); background: var(--pessego); }
 }
 @keyframes abre-nome { from { opacity: 0; letter-spacing: .14em; } }
 @keyframes abre-traco { from { transform: scaleX(0); } }
-
 
 /* ==========================================================================
    11y. O cartão do PIX
@@ -2285,12 +1955,11 @@ body { color: var(--grafite); background: var(--pessego); }
 .menu .menu__cta:hover { background: var(--sol-fundo-2); }
 .proximo__arco { background: var(--sol-fundo); }
 .encontro--proximo, .faixa--pedra .encontro--proximo { background: #FFF4EA; border-color: var(--ambar); }
-.rodape__nome { background: none; }
+
 .abas__marca { background: var(--sol-fundo); box-shadow: none; }
 
 .selo .marca--selo { background: rgba(var(--ambar-rgb), .12); box-shadow: 0 0 0 1px rgba(var(--ambar-rgb), .45); }
 .selo:hover .marca--selo { box-shadow: 0 0 0 1px var(--ambar); transform: none; }
-
 
 /* Faixa de 10px no topo: o cabeçalho tinha margem de cima e, com fundo bege, aparecia
    uma listra da cor do body acima da primeira folha. Agora o cabeçalho encosta no topo
@@ -2366,7 +2035,7 @@ main > .faixa:not(:first-child):not(.faixa--banner) { box-shadow: none; }
 .jesus__biblia .b-texto path { fill: none; stroke: #CFC8BE; stroke-width: 2.6; stroke-linecap: round; }
 .jesus__biblia .b-texto .b-titulo { stroke: var(--grafite); stroke-width: 3.4; opacity: .75; }
 .jesus__biblia .b-texto .b-cap { fill: var(--ambar); }
-.jesus__biblia .b-cruz { fill: none; stroke: var(--ambar); stroke-width: 3; stroke-linecap: round; }
+
 .jesus__biblia .b-fita { fill: var(--ambar); }
 @media (max-width: 760px) {
   .faixa--jesus .interno { grid-template-columns: 1fr; }
@@ -2559,9 +2228,9 @@ p, li { text-wrap: pretty; }
    chapado (#F48333) com texto branco em negrito. Sem degradê.
    No celular (sem mouse) o fio fica laranja e grosso.
    ========================================================================== */
-.mcartoes .mcard.mcard { border-radius: 16px; padding-inline: var(--e3); transition: background-color .25s ease, border-color .25s ease; }
-.mcartoes .mcard.mcard:hover, .mcartoes .mcard.mcard:focus-visible, .mcartoes .mcard.mcard:focus-within {
-  background: var(--ambar); border-top-color: var(--ambar);
+.mcartoes .mcard.mcard { border-radius: 0; padding-inline: var(--e3); transition: background-color .25s ease, border-color .25s ease, border-radius .25s ease; }
+.mcartoes .mcard.mcard:hover, .mcartoes .mcard.mcard:focus-visible {
+  border-radius: 16px; background: var(--ambar); border-top-color: var(--ambar);
 }
 .mcartoes .mcard.mcard:hover h3, .mcartoes .mcard.mcard:focus-visible h3,
 .mcartoes .mcard.mcard:hover .mcard__ver, .mcartoes .mcard.mcard:focus-visible .mcard__ver,
@@ -2573,3 +2242,557 @@ p, li { text-wrap: pretty; }
   .mcartoes .mcard.mcard { border-top: 3px solid var(--ambar); }
 }
 @media (prefers-reduced-motion: reduce) { .mcartoes .mcard.mcard { transition: none; } }
+
+/* ==========================================================================
+   11an. Filtros do Assista como texto com sublinhado
+   Sem pílula nem borda: texto cinza; o ativo fica em grafite, em negrito, com
+   traço laranja embaixo. Mesma linguagem do traço sob os títulos.
+   ========================================================================== */
+.faixa .filtro, .faixa--pedra .filtro, .faixa--clara .filtro {
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  padding: .5rem .15rem; margin-right: var(--e3);
+  color: var(--grafite-2); font-weight: 600;
+  border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease;
+}
+.faixa .filtro:hover, .faixa--pedra .filtro:hover { color: var(--grafite); border-bottom-color: var(--areia); }
+.faixa .filtro[aria-pressed="true"], .faixa--pedra .filtro[aria-pressed="true"] {
+  background: none; color: var(--grafite); font-weight: 800; border-bottom-color: var(--ambar);
+}
+
+/* ==========================================================================
+   11ao. Cliques sem espera
+   A troca de página levava ~0,6 s (a antiga sumia em .22s e a nova entrava em
+   .38s), e parecia atraso no clique. Agora a página nova só faz um fundido
+   curtíssimo, sem esperar a antiga. `touch-action: manipulation` tira o
+   atraso de toque do celular.
+   ========================================================================== */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: .12s ease-out both pagina-entra-classica; z-index: auto; }
+a, button, summary, label, input, select, textarea, [role="tab"] { touch-action: manipulation; }
+.acao, .menu a, .mcard, .filtro, .abas__aba { transition-duration: .15s; }
+
+/* ==========================================================================
+   11ap. Fonte dos títulos: Fraunces
+   Serifa de curvas macias e traço firme, mais calorosa e legível em tela
+   pequena que a Garamond (que parecia fina e antiga). Corpo segue em Figtree.
+   Fraunces é mais larga: o tracking dos títulos afrouxa um pouco.
+   ========================================================================== */
+h1, h2 { letter-spacing: -.015em; font-variation-settings: "SOFT" 50; font-weight: 600; }
+h3, h4 { letter-spacing: 0; }
+
+/* ==========================================================================
+   11aq. Agenda: a semana por dia, calendário sem caixas, ano em linhas
+   Semana: um dia por linha (os dias sem encontro aparecem apagados), horário
+   em Fraunces, hoje marcado e uma frase no topo com o próximo encontro.
+   Mês: calendário aberto, hoje = círculo laranja, detalhe no mesmo formato da
+   Semana. Ano: doze linhas, não doze cartões; meses passados e vazios apagados.
+   Tudo com fio fino (--areia), igual a Ministérios.
+   ========================================================================== */
+/* mês */
+.faixa--agenda .mes { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 5vw, 4rem); }
+.faixa--agenda .mes__calendario { padding: 0; background: none; border: 0; border-radius: 0; }
+.faixa--agenda .mes__topo h3 { font-family: var(--serif); font-weight: 600; color: var(--grafite); }
+.faixa--agenda .mes__passa.mes__passa { background: none; border: 1px solid var(--areia); color: var(--grafite); width: 44px; height: 44px; transform: none; }
+.faixa--agenda .mes__passa.mes__passa:hover { border-color: var(--ambar); color: var(--brasa); }
+.faixa--agenda .mes__sem { color: var(--grafite-2); font-weight: 600; }
+.faixa--agenda .mes__dia.mes__dia { background: none; box-shadow: none; border-radius: 50%; color: var(--grafite); font: 600 1rem var(--display); transform: none; }
+.faixa--agenda .mes__dia.mes__dia:hover { background: rgba(var(--ambar-rgb), .14); }
+.faixa--agenda .mes__dia--culto::after { background: var(--ambar); }
+.faixa--agenda .mes__dia.mes__dia--evento { box-shadow: inset 0 0 0 2px var(--ambar); }
+.faixa--agenda .mes__dia.mes__dia--hoje { background: var(--ambar); color: #fff; font-weight: 800; }
+.faixa--agenda .mes__dia.mes__dia--hoje::after { background: #fff; }
+.faixa--agenda .mes__dia.mes__dia--escolhido { outline: 2px solid var(--grafite); outline-offset: 2px; }
+.faixa--agenda .mes__ponto--culto { background: var(--ambar); }
+.faixa--agenda .mes__dia-detalhe { gap: 0; align-content: start; padding-left: clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--areia); align-self: stretch; }
+.faixa--agenda .detalhe__data { margin: 0 0 var(--e3); }
+.faixa--agenda .detalhe__data b { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; color: var(--grafite); }
+.faixa--agenda .detalhe__data span { color: var(--grafite-2); font-weight: 500; }
+.faixa--agenda .detalhe__item { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: var(--e3); align-items: baseline; padding: var(--e3) 0; background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0; }
+.faixa--agenda .detalhe__item b { font: 600 1.45rem/1.1 var(--serif); letter-spacing: -.01em; color: var(--grafite); min-width: 0; }
+.faixa--agenda .detalhe__item small { display: inline; margin-left: .4rem; opacity: 1; color: var(--grafite-2); }
+.faixa--agenda .detalhe__item--evento { display: block; background: none; border-top: 2px solid var(--ambar); }
+.faixa--agenda .mes__dia-detalhe .vazio { margin: 0; padding: var(--e3) 0; border-top: 1px solid var(--areia); }
+
+@media (max-width: 760px) {
+  .faixa--agenda .mes { grid-template-columns: 1fr; }
+  .faixa--agenda .mes__dia-detalhe { padding-left: 0; border-left: 0; }
+}
+
+/* Ano: sem o selo "Este mês" (a pedido); o cartão do mês atual só ganha o destaque laranja */
+.ano__mes--agora h3::after { content: none; display: none; }
+
+/* ==========================================================================
+   11ar. Pedido de oração
+   O formulário é o assunto da página: o pedido vem primeiro, num campo grande
+   e com caixa (dá para ver onde escrever); o assunto são opções em texto, como
+   os filtros do Assista; nome e contato lado a lado. A lateral ficou só com o
+   versículo e o círculo de oração (a privacidade já está na abertura).
+   ========================================================================== */
+.oracao { align-items: start; }
+@media (min-width: 900px) { .oracao { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } }
+.oracao .oracao__lado { padding: 0; }
+.oracao__versiculo { border-left: 0; padding: var(--e3) 0 0; border-top: 3px solid var(--ambar); width: fit-content; max-width: 100%; }
+.oracao .oracao__versiculo p { font: 500 clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem)/1.35 var(--serif); font-style: normal; color: var(--grafite); }
+.oracao .oracao__versiculo cite { color: var(--brasa); margin-top: var(--e3); }
+.oracao__junto { margin: var(--e5) 0 0; padding-top: var(--e3); border-top: 1px solid var(--areia); color: var(--grafite-2); max-width: 32ch; }
+.oracao__form .campo--pedido { margin-bottom: var(--e4); }
+.oracao__form .campo--pedido label { font: 600 1.35rem/1.3 var(--serif); margin-bottom: var(--e2); }
+.oracao__form .campo--pedido textarea { min-height: 9rem; font-size: 1.05rem; border: 1px solid var(--areia); border-bottom: 2px solid var(--grafite-2); border-radius: 10px 10px 0 0; padding: var(--e3); }
+.assuntos { border: 0; margin: 0 0 var(--e4); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--e3); }
+.assuntos legend { float: left; width: 100%; padding: 0; margin-bottom: var(--e1); font: 600 1rem var(--display); }
+.assuntos__op { position: relative; cursor: pointer; }
+.assuntos__op input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.assuntos__op span { display: inline-block; padding: .55rem 0; min-height: 44px; box-sizing: border-box; color: var(--grafite-2); font-weight: 600; border-bottom: 2px solid transparent; }
+.assuntos__op:hover span { color: var(--grafite); border-bottom-color: var(--areia); }
+.assuntos__op input:checked + span { color: var(--grafite); font-weight: 800; border-bottom-color: var(--ambar); }
+.assuntos__op:has(input:focus-visible) { outline: 2px solid var(--grafite); outline-offset: 2px; }
+.oracao__duplo { display: grid; grid-template-columns: 1fr; gap: 0 var(--e4); }
+@media (min-width: 640px) { .oracao__duplo { grid-template-columns: 1fr 1fr; } }
+.oracao__form .acao { margin-top: var(--e2); }
+
+/* ==========================================================================
+   11as. O sol da home nas páginas internas
+   A home abre com o sol nascendo atrás do título; as outras abas eram só
+   título e listas. Agora cada banda de título tem o mesmo sol, no canto, meio
+   escondido atrás da folha de baixo (nascendo): disco laranja chapado, dois
+   anéis de luz e raios de laranja liso apagados nas pontas por máscara. É
+   parado (sem animação) e fica atrás do texto. A Agenda, cuja banda é alta
+   por causa das abas, tem o sol na altura do título (--sol-y).
+   ========================================================================== */
+main > .faixa--titulo.faixa--titulo { position: relative; --sol-x: clamp(3rem, 12vw, 11rem); --sol-y: 100%; }
+main > .faixa--titulo.faixa--titulo.faixa--agenda { --sol-y: 12rem; }
+main > .faixa--titulo.faixa--titulo > .interno { position: relative; z-index: 1; }
+main > .faixa--titulo.faixa--titulo::before,
+main > .faixa--titulo.faixa--titulo::after {
+  content: ""; display: block; position: absolute; z-index: 0; pointer-events: none;
+  right: var(--sol-x); top: var(--sol-y); translate: 50% -50%; border-radius: 50%;
+}
+/* raios */
+main > .faixa--titulo.faixa--titulo::before {
+  width: clamp(20rem, 52vw, 42rem); aspect-ratio: 1; background: repeating-conic-gradient(from 0deg, rgba(var(--ambar-rgb), .2) 0 3deg, transparent 3deg 11deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 20%, #000 34%, transparent 70%); mask-image: radial-gradient(circle, transparent 0 20%, #000 34%, transparent 70%);
+}
+/* disco e anéis */
+main > .faixa--titulo.faixa--titulo::after {
+  width: clamp(5rem, 13vw, 9rem); aspect-ratio: 1; background: var(--ambar);
+  box-shadow: 0 0 0 clamp(.8rem, 2vw, 1.6rem) rgba(var(--ambar-rgb), .16), 0 0 0 clamp(1.8rem, 4.2vw, 3.6rem) rgba(var(--ambar-rgb), .08);
+}
+@media (max-width: 620px) {
+  main > .faixa--titulo.faixa--titulo { --sol-x: -2rem; }
+  main > .faixa--titulo.faixa--titulo::before { opacity: .6; }
+}
+
+/* Contribua: a chave PIX é o que a pessoa veio buscar, então é o destaque da página */
+.quadro--pix .pix__chave { font: 600 clamp(2rem, 1.2rem + 3.4vw, 3.4rem)/1.05 var(--serif); letter-spacing: -.02em; color: var(--grafite); margin: var(--e2) 0 var(--e4); max-width: none; overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   11at. Contato: como chegar primeiro
+   Quem abre "Contato" quer saber onde fica: o endereço vem grande, com a rota
+   a um toque, e o mapa ao lado em arco de porta (cantos de cima redondos).
+   Contatos e mensagem ficam logo abaixo.
+   ========================================================================== */
+.chegar { display: grid; gap: var(--e5); grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 860px) { .chegar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 5rem); } }
+.chegar__endereco { margin: 0; max-width: none; font: 600 clamp(1.9rem, 1.3rem + 2.6vw, 3rem)/1.1 var(--serif); letter-spacing: -.02em; color: var(--grafite); }
+.chegar__bairro { margin: var(--e2) 0 var(--e4); max-width: none; font-size: 1.1rem; color: var(--grafite-2); }
+.chegar__mapa { border-radius: 999px 999px 18px 18px; overflow: hidden; border: 1px solid var(--areia); aspect-ratio: 5 / 4; background: #F3F0EC; }
+.chegar__mapa .mapa { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 859px) { .chegar__mapa { aspect-ratio: 1 / 1; border-radius: 999px 999px 18px 18px; max-width: 28rem; } }
+
+/* Ministérios: cartões maiores, com nome grande e "Conhecer" sempre no pé do cartão */
+.mcartoes .mcard.mcard { min-height: 14rem; padding-block: var(--e4); display: flex; flex-direction: column; }
+.mcartoes .mcard.mcard h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); line-height: 1.05; margin: var(--e1) 0 var(--e2); }
+.mcartoes .mcard.mcard .mcard__texto, .mcartoes .mcard.mcard .mcard__para { font-size: 1.02rem; }
+.mcartoes .mcard.mcard .mcard__ver { margin-top: auto; padding-top: var(--e3); }
+
+/* ==========================================================================
+   11au. Cabeçalho assentado e logo limpa
+   Retorno: "tudo parece solto e voando". A pílula flutuante (com sombra e
+   brilho) virou uma barra colada no topo, de ponta a ponta, com um fio fino
+   embaixo, e o conteúdo dela segue as mesmas bordas da página. A logo perdeu o
+   círculo e o brilho: marca laranja + "IBVS" em Fraunces + o nome da igreja em
+   cinza. O sol das bandas de título ganhou uma linha de horizonte.
+   ========================================================================== */
+.topo.topo, .topo.topo.topo--rolou {
+  width: 100%; max-width: none; margin: 0; top: 0; translate: none;
+  background: #FFFFFF; border: 0; border-bottom: 1px solid var(--areia); border-radius: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.topo .topo__interno { width: 100%; max-width: var(--limite); margin: 0 auto; padding-inline: var(--goteira); min-height: 68px; }
+main > .faixa:first-child { margin-top: 0; }
+
+.selo { gap: .75rem; }
+.selo .marca--selo, .selo:hover .marca--selo { width: 46px; height: 34px; flex: 0 0 46px; padding: 0; aspect-ratio: auto; border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--ambar); }
+.selo > span[aria-hidden="true"] { padding-left: 0; border-left: 0; }
+.selo b { font: 700 1.55rem/1 var(--serif); letter-spacing: -.01em; color: var(--grafite); }
+.selo span { font-size: .75rem; color: var(--grafite-2); margin-top: .3rem; }
+
+@media (max-width: 920px) {
+  .topo.topo { border-radius: 0; }
+  .topo .menu { top: 100%; left: 0; right: 0; border: 0; border-bottom: 1px solid var(--areia); border-radius: 0 0 18px 18px; box-shadow: 0 18px 30px -18px rgba(35, 30, 27, .25); }
+}
+
+/* horizonte: o sol das bandas de título assenta numa linha que atravessa a página */
+main > .faixa--titulo.faixa--titulo:not(.faixa--agenda) { border-bottom: 1px solid var(--areia); }
+
+/* ==========================================================================
+   11av. Seções com fundo e caixas (contra a sensação de "solto e voando")
+   Tudo era branco puro, sem borda entre as seções e só texto com fios. Agora:
+   (1) as folhas alternam branco e um bege-quente claro (--papel), começando
+   pela banda de título, então cada seção tem borda e o sol assenta num fundo;
+   (2) os blocos de conteúdo são cartões com fundo e borda fina (--cartao: o
+   bege nas folhas brancas, branco nas folhas bege); (3) títulos de seção
+   menores, para não competir com o título da página. Páginas de ministério
+   (body.tema-*) ficam de fora: têm paleta própria.
+   ========================================================================== */
+:root { --papel: #231E1B; --cartao-claro: #F8F6F4; }
+body:not([class*="tema-"]) main > .faixa { --cartao: var(--cartao-claro); }
+body:not([class*="tema-"]) main > .faixa.faixa:nth-child(odd):not(.alvorada):not(.faixa--banner) {
+  background: var(--papel); color: #F5F0EB; --cartao: #302A26;
+  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --areia: rgba(255, 255, 255, .16); --brasa: #FFB88A;
+}
+
+body:not([class*="tema-"]) :is(.quadro:not(.quadro--sol), .pastores li, .bento__item, .lista-arco > li, .mcartoes .mcard.mcard) {
+  background: var(--cartao); border: 1px solid var(--areia); border-radius: 16px; padding: var(--e4);
+}
+body:not([class*="tema-"]) .pastores li { margin: 0; }
+body:not([class*="tema-"]) .mcartoes .mcard.mcard:hover,
+body:not([class*="tema-"]) .mcartoes .mcard.mcard:focus-visible { background: var(--ambar); border-color: var(--ambar); }
+@media (hover: none) { body:not([class*="tema-"]) .mcartoes .mcard.mcard { border-top: 1px solid var(--areia); } }
+
+/* novidades: imagem de ponta a ponta, texto com respiro */
+body:not([class*="tema-"]) .novidade { background: var(--cartao); border: 1px solid var(--areia); border-radius: 16px; overflow: hidden; padding: 0 0 var(--e3); }
+body:not([class*="tema-"]) .novidade > :not(.novidade__arte) { margin-inline: var(--e3); }
+body:not([class*="tema-"]) .novidade > .novidade__arte { margin: 0 0 var(--e3); border-radius: 0; }
+body:not([class*="tema-"]) .novidade:not(:has(.novidade__arte)) { padding-top: var(--e3); }
+
+/* títulos de seção menores que o título da página */
+body:not([class*="tema-"]) main > .faixa:not(.faixa--titulo):not(.alvorada) h2 { font-size: clamp(1.8rem, 1.35rem + 1.7vw, 2.5rem); }
+body:not([class*="tema-"]) .novidades { align-items: start; }
+body:not([class*="tema-"]) .quadro > h2 { margin-bottom: var(--e3); }
+body:not([class*="tema-"]) .quadros { align-items: start; }
+body:not([class*="tema-"]) .oracao__form { background: var(--cartao); border: 1px solid var(--areia); border-radius: 16px; padding: clamp(1.25rem, 3vw, 2.25rem); }
+body:not([class*="tema-"]) .oracao__form .campo--pedido textarea { background: #FFFFFF; }
+
+/* faixas escuras (11av): peças que tinham fundo branco escrito direto */
+body:not([class*="tema-"]) .faixa--agenda .abas { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); }
+body:not([class*="tema-"]) .faixa--agenda .abas__aba { color: #F5F0EB; }
+body:not([class*="tema-"]) .faixa--agenda .ano__mes { background: var(--cartao); border-color: var(--areia); }
+body:not([class*="tema-"]) .faixa--agenda .ano__mes h3 { color: #F5F0EB; }
+body:not([class*="tema-"]) .faixa--agenda .ano__mes .vazio { color: #BFB5AC; }
+body:not([class*="tema-"]) .faixa--agenda .ano__mes--agora { border-color: var(--ambar); }
+body:not([class*="tema-"]) .faixa--agenda .mes__passa { color: #F5F0EB; }
+/* botão escuro dentro de faixa escura: vira claro */
+body:not([class*="tema-"]) main > .faixa.faixa:nth-child(odd) .acao--escura { background: #F5F0EB; color: #231E1B; border-color: #F5F0EB; }
+body:not([class*="tema-"]) main > .faixa.faixa:nth-child(odd) .acao--escura:hover { background: #FFFFFF; }
+
+/* ==========================================================================
+   11aw. TESTE: faixa escura como cor principal (páginas fora de body.tema-*)
+   Todas as folhas e o cabeçalho ficam em --papel. Para desfazer, apagar
+   esta seção inteira (a 11av volta a alternar escuro e branco).
+   ========================================================================== */
+body:not([class*="tema-"]) { background: var(--papel); }
+body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) {
+  background: var(--papel); color: #F5F0EB; --cartao: #302A26;
+  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --areia: rgba(255, 255, 255, .16); --brasa: #FFB88A;
+}
+body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) .acao--escura { background: #F5F0EB; color: #231E1B; border-color: #F5F0EB; }
+body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) .acao--escura:hover { background: #FFFFFF; }
+body:not([class*="tema-"]) .topo.topo {
+  background: var(--papel); border-bottom-color: rgba(255, 255, 255, .16);
+  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --areia: rgba(255, 255, 255, .16); --brasa: #FFB88A;
+}
+/* teste 11aw: abertura da home, cartão do próximo encontro e rodapé também */
+body:not([class*="tema-"]) :is(.alvorada, .proximo, .rodape) {
+  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --areia: rgba(255, 255, 255, .16); --brasa: #FFB88A;
+}
+body:not([class*="tema-"]) .alvorada { background: var(--papel); }
+body:not([class*="tema-"]) .proximo { background: #302A26; border-color: rgba(255, 255, 255, .16); box-shadow: none; }
+body:not([class*="tema-"]) .encontro--proximo, body:not([class*="tema-"]) .faixa--pedra .encontro--proximo { background: rgba(244, 131, 51, .14); border-color: var(--ambar); }
+body:not([class*="tema-"]) .rodape { background: var(--papel); --noite: var(--papel); }
+body:not([class*="tema-"]) :is(.alvorada, .proximo) .acao--escura { background: #F5F0EB; color: #231E1B; border-color: #F5F0EB; }
+body:not([class*="tema-"]) :is(.alvorada, .proximo) .acao--escura:hover { background: #FFFFFF; }
+body:not([class*="tema-"]) .acao--escura { background: transparent; color: #F5F0EB; border-color: rgba(245, 240, 235, .5); }
+body:not([class*="tema-"]) .acao--escura:hover { background: rgba(255, 255, 255, .1); color: #FFFFFF; border-color: #F5F0EB; }
+/* teste 11aw, 2ª passada: botão contorno (vence a 11av), campos e peças da área do membro com fundo branco escrito direto */
+body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) .acao--escura,
+body:not([class*="tema-"]) :is(.alvorada, .proximo) .acao--escura { background: transparent; color: #F5F0EB; border-color: rgba(245, 240, 235, .5); }
+body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) .acao--escura:hover,
+body:not([class*="tema-"]) :is(.alvorada, .proximo) .acao--escura:hover { background: rgba(255, 255, 255, .1); color: #FFFFFF; border-color: #F5F0EB; }
+body:not([class*="tema-"]) .oracao__form .campo--pedido textarea,
+body:not([class*="tema-"]) :is(.area-cartao select, .area-cartao textarea, .chat__form input) { background: rgba(255, 255, 255, .06); color: #F5F0EB; border-color: rgba(255, 255, 255, .22); }
+body:not([class*="tema-"]) :is(.persona, .chat, .recado--erro) { background: #302A26; color: #F5F0EB; }
+body:not([class*="tema-"]) :is(.aviso-demo, .area-cartao--destaque, .chat__msg--minha) { background: rgba(244, 131, 51, .14); color: #F5F0EB; }
+/* teste 11aw, 3ª passada: gaveta do menu no celular */
+@media (max-width: 920px) {
+  body:not([class*="tema-"]) .topo .menu { background: #2B2521; border-bottom: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6); }
+  body:not([class*="tema-"]) .topo .menu a:not(.menu__cta) { color: #F5F0EB; }
+  body:not([class*="tema-"]) .topo .menu a[aria-current="page"] { color: #FFB88A; background: rgba(244, 131, 51, .16); }
+  body:not([class*="tema-"]) .topo .menu .menu__rede { color: #F5F0EB; border-color: rgba(255, 255, 255, .28); }
+}
+
+/* ==========================================================================
+   11ax. Escuro: preencher o vazio (a pedido, com fotos do que estava ruim)
+   Botão da abertura, versículo em painel, abas maiores, formulário de
+   oração em caixas, Contribua e Contato com mais conteúdo.
+   ========================================================================== */
+/* botão "Como chegar" da abertura estava branco sobre branco */
+body:not([class*="tema-"]) .alvorada .acao--linha { background: transparent; color: #F5F0EB; border-color: rgba(245, 240, 235, .55); }
+body:not([class*="tema-"]) .alvorada .acao--linha:hover { background: #F5F0EB; color: #231E1B; border-color: #F5F0EB; }
+
+/* versículo da home: painel com a Bíblia sobre um disco de luz */
+body:not([class*="tema-"]) .faixa--jesus .interno {
+  background: var(--cartao); border: 1px solid var(--areia); border-radius: 24px;
+  padding: clamp(1.75rem, 5vw, 4rem); overflow: hidden;
+  width: calc(100% - 2 * var(--goteira)); max-width: calc(var(--limite) - 2 * var(--goteira));
+}
+body:not([class*="tema-"]) .faixa--jesus .jesus__versiculo p { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); }
+body:not([class*="tema-"]) .jesus__biblia { background: none; padding: 0; border-radius: 0; }
+body:not([class*="tema-"]) .jesus__biblia .b-capa { fill: none; }
+body:not([class*="tema-"]) .jesus__biblia .b-sombra { fill: #000; opacity: .25; }
+
+/* abas da Agenda: maiores e com borda visível */
+body:not([class*="tema-"]) .faixa--agenda .abas { border-color: rgba(255, 255, 255, .28); padding: 6px; }
+body:not([class*="tema-"]) .faixa--agenda .abas__aba { font-size: 1.05rem; padding: .85rem 1.7rem; min-height: 48px; }
+
+/* pedido de oração: campos em caixa e assuntos em etiquetas */
+body:not([class*="tema-"]) .oracao__form .campo input[type="text"] {
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; padding: .75rem 1rem; min-height: 3.25rem;
+}
+body:not([class*="tema-"]) .oracao__form .campo input:focus-visible,
+body:not([class*="tema-"]) .oracao__form .campo textarea:focus-visible { border-color: var(--ambar); outline: 2px solid var(--ambar); outline-offset: 0; }
+body:not([class*="tema-"]) .oracao__form .campo--pedido textarea { min-height: 11rem; border-radius: 12px; padding: 1rem; font-size: 1.05rem; line-height: 1.55; }
+body:not([class*="tema-"]) .assuntos { gap: var(--e2); }
+body:not([class*="tema-"]) .assuntos__op span { padding: .5rem 1.1rem; min-height: 44px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; color: #F5F0EB; font-weight: 600; }
+body:not([class*="tema-"]) .assuntos__op:hover span { border-color: #F5F0EB; }
+body:not([class*="tema-"]) .assuntos__op input:checked + span { background: var(--ambar); border-color: var(--ambar); color: #FFFFFF; font-weight: 800; }
+body:not([class*="tema-"]) .oracao__lado { align-self: start; }
+
+/* Contribua: PIX em cartão, "Para onde vai" com três destinos */
+body:not([class*="tema-"]) .quadros:has(.quadro--pix) { align-items: stretch; }
+body:not([class*="tema-"]) .quadro--pix { background: var(--cartao); border: 1px solid var(--areia); border-top: 3px solid var(--ambar); border-radius: 16px; padding: var(--e4); }
+.destinos { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; gap: var(--e3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.destinos li { margin: 0; background: var(--cartao); border: 1px solid var(--areia); border-radius: 16px; padding: var(--e4); }
+.destinos h3 { margin: 0 0 var(--e2); font: 600 1.4rem/1.2 var(--serif); color: var(--grafite); }
+.destinos p { margin: 0; color: var(--grafite-2); }
+@media (max-width: 760px) { .destinos { grid-template-columns: 1fr; } }
+
+/* Contato: horários sob o endereço e mapa com moldura */
+.chegar__horarios { list-style: none; margin: var(--e4) 0 0; padding: 0; max-width: 26rem; }
+.chegar__horarios li { display: flex; justify-content: space-between; gap: var(--e3); margin: 0; padding: .7rem 0; border-top: 1px solid var(--areia); }
+.chegar__horarios li:last-child { border-bottom: 1px solid var(--areia); }
+.chegar__horarios b { font-weight: 700; color: var(--grafite); }
+.chegar__horarios span { color: var(--grafite-2); }
+body:not([class*="tema-"]) .chegar__mapa { border-color: rgba(255, 255, 255, .22); }
+
+/* assuntos do pedido de oração: grade de etiquetas iguais (a quebra solta ficava desorganizada) */
+body:not([class*="tema-"]) .assuntos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e2); }
+body:not([class*="tema-"]) .assuntos legend { grid-column: 1 / -1; float: none; width: auto; }
+body:not([class*="tema-"]) .assuntos__op span { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; height: 100%; box-sizing: border-box; line-height: 1.2; }
+@media (max-width: 520px) { body:not([class*="tema-"]) .assuntos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Contribua: espaçamento (cartões com respiro igual, vão menor até "Para onde vai") */
+body:not([class*="tema-"]) main > .faixa.faixa:has(.quadros .quadro--pix) { padding-bottom: 3rem; }
+body:not([class*="tema-"]) .quadro--pix { display: flex; flex-direction: column; align-items: flex-start; }
+body:not([class*="tema-"]) .quadro--pix .pix__chave { margin-bottom: var(--e4); }
+body:not([class*="tema-"]) .quadro--pix .campo__dica { margin: auto 0 0; padding-top: var(--e4); }
+body:not([class*="tema-"]) .quadros:has(.quadro--pix) .dados li:last-child { border-bottom: 0; }
+.destinos { gap: var(--e4); }
+/* chave PIX numa linha só, qualquer largura do cartão */
+body:not([class*="tema-"]) .quadro--pix { container-type: inline-size; }
+body:not([class*="tema-"]) .quadro--pix .pix__chave { font-size: clamp(1.4rem, 9.4cqw, 3.2rem); white-space: nowrap; overflow-wrap: normal; }
+
+/* ==========================================================================
+   11ay. Navegação refeita e mapa em retângulo (a pedido)
+   Desktop: um traço laranja desliza entre os links (JS põe --x e --w), o
+   cabeçalho encolhe e ganha sombra ao rolar, e Entrar fica separado por um
+   fio. Celular: gaveta que desce com fundo escurecido e itens em cascata.
+   ========================================================================== */
+.topo .selo .marca--selo { transition: transform .3s cubic-bezier(.3, .9, .3, 1); transform-origin: left center; }
+.topo.topo.topo--rolou { box-shadow: 0 10px 28px -20px rgba(0, 0, 0, .45); }
+/* a barra não muda de altura ao rolar (mudar a altura refaz o layout da página inteira e o conteúdo dava um pulo de 12px); só a marca encolhe, com transform */
+.topo .selo { transform-origin: left center; transition: transform .3s cubic-bezier(.3, .9, .3, 1); }
+.topo.topo--rolou .selo { transform: scale(.88); }
+.selo:hover .marca--selo { transform: none; }
+
+@media (min-width: 921px) {
+  .topo .menu ul { position: relative; }
+  .menu li:has(> .menu__cta) { margin-left: .6rem; padding-left: .9rem; border-left: 1px solid var(--areia); }
+  .menu a:not(.menu__cta):not(.menu__rede), .menu a:not(.menu__cta):not(.menu__rede):hover { background: transparent; }
+  .menu a[aria-current="page"]:not(.menu__cta) { background: transparent; color: var(--brasa); }
+  .menu__trilho {
+    position: absolute; left: 0; bottom: 4px; height: 3px; width: var(--w, 0px); border-radius: 3px; background: var(--ambar);
+    transform: translateX(var(--x, 0px)); opacity: 0; pointer-events: none;
+    transition: transform .42s cubic-bezier(.3, .9, .3, 1), width .42s cubic-bezier(.3, .9, .3, 1), opacity .2s ease;
+  }
+  .menu__trilho--ativo { opacity: 1; }
+  .menu__trilho--sem-anima { transition: none; }
+}
+
+@media (max-width: 920px) {
+  .topo .menu.menu {
+    display: block; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none;
+    max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain;
+    transition: opacity .25s ease, transform .4s cubic-bezier(.2, .9, .3, 1), visibility 0s linear .4s;
+  }
+  .topo .menu.menu.aberto { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .menu li { opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .4s cubic-bezier(.2, .9, .3, 1); }
+  .menu.aberto li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 38ms + 70ms); }
+  .menu a:not(.menu__cta):not(.menu__rede) { font-size: 1.2rem; font-weight: 600; display: flex; align-items: center; gap: .7rem; }
+  .menu a[aria-current="page"]:not(.menu__cta)::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ambar); flex: none; }
+  .menu-fundo { position: fixed; inset: 0; z-index: 40; background: rgba(20, 15, 12, .55); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+  .menu-fundo.ativo { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+@media (min-width: 921px) { .menu-fundo { display: none; } }
+
+/* mapa de Contato: retângulo de cantos macios (o arco cortava o mapa) */
+.chegar__mapa { border-radius: 24px; aspect-ratio: 4 / 3; box-shadow: 0 24px 40px -30px rgba(0, 0, 0, .55); }
+body:not([class*="tema-"]) .chegar__mapa { border: 1px solid rgba(255, 255, 255, .22); }
+
+/* ==========================================================================
+   11az. Movimento fluido no site inteiro (a pedido)
+   Entrada do topo de cada página, cartões que respondem ao toque do mouse,
+   sublinhado que cresce nos links e, onde o navegador permite, cartões que
+   entram suavemente ao rolar (só CSS, via animation-timeline). Para tirar a
+   parte de rolagem, apagar o bloco @supports no fim desta seção.
+   Nada atrasa um clique. Tudo some com prefers-reduced-motion.
+   ========================================================================== */
+@keyframes sobe-suave { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  main > .faixa:first-child .interno > * { animation: sobe-suave .7s cubic-bezier(.2, .9, .3, 1) backwards; }
+  main > .faixa:first-child .interno > :nth-child(2) { animation-delay: .08s; }
+  main > .faixa:first-child .interno > :nth-child(3) { animation-delay: .16s; }
+  main > .faixa:first-child .interno > :nth-child(4) { animation-delay: .24s; }
+  main > .faixa:first-child .interno > :nth-child(n+5) { animation-delay: .32s; }
+
+  :is(.quadro, .destinos li, .novidade, .bento__item, .pastores li, .lista-arco > li, .persona, .area-cartao, .m-pilares li, .m-info__item, .m-outros__lista a) {
+    transition: transform .4s cubic-bezier(.2, .9, .3, 1), border-color .25s ease, background-color .25s ease, box-shadow .4s ease;
+  }
+  @media (hover: hover) {
+    :is(.quadro, .destinos li, .novidade, .bento__item, .pastores li, .lista-arco > li, .persona, .area-cartao, .m-pilares li, .m-info__item):hover {
+      transform: translateY(-4px); border-color: rgba(var(--ambar-rgb), .55); box-shadow: 0 18px 30px -22px rgba(0, 0, 0, .5);
+    }
+  }
+  .vinculo { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; text-decoration: none; transition: background-size .35s cubic-bezier(.2, .9, .3, 1); padding-bottom: 2px; }
+  .vinculo:hover, .vinculo:focus-visible { background-size: 100% 2px; }
+  .novidade__arte, .video__tocar img { transition: transform .6s cubic-bezier(.2, .9, .3, 1); }
+  .novidade:hover .novidade__arte, .video__tocar:hover img { transform: scale(1.04); }
+  .novidade, .video__tocar { overflow: hidden; }
+  .encontro, .dados li, .chegar__horarios li { transition: background-color .25s ease, padding-left .3s cubic-bezier(.2, .9, .3, 1); }
+  @media (hover: hover) { .encontro:hover, .dados li:hover, .chegar__horarios li:hover { padding-left: .5rem; } }
+  .assuntos__op span, .abas__aba, .filtro { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+  .campo input, .campo textarea, .campo select { transition: border-color .25s ease, background-color .25s ease; }
+  .seta, .voltar__seta, .m-outros__seta { transition: translate .35s cubic-bezier(.2, .9, .3, 1); }
+
+  @supports (animation-timeline: view()) {
+    :is(main > .faixa:not(:first-child):not(.alvorada) h2, .quadro, .destinos li, .novidade, .bento__item, .pastores li, .lista-arco > li, .m-pilares li, .m-info__item, .m-outros__lista li, .video, .mcard) {
+      animation: sobe-suave linear both; animation-timeline: view(); animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@media (max-width: 920px) { .menu__trilho { display: none; } }
+/* botão de contorno nas faixas escuras: borda visível (ficava só o texto) */
+body:not([class*="tema-"]) main .acao--linha { border: 2px solid rgba(245, 240, 235, .5); color: #F5F0EB; background: transparent; }
+body:not([class*="tema-"]) main .acao--linha:hover { background: #F5F0EB; color: #231E1B; border-color: #F5F0EB; }
+
+/* 11ba — mapa: aviso enquanto o Google carrega (o iframe é pesado e demora) */
+.chegar__mapa { position: relative; }
+.chegar__mapa::before { content: "Carregando o mapa…"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(245, 240, 235, .7); font: 600 1rem/1 var(--sans, Figtree, system-ui, sans-serif); background: #302A26; }
+.chegar__mapa .mapa { position: relative; z-index: 1; }
+
+/* 11bb — chamada final (faixa--sol): painel em cartão e vão curto entre a seção de cima e ela */
+body:not([class*="tema-"]) main > .faixa.faixa.faixa--sol { padding-top: 0; padding-bottom: var(--e6); }
+body:not([class*="tema-"]) main > .faixa.faixa:has(+ .faixa--sol) { padding-bottom: var(--e1); }
+body:not([class*="tema-"]) main > .faixa--sol.faixa--sol .interno {
+  background: var(--cartao); border: 1px solid var(--areia); border-radius: 24px;
+  padding: var(--e5) clamp(1.5rem, 5vw, 3.5rem);
+  width: calc(100% - 2 * var(--goteira)); max-width: calc(var(--limite) - 2 * var(--goteira));
+}
+body:not([class*="tema-"]) main > .faixa--sol.faixa--sol .interno h2 { margin-top: 0; }
+/* 11bb (ajuste): o padding-top da seção 1480 vencia; 64px menos os 48px da folha = 16px entre grade e painel */
+body:not([class*="tema-"]) main > .faixa.faixa.faixa--sol:not(:first-child):not(.faixa--titulo):not(.faixa--fita):not(.faixa--banner) { padding-top: var(--e6); }
+
+/* 11bc — "Para onde vai": quatro destinos em 2 colunas (3 deixava um cartão sozinho) */
+.destinos.destinos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .destinos.destinos { grid-template-columns: 1fr; } }
+
+/* 11bd — marca do cabeçalho: logo da igreja + nome abreviado (sem o nome por extenso) */
+.topo .selo > span[aria-hidden="true"] > span { display: none; }
+.topo .selo { gap: .6rem; }
+.topo .selo .marca--selo { display: block; width: 44px; flex: 0 0 44px; height: auto; aspect-ratio: 1000 / 737; color: var(--ambar); }
+.topo .selo > span[aria-hidden="true"] { display: block; padding: 0; border: 0; }
+.topo .selo b { font-size: 1.9rem; letter-spacing: .01em; }
+
+/* 11be — área do membro: blocos viram cartões (como o resto do site), empilhados em uma coluna */
+body:not([class*="tema-"]) .area-cartao { background: var(--cartao); border: 1px solid var(--areia); border-top: 3px solid var(--ambar); border-radius: 16px; padding: var(--e4); margin-bottom: 0; max-width: none; }
+body:not([class*="tema-"]) .area-cartao--destaque { padding-inline: var(--e4); }
+body:not([class*="tema-"]) .area:has(> .area-cartao) { display: grid; gap: var(--e3); }
+
+/* 11bf — varredura: Novidades com a mesma altura, link no pé; alvo de toque da marca */
+body .novidades.novidades { align-items: stretch; }
+body:not([class*="tema-"]) .novidade { display: flex; flex-direction: column; }
+body:not([class*="tema-"]) .novidade .vinculo { margin-top: auto; padding-top: var(--e2); }
+.topo .selo { min-height: 44px; }
+
+/* 11bg — ícone de lugar (pino) no lugar da cruz no cartão "Onde" dos ministérios */
+:root { --i-pino: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4C32 4 18 18 18 36c0 24 32 60 32 60s32-36 32-60C82 18 68 4 50 4zM50 48a12 12 0 1 0 0-24 12 12 0 0 0 0 24z'/%3E%3C/svg%3E"); }
+.icone--pino { --icone: var(--i-pino); }
+
+/* 11bh — movimento reduzido: o traço do menu, o cabeçalho que encolhe e a gaveta não animam */
+@media (prefers-reduced-motion: reduce) {
+  .menu__trilho, .topo, .topo .selo, .menu, .menu li, .menu-fundo, .menu a { transition: none !important; animation: none !important; }
+}
+
+/* 11bi — reels do Instagram numa janela por cima da página (não mexe no layout nem na rolagem) */
+html.reel-aberto { overflow: hidden; }
+.reel { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 1rem; }
+.reel__fundo { position: absolute; inset: 0; background: rgba(8, 6, 5, .82); }
+.reel__caixa { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75rem; width: min(100%, 26rem); height: min(100%, 50rem); padding: .75rem; border-radius: 22px; background: #1B1714; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.reel__quadro { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 14px; background: #fff; display: block; }
+.reel__link { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; color: #F5F0EB; font: 600 .95rem/1 var(--sans, Figtree, system-ui, sans-serif); text-decoration: underline; text-underline-offset: .25em; }
+.reel__link:hover { color: #FFB88A; }
+.reel__fechar { position: absolute; top: -.6rem; right: -.6rem; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F5F0EB; color: #231E1B; cursor: pointer; box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .6); }
+.reel__fechar span { position: absolute; inset: 0; }
+.reel__fechar span::before, .reel__fechar span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2.5px; border-radius: 2px; background: currentColor; translate: -50% -50%; rotate: 45deg; }
+.reel__fechar span::after { rotate: -45deg; }
+.reel__fechar:hover { background: #FFFFFF; }
+.reel__fechar:focus-visible, .reel__link:focus-visible { outline: 3px solid #FFB88A; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reel__fundo { animation: reel-fundo .25s ease-out; }
+  .reel__caixa { animation: reel-caixa .3s cubic-bezier(.2, .9, .3, 1); }
+}
+@keyframes reel-fundo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reel-caixa { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (max-width: 480px) { .reel { padding: .5rem; } .reel__caixa { border-radius: 18px; padding: .5rem; } .reel__fechar { top: .25rem; right: .25rem; } }
+
+/* 11bj — desempenho: seção fora da tela não gasta GPU com animação que repete (a classe vem do main.js) */
+.pausada, .pausada *, .pausada *::before, .pausada *::after { animation-play-state: paused !important; }
+
+/* ==========================================================================
+   11bk. Abertura: o sol nasce no horizonte e o nome assenta embaixo
+   A abertura era branca e o site virou escuro (11aw): a tela piscava de um
+   para o outro. Agora ela já é do mesmo marrom da home e acaba no mesmo
+   sol laranja chapado que está na abertura da página. ~2 s, uma vez por sessão.
+   ========================================================================== */
+.vinheta { background: #231E1B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; }
+.vinheta .vinheta__sol {
+  position: relative; width: clamp(8rem, 34vw, 13rem); aspect-ratio: 2 / 1; overflow: hidden;
+  border-bottom: 2px solid rgba(245, 240, 235, .35);
+  animation: abre-horizonte .6s var(--suave) backwards;
+}
+.vinheta .vinheta__sol i {
+  position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--ambar);
+  animation: sol-nasce 1.1s cubic-bezier(.2, .8, .25, 1) .35s backwards;
+}
+.vinheta .vinheta__nome {
+  padding: 0; color: #F5F0EB; font-size: clamp(3rem, 13vw, 6rem);
+  animation: abre-nome 1s var(--suave) .95s backwards;
+}
+.vinheta .vinheta__nome::after { display: none; }
+@keyframes abre-horizonte { from { clip-path: inset(0 50% 0 50%); } }
+@keyframes sol-nasce { from { transform: translateY(100%); } }

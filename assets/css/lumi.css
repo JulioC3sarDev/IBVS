@@ -231,3 +231,6 @@
   .lumi-nuvem--3 { display: none; }
   .lumi-balao::before { top: -17px; }
 }
+
+/* varredura: alvo de toque do "Todos os ministérios" */
+.lumi-voltar { min-height: 44px; }
