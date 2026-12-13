@@ -41,14 +41,28 @@ Com uma conta Gmail (de preferência uma da igreja, porque o endereço aparece p
 2. No Supabase, **Authentication > Emails > SMTP Settings**: host `smtp.gmail.com`, porta `465`,
    usuário e "sender email" = o endereço do Gmail, senha = a senha de app,
    "sender name" = `IBVS · Vale do Senhor`. A senha de app só é digitada ali.
-3. Em **Authentication > Emails > Templates**, cole o conteúdo inteiro do arquivo:
+3. Em **Authentication > Emails > Templates**, cole o conteúdo inteiro do arquivo no modelo
+   e ponha o assunto. Os modelos repetem o desenho do site; a logo vem de
+   `assets/img/logo-email.png` no site publicado.
 
-| Modelo | Assunto | Arquivo |
+| Modelo (endereço no painel) | Assunto | Arquivo |
 |---|---|---|
-| Confirm signup | Confirme sua conta na IBVS | `docs/emails/confirmar-conta.html` |
-| Reset password | Crie uma senha nova | `docs/emails/trocar-senha.html` |
+| `confirm-sign-up` | Confirme sua conta na IBVS | `docs/emails/confirmar-conta.html` |
+| `invite-user` | Seu convite para a área do membro da IBVS | `docs/emails/convite.html` |
+| `magic-link-or-otp` | Seu link para entrar na IBVS | `docs/emails/link-de-acesso.html` |
+| `change-email-address` | Confirme o seu novo e-mail | `docs/emails/trocar-email.html` |
+| `reset-password` | Crie uma senha nova | `docs/emails/trocar-senha.html` |
+| `reauthentication` | Seu código de confirmação na IBVS | `docs/emails/codigo.html` |
+| `password-changed` | Sua senha foi trocada | `docs/emails/aviso-senha.html` |
+| `email-address-changed` | O e-mail da sua conta mudou | `docs/emails/aviso-email.html` |
+| `phone-number-changed` | O telefone da sua conta mudou | `docs/emails/aviso-telefone.html` |
+| `sign-in-method-linked` | Nova forma de entrar na sua conta | `docs/emails/aviso-acesso-novo.html` |
+| `sign-in-method-removed` | Uma forma de entrar foi removida | `docs/emails/aviso-acesso-removido.html` |
+| `mfa-method-added` | Verificação em duas etapas adicionada | `docs/emails/aviso-duas-etapas-nova.html` |
+| `mfa-method-removed` | Verificação em duas etapas removida | `docs/emails/aviso-duas-etapas-removida.html` |
 
-`{{ .ConfirmationURL }}` é o link que o Supabase preenche: não mexer.
+O que está entre `{{ }}` é preenchido pelo Supabase: não mexer. Os avisos de segurança
+(`aviso-*`) só são enviados se a chave de cada um estiver ligada no painel.
 
 ## 6. Virar administrador
 
