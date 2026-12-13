@@ -2,7 +2,8 @@
 
 A seção "Novidades da igreja" da home lê `dados/novidades.json`. Todo dia, às 6h (Recife), uma rotina
 do GitHub (`.github/workflows/novidades.yml`) busca as publicações dos perfis e atualiza esse arquivo e
-as imagens em `assets/img/novidades/`. Se o arquivo não carregar, ficam os cartões escritos no HTML.
+as imagens em `assets/img/novidades/`. Cada cartão vale até a data do campo `ate` (sem ele, 60 dias);
+sem nenhum em dia, ou se o arquivo não carregar, a seção não aparece.
 
 ## Quem decide o que aparece
 
@@ -24,7 +25,7 @@ Cada perfil (@ibvsoficial, @imersaoibvs, @arcaibvs, @lumi.ibvs) precisa ser **Co
    Perfil sem secret é ignorado.
 4. Na aba Actions, rodar "Atualizar novidades do Instagram" com **Run workflow** para testar.
 
-O token é renovado automaticamente a cada execução enquanto a rotina rodar; se ficar mais de 60 dias
+O token é renovado a cada execução. Para o token novo ser guardado, crie também o secret `GH_PAT`: um token do GitHub (fine-grained, só este repositório, permissão "Secrets: read and write"). Sem ele, a rotina avisa e termina com erro quando o token mudar. Se ficar mais de 60 dias
 parada, gere outro token. Tokens são senhas: nunca colocar no código nem no chat.
 
 ## Observações

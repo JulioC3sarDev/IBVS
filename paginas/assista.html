@@ -3,18 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Oração &mdash; IBVS, Igreja Batista Vale do Senhor</title>
-<meta name="description" content="Envie seu pedido de oração para a equipe de intercessão da Igreja Batista Vale do Senhor.">
-<link rel="icon" href="assets/img/favicon.png">
+<title>Assista · IBVS</title>
+<meta property="og:title" content="Assista · IBVS">
+<meta property="og:description" content="Mensagens, conferências e cultos da Igreja Batista Vale do Senhor, direto do canal da igreja no YouTube.">
+<!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
+<meta property="og:image" content="../assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Mensagens, conferências e cultos da Igreja Batista Vale do Senhor, direto do canal da igreja no YouTube.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
@@ -25,12 +33,12 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="index.html">
+    <a class="selo" href="../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
 
@@ -41,7 +49,7 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="../index.html">Início</a></li>
           <li><a href="ministerios.html">Ministérios</a></li>
           <li><a href="agenda.html">Agenda</a></li>
           <li><a href="assista.html">Assista</a></li>
@@ -51,8 +59,8 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -63,59 +71,60 @@
 
   <section class="faixa faixa--noite faixa--titulo">
     <div class="interno">
-      <h1>Pedido de oração</h1>
-      <p class="abertura-do-titulo">Quem recebe é a equipe de intercessão. Nada do que você escrever é publicado em lugar nenhum.</p>
-
+      <h1 data-texto="assista.t1">Assista às mensagens</h1>
+      <p class="abertura-do-titulo" data-texto="assista.t2">Cultos e conferências do canal da igreja no YouTube.</p>
     </div>
   </section>
 
   <section class="faixa faixa--pedra">
-    <div class="interno oracao">
-      <aside class="oracao__lado">
-        <blockquote class="oracao__versiculo">
-          <p>&ldquo;Não andem ansiosos por coisa alguma, mas em tudo, por meio da oração e da súplica, com ação de graças, apresentem os seus pedidos a Deus.&rdquo;</p>
-          <cite>Filipenses 4:6</cite>
-        </blockquote>
-        <p class="oracao__junto">Prefere orar com a gente? Toda terça, às 14h, tem círculo de oração na igreja.</p>
-      </aside>
-      <div class="oracao__form">
-          <form class="forma" data-forma="oracao" novalidate>
-            <p class="recado" role="status"></p>
+    <div class="interno">
+      <div class="filtros" role="group" aria-label="Filtrar por assunto" hidden></div>
+      <h2 class="so-leitor">Todas as mensagens</h2>
+      <div class="videos videos--todos" data-todos>
+        <article class="video">
+          <button class="video__tocar" type="button" data-yt="sXcTBNleJFc" data-titulo="De ruínas à restauração" aria-label="Assistir: De ruínas à restauração">
+            <img src="https://i.ytimg.com/vi/sXcTBNleJFc/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>De ruínas à restauração</h3>
+          <p>Noite de Edificação com a missionária Edméia Williams.</p>
+        </article>
+        <article class="video">
+          <button class="video__tocar" type="button" data-yt="p0MnLr0j-Fw" data-titulo="Conferência Uma Coisa Nova 2024" aria-label="Assistir: Conferência Uma Coisa Nova 2024">
+            <img src="https://i.ytimg.com/vi/p0MnLr0j-Fw/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>Conferência Uma Coisa Nova 2024</h3>
+          <p>Culto da tarde com o Bispo Paulo Ortêncio Filho.</p>
+        </article>
+        <article class="video">
+          <button class="video__tocar" type="button" data-yt="nMLjfGqogL0" data-titulo="Conferência Sobre Toda Carne 2023" aria-label="Assistir: Conferência Sobre Toda Carne 2023">
+            <img src="https://i.ytimg.com/vi/nMLjfGqogL0/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>Conferência Sobre Toda Carne 2023</h3>
+          <p>Mensagem de Gustavo Zanotta.</p>
+        </article>
+      </div>
+      <div class="acoes acoes--centro"><button class="acao acao--linha" type="button" data-mais hidden>Ver mais mensagens</button></div>
+    </div>
+  </section>
 
-            <div class="campo campo--pedido">
-              <label for="pedido">Pelo que você quer que a gente ore?</label>
-              <textarea id="pedido" name="pedido" required></textarea>
-            </div>
-
-            <fieldset class="assuntos">
-              <legend>Sobre o quê</legend>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Saúde"><span>Saúde</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Família"><span>Família</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Trabalho ou estudos"><span>Trabalho ou estudos</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Vida espiritual"><span>Vida espiritual</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Gratidão"><span>Gratidão</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Outro"><span>Outro</span></label>
-            </fieldset>
-
-            <div class="oracao__duplo">
-              <div class="campo">
-                <label for="nome">Seu nome</label>
-                <input type="text" id="nome" name="nome" autocomplete="name" required>
-              </div>
-              <div class="campo">
-                <label for="contato">WhatsApp ou e-mail</label>
-                <input type="text" id="contato" name="contato" autocomplete="tel">
-              </div>
-            </div>
-
-            <button class="acao acao--sol" type="submit">Enviar pedido</button>
-          </form>
+  <section class="faixa faixa--sol">
+    <div class="interno">
+      <h2 data-texto="assista.t3">Tem muito mais no canal</h2>
+      <p data-texto="assista.t4">Todos os vídeos ficam no YouTube da igreja. Os reels e as fotos dos encontros ficam no Instagram.</p>
+      <div class="acoes">
+        <a class="acao acao--sol" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" target="_blank" data-link="contato.youtube">Abrir o canal no YouTube</a>
+        <a class="acao acao--linha" href="https://www.instagram.com/ibvsoficial/reels/" rel="noopener" target="_blank">Reels no Instagram</a>
       </div>
     </div>
   </section>
 </main>
 
 
-<script src="assets/js/main.js"></script>
+<script src="../assets/js/banco.js"></script>
+<script src="../assets/js/conteudo.js"></script>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>

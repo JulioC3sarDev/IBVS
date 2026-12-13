@@ -25,8 +25,8 @@
 
 .lumi-ceu {
   position: relative; overflow: hidden; isolation: isolate;
-  min-height: clamp(34rem, 90vh, 50rem);
-  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(11rem, 21vw, 17rem);
+  min-height: clamp(30rem, 74vh, 40rem);
+  padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(10rem, 15vw, 13rem);
   background: linear-gradient(180deg, #9FD2FF 0%, #C9E4FF 42%, #EADFFF 78%, #FFF0DA 100%);
   color: var(--l-tinta);
 }
@@ -57,7 +57,7 @@
 .lumi-morros { position: absolute; left: 0; bottom: -1px; width: 100%; max-width: none; height: clamp(160px, 24vw, 280px); }
 
 .lumi-ovelha {
-  position: absolute; left: clamp(4%, 13vw, 18%); bottom: clamp(2.6rem, 7.6vw, 6.6rem);
+  position: absolute; right: clamp(6%, 16vw, 22%); bottom: clamp(2.6rem, 7.6vw, 6.6rem);
   width: clamp(120px, 17vw, 220px); height: auto; aspect-ratio: 200 / 196; max-width: none;
   transform-origin: 50% 100%; animation: lumi-pulo 2.8s ease-in-out infinite;
 }
@@ -70,12 +70,6 @@
 
 /* ---------- Texto do topo ---------- */
 
-.lumi-voltar {
-  display: flex; width: fit-content; align-items: center; gap: .5rem; margin-bottom: var(--e4);
-  font: 600 .98rem/1 var(--titulo); color: var(--l-tinta); text-decoration: none;
-}
-.lumi-voltar:hover { text-decoration: underline; text-underline-offset: .25em; }
-.lumi-voltar:hover .voltar__seta { translate: -4px 0; }
 .lumi-tipo {
   display: inline-block; margin: 0 0 var(--e3); padding: .55rem 1.1rem; border-radius: 999px;
   background: var(--l-violeta); color: #fff; font: 600 .98rem/1 var(--titulo);
@@ -124,14 +118,10 @@
 .lumi-cartao--sol  { --fundo: #FFE27A; --giro: -1.4deg; }
 .lumi-cartao--rosa { --fundo: #FFC2D9; --giro: 1deg; }
 .lumi-cartao--azul { --fundo: #BFDDFF; --giro: -1deg; }
-.lumi-cartao__bola {
-  display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: var(--e3);
-  border-radius: 50%; background: #fff; border: 3px solid var(--l-tinta); color: var(--l-tinta);
-}
-.lumi-cartao__bola svg { width: 28px; height: 28px; }
+
 .lumi-cartao h3 { margin-bottom: .4em; font-size: 1.45rem; }
 .lumi-cartao p { margin: 0 0 .45em; color: var(--l-tinta); }
-.lumi-cartao .lumi-cartao__grande { font: 700 clamp(1.4rem, 1.2rem + 1vw, 1.85rem)/1.15 var(--titulo); }
+
 .lumi-cartao .vinculo { text-decoration-color: var(--l-tinta); }
 
 /* ---------- A turma da Lumi (artes do Instagram) ---------- */
@@ -227,10 +217,40 @@
 @media (max-width: 640px) {
   .lumi-ceu { min-height: 0; }
   .lumi-sol { right: -6%; top: 4.5rem; width: 130px; opacity: .95; }
-  .lumi-ovelha { left: 4%; }
+  .lumi-ovelha { right: 6%; }
   .lumi-nuvem--3 { display: none; }
   .lumi-balao::before { top: -17px; }
 }
 
 /* varredura: alvo de toque do "Todos os ministérios" */
-.lumi-voltar { min-height: 44px; }
+
+/* ---------- Noite (o tema escuro, padrão do site) ---------- */
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-sol { display: none; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-lua { display: block; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-ceu { background: linear-gradient(180deg, #0F0830 0%, #1E1250 48%, #35217A 100%); color: #F2ECFF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-nuvem { opacity: .16; filter: none; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-morros path:nth-child(1) { fill: #3D2B86; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-morros path:nth-child(2) { fill: #1F5A55; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-morros path:nth-child(3) { fill: #17463F; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-morros path:nth-child(4) { fill: #1B1040; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-frase { color: #F2ECFF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-sobre { background: #1B1040; color: #F2ECFF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-sobre h2, :where(html:not([data-tema="claro"])) .tema-lumi .lumi-mascotes h2, :where(html:not([data-tema="claro"])) .tema-lumi .lumi-ovelhinha__nota { color: #F2ECFF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-sobre .abertura-claro, :where(html:not([data-tema="claro"])) .tema-lumi .lumi-mascotes .abertura-claro { color: #CDBFF2; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-mascotes { background: #123B3A; color: #F2ECFF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-ovelhinha { background: #2A1A5E; color: #F2ECFF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-balao { color: #2A1A5E; }
+:where(html:not([data-tema="claro"])) .tema-lumi main > .m-outros.m-outros { background: #160C36; color: #F2ECFF; --grafite: #F2ECFF; --grafite-2: #CDBFF2; --pedra-2: #2A1A5E; --cartao: #2A1A5E; --areia: rgba(205,182,255,.24); --brasa: #CDB6FF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .m-participe.m-participe { --cartao: #2A1A5E; --grafite: #F2ECFF; --grafite-2: #CDBFF2; --brasa: #CDB6FF; --areia: rgba(205,182,255,.24); }
+:where(html:not([data-tema="claro"])) body.tema-lumi { background: #1B1040; --noite: #160C36; --noite-2: #23144D; --grafite: #F2ECFF; --grafite-2: #CDBFF2; --areia: rgba(205,182,255,.24); --pedra: #1B1040; --brasa: #CDB6FF; }
+:where(html:not([data-tema="claro"])) .tema-lumi .lumi-polaroide { color: #2A1A5E; }
+
+/* ---------- Acertos da varredura completa ---------- */
+/* sem movimento, a pomba não fica parada atrás do "L" */
+@media (prefers-reduced-motion: reduce) { .tema-lumi .lumi-pomba { left: 54%; top: 9%; } }
+/* celular pequeno: sol e lua menores, sem cobrir o título */
+@media (max-width: 380px) { .tema-lumi .lumi-ceu .lumi-sol, .tema-lumi .lumi-ceu .lumi-lua { width: 84px; right: 2%; } }
+/* tablet: os três cartões e os três versículos na mesma linha */
+@media (min-width: 640px) and (max-width: 920px) { .lumi-cartoes, .lumi-luz__arcos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* em tela estreita, estas duas estrelas caíam em cima das letras */
+@media (max-width: 899px) { .tema-lumi .lumi-estrela.lumi-estrela--sai { display: none; } }

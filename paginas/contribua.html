@@ -3,18 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Contribua &mdash; IBVS, Igreja Batista Vale do Senhor</title>
+<title>Contribua · IBVS</title>
+<meta property="og:title" content="Contribua · IBVS">
+<meta property="og:description" content="Dízimos e ofertas da Igreja Batista Vale do Senhor: PIX e dados bancários.">
+<!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
+<meta property="og:image" content="../assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="description" content="Dízimos e ofertas da Igreja Batista Vale do Senhor: PIX e dados bancários.">
-<link rel="icon" href="assets/img/favicon.png">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
@@ -25,12 +33,12 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="index.html">
+    <a class="selo" href="../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
 
@@ -41,7 +49,7 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="../index.html">Início</a></li>
           <li><a href="ministerios.html">Ministérios</a></li>
           <li><a href="agenda.html">Agenda</a></li>
           <li><a href="assista.html">Assista</a></li>
@@ -51,8 +59,8 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -63,28 +71,28 @@
 
   <section class="faixa faixa--noite faixa--titulo">
     <div class="interno">
-      <h1>Contribua</h1>
-      <p class="abertura-do-titulo">Sustenta os ministérios, o bairro e a casa.</p>
+      <h1 data-texto="contribua.t1">Contribua</h1>
+      <p class="abertura-do-titulo" data-texto="contribua.t2">Sustenta os ministérios, o bairro e a casa.</p>
     </div>
   </section>
 
   <section class="faixa faixa--pedra">
     <div class="interno quadros">
       <div class="quadro quadro--sol quadro--pix">
-        <h2>PIX</h2>
-        <p class="pix__chave">31.366.714/0001-41</p>
-        <button class="acao acao--sol" type="button" data-copiar="31366714000141">Copiar a chave</button>
-        <p class="campo__dica">A chave é o CNPJ. Titular: Igreja Batista Vale do Senhor.</p>
+        <h2 data-texto="contribua.t3">PIX</h2>
+        <p class="pix__chave" data-texto="pix.chave">31.366.714/0001-41</p>
+        <button class="acao acao--sol" type="button" data-copiar="31366714000141" data-copiar-chave="pix.chave">Copiar a chave</button>
+        <p class="campo__dica" data-texto="contribua.t4">A chave é o CNPJ. Titular: Igreja Batista Vale do Senhor.</p>
         <!-- Se tiver QR Code, salve em assets/img/qrcode-pix.png e descomente:
-        <img src="assets/img/qrcode-pix.png" alt="QR Code do PIX" style="width:220px;margin-top:1.5rem"> -->
+        <img src="../assets/img/qrcode-pix.png" alt="QR Code do PIX" style="width:220px;margin-top:1.5rem"> -->
       </div>
       <div class="quadro">
-        <h2>Transferência</h2>
+        <h2 data-texto="contribua.t5">Transferência</h2>
         <ul class="dados">
-          <li><b>Banco</b> <span>Itaú (341)</span></li>
-          <li><b>Agência</b> <span>9249</span></li>
-          <li><b>Conta</b> <span>33571-3</span></li>
-          <li><b>CNPJ</b> <span>31.366.714/0001-41</span></li>
+          <li><b>Banco</b> <span data-texto="pix.banco">Itaú (341)</span></li>
+          <li><b>Agência</b> <span data-texto="pix.agencia">9249</span></li>
+          <li><b>Conta</b> <span data-texto="pix.conta">33571-3</span></li>
+          <li><b>CNPJ</b> <span data-texto="pix.cnpj">31.366.714/0001-41</span></li>
         </ul>
       </div>
     </div>
@@ -92,20 +100,22 @@
 
   <section class="faixa faixa--clara">
     <div class="interno">
-      <h2>Para onde vai</h2>
-      <p class="abertura-do-titulo">Dízimos e ofertas sustentam a vida e a obra da igreja. Estes são os destinos de sempre nas igrejas evangélicas.</p>
+      <h2 data-texto="contribua.t6">Para onde vai</h2>
+      <p class="abertura-do-titulo" data-texto="contribua.t7">Dízimos e ofertas sustentam a vida e a obra da igreja.</p>
       <!-- TROCAR: a liderança confirma se estes destinos (e a ordem) são os da IBVS e, se quiser, acrescenta a base bíblica e a prestação de contas. Lista baseada no uso comum nas igrejas evangélicas: sustento pastoral, manutenção, missões e ação social. -->
       <ul class="destinos">
-        <li><h3>Os pastores e obreiros</h3><p>O sustento de quem se dedica ao cuidado das pessoas e ao ensino da Palavra.</p></li>
-        <li><h3>A casa</h3><p>As contas do dia a dia, o som e a manutenção do espaço onde a gente se reúne, em Dois Unidos.</p></li>
-        <li><h3>Os ministérios</h3><p>Imersão, Arca, Lumi, Rede de mulheres e Louvor: material, encontros e eventos.</p></li>
-        <li><h3>Missões e ação social</h3><p>O evangelho levado a outros lugares e o cuidado da igreja com quem precisa, a começar pelo bairro.</p></li>
+        <li><h3 data-texto="contribua.t8">Os pastores e obreiros</h3><p data-texto="contribua.t9">O sustento de quem se dedica ao cuidado das pessoas e ao ensino da Palavra.</p></li>
+        <li><h3 data-texto="contribua.t10">A casa</h3><p data-texto="contribua.t11">As contas do dia a dia, o som e a manutenção do espaço onde a gente se reúne, em Dois Unidos.</p></li>
+        <li><h3 data-texto="contribua.t12">Os ministérios</h3><p data-texto="contribua.t13">Imersão, Arca, Lumi, Valiosas e Louvor: material, encontros e eventos.</p></li>
+        <li><h3 data-texto="contribua.t14">Missões e ação social</h3><p data-texto="contribua.t15">O evangelho levado a outros lugares e o cuidado da igreja com quem precisa, a começar pelo bairro.</p></li>
       </ul>
     </div>
   </section>
 </main>
 
 
-<script src="assets/js/main.js"></script>
+<script src="../assets/js/banco.js"></script>
+<script src="../assets/js/conteudo.js"></script>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>

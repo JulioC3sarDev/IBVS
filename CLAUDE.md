@@ -20,34 +20,32 @@ sofisticação técnica.
 
 ```
 IBVS/
-├── index.html          Abertura (sem a logo no topo, a pedido), próximo encontro, semana, Jesus no centro, primeira visita, eventos
-├── sobre.html          História, missão, no que cremos, liderança
-├── ministerios.html    Cartões dos 6 ministérios, cada um leva à sua página
-├── ministerios/        Uma página por ministério (Lumi tem CSS próprio) (tema próprio): imersao, arca, lumi,
-│                       mulheres, louvor, acao-social
-├── agenda.html         Abas Semana / Mês / Ano (calendário montado por JS a partir de #eventos-dados)
-├── oracao.html         Formulário de pedido de oração
-├── contribua.html      PIX e dados bancários
-├── contato.html        Endereço, contatos, formulário e mapa
-├── 404.html
+├── index.html          Abertura, próximo encontro, semana, primeira visita, eventos (fica na raiz)
+├── 404.html            Página não encontrada (fica na raiz: a hospedagem procura ali)
 ├── robots.txt
-├── CLAUDE.md           Este arquivo
-├── docs/
-│   ├── README.md       Documentação para quem for editar sem programar
-│   └── CONTEUDO.md     Checklist do que a igreja ainda precisa mandar
-└── assets/
-    ├── css/style.css       Estilo do site inteiro, em seções numeradas
-    ├── css/ministerios.css Temas e arte das páginas de ministério
-    ├── css/lumi.css        Visual infantil da página da Lumi
-    ├── js/main.js          Tudo em uma IIFE
-    └── img/                logo.svg, logo-escuro.svg, favicon.png, ícones
+├── paginas/            Todas as outras páginas
+│   ├── sobre, agenda, assista, oracao, contribua, contato (.html)
+│   ├── entrar.html, membro.html, admin.html     Contas, área do membro e administração
+│   ├── ministerios.html                         Cartões dos 6 ministérios
+│   └── ministerios/                             imersao, arca, lumi, mulheres, louvor, acao-social
+├── assets/
+│   ├── css/            style (site), area (contas), ministerios, lumi
+│   ├── js/             Site: main, conteudo, agenda, banco (endereço e chave pública do Supabase)
+│   │                   Contas: conta, campos, area, membro, chat, caixa
+│   │                   Administração: admin, admin-site, saude
+│   └── img/
+├── dados/              novidades.json e videos.json (reserva)
+├── scripts/            Atualização automática das novidades
+└── docs/               README, CONTEUDO, NOVIDADES, SUPABASE, PLANO-AREA-MEMBRO,
+                        supabase*.sql (banco) e emails/ (modelos)
 ```
 
-As páginas da raiz usam `assets/...`; as de `ministerios/` usam `../assets/...` e
-`../index.html` (cabeçalho e rodapé são copiados com o prefixo `../`).
+Caminhos: na raiz usa-se `assets/...` e `paginas/...`; em `paginas/`, `../assets/...`
+e `../index.html`; em `paginas/ministerios/`, `../../assets/...`, `../../index.html`
+e `../agenda.html`. Ao copiar cabeçalho ou rodapé entre pastas, ajustar o prefixo.
+Nas seções abaixo, `sobre.html`, `ministerios/x.html` etc. ficam dentro de `paginas/`.
 
-Não existe pasta `pages/`: as páginas ficam na raiz para que os caminhos
-relativos de `assets/` sejam iguais em todas.
+**Nome da aba:** `Página · IBVS` (na home, `IBVS · Igreja Batista Vale do Senhor`).
 
 ## Convenções
 
@@ -76,31 +74,14 @@ usar `:nth-of-type`.
 
 ## Identidade visual
 
-Sistema **"a porta aberta"**: o laranja da igreja, **#F48333**, é o sol que
-nasce. Em volta, o índigo da madrugada e fundos claros e frios. A forma que se
-repete é o **arco de porta** (sol subindo, porta aberta): na abertura da home,
-na data dos eventos, nos cartões das redes e na banda de título das páginas
-internas. As seções são **folhas empilhadas** com os cantos de cima
-arredondados (`main > .faixa`), no lugar dos arcos antigos (`.arco` segue no
-CSS como `display:none`).
+Sistema **"a porta aberta"**: o laranja da igreja, **#F48333** (`--ambar`), é o
+sol que nasce. A forma que se repete é o **arco de porta** (abertura da home,
+datas, ícones) e o **sol** nas bandas de título. **Tema escuro (marrom quente) é o
+padrão**, com botão para o claro; conferir toda mudança nos dois. Uma cor só além
+dos neutros, sem azul, sem degradê no laranja. Títulos em **Fraunces**, texto e
+botões em **Figtree** (Fredoka na Lumi, Anton na Imersão).
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--ambar` | `#F48333` | **a cor da igreja**, acento principal |
-| `--ambar-meio` | `#E06D1B` | sombra do laranja |
-| `--ambar-claro` | `#FFB07A` | laranja em texto sobre o escuro |
-| `--aurora` | `#FFE6D3` | tinta clara do laranja |
-| `--brasa` | `#B24A00` | laranja escuro, texto no claro |
-| `--noite` | `#15142A` | índigo, fundo escuro |
-| `--pedra` | `#F5F3F8` | base clara |
-| `--grafite` | `#17162B` | texto no claro |
-| `--tinta-sol` | `#1D0F02` | texto **sobre** o laranja |
-
-Texto branco sobre `--ambar` não passa no contraste: sobre o laranja, usar
-`--tinta-sol`.
-
-Tipos: **Bricolage Grotesque** (títulos, horários, botões) e **Figtree**
-(texto), via Google Fonts, com fallback do sistema.
+As seções mais abaixo contam a história das decisões: **a mais recente vale**.
 
 A logo é **vetor**: fica como `<symbol id="ibvs-marca">` no começo de cada
 página e é reaproveitada com `<svg><use href="#ibvs-marca"></use></svg>`. Herda
@@ -108,20 +89,9 @@ página e é reaproveitada com `<svg><use href="#ibvs-marca"></use></svg>`. Herd
 
 ## Abertura (vinheta)
 
-"A porta se abre para o amanhecer", só em CSS e vetor, na home, em 6 atos com
-os princípios da animação clássica (antecipação, esticar e achatar, passar do
-ponto e assentar): estrelas e câmera que avança; o sol agacha e sobe do chão;
-vira a porta (arco laranja) que brota com elástico; a logo abre as asas entre
-raios, anéis e faíscas; IBVS pula letra por letra com quique; a câmera
-atravessa a porta e o laranja inunda a tela. Só `transform`/`opacity`. Dura 6s (variável
-`--tempo` em `.vinheta`), roda uma vez por sessão via `sessionStorage`, tem
-botão "Pular" e é desligada em `prefers-reduced-motion`. O JS encerra quando a
-animação de `.vinheta__porta` termina (`e.target === porta`, porque a logo
-dentro dela também dispara `animationend`). Para rever: apagar a chave
-`ibvs-vinheta` do `sessionStorage`.
-
-Versões anteriores: vídeo recortado da gravação (baixa resolução) e depois a
-vinheta de raios de prisma RGB, ambas trocadas por esta.
+Só na home: o sol laranja nasce no horizonte sobre o marrom e "IBVS" aparece
+embaixo (~2 s). Roda uma vez por sessão (`sessionStorage` `ibvs-vinheta`; apagar
+a chave para rever) e é desligada em `prefers-reduced-motion`.
 
 ## Ministérios (um HTML por ministério)
 
@@ -189,15 +159,28 @@ reescrever em poucas linhas e linkar o perfil. Para salvar um cartaz: abrir a im
 
 ## O que ainda não existe
 
-- **Área de membros (fase 2): só protótipo.** `entrar.html` e `membro.html` (+ `assets/js/area.js`, `assets/css/area.css`) funcionam com dados **fictícios** em `localStorage`, sem servidor (login por perfil de demonstração, primeiro acesso, célula, aniversário de conversão, mensagem do dia, chat com pastor por seções com aprovação do líder, voluntários, cadastro pelo líder com CPF/RG mascarados e aviso LGPD). Tudo passa pela camada `Dados` no topo do `area.js`: no back-end real, só ela muda. E-mail/notificação, login seguro e chat entre aparelhos ainda exigem servidor (serviço não escolhido). Nunca guardar CPF/RG reais no protótipo.
-- **Formulários não enviam.** `oracao.html` e `contato.html` validam e mostram
-  aviso na tela, só isso. Decidir entre link `wa.me`, Formspree ou back-end.
-- **Mapa** em `contato.html` já usa a localização real (-7.988558, -34.9187438),
-  com botões "Traçar rota" e "Abrir no Google Maps". Endereço: Rua Compositor Raul Valença, 73, Dois Unidos, Recife/PE, CEP 52160-295.
-- **Contribua**: PIX = CNPJ 31.366.714/0001-41; Itaú ag. 9249, conta 33571-3 (dados vindos da arte oficial da igreja).
-- **Hospedagem** ainda não definida. Sendo estático, cabe em GitHub Pages,
-  Netlify ou Vercel.
-- Não há testes automatizados nem linter.
+- **Dados da igreja** marcados com `TROCAR` (história, declaração de fé, líderes,
+  fotos dos ministérios, telefone). Nunca inventar.
+- **Domínio próprio.** O site está no GitHub Pages (ver "Publicação").
+- **Testes automatizados no repositório** e linter.
+
+## Área do membro e banco (Supabase)
+
+- Hierarquia: **administrador (o usuário) > pastor > líder > membro**; o papel vem
+  do servidor. Passo a passo em `docs/SUPABASE.md`; SQL em `docs/supabase*.sql`.
+  As consultas `6` e `7` são antigas: rodar de novo desfaz regras mais novas.
+- **Não criar contas de teste no projeto real**: testar com servidor de mentira.
+- No site e no Git só entra a chave **publishable**. Nunca a `service_role`, a
+  senha do banco ou a do SMTP. Nunca guardar CPF/RG no navegador.
+- PIX: CNPJ 31.366.714/0001-41; Itaú ag. 9249, conta 33571-3 (arte oficial).
+  Endereço: Rua Compositor Raul Valença, 73, Dois Unidos, Recife/PE, 52160-295.
+
+## Publicação
+
+Repositório público `JulioC3sarDev/IBVS`. **`git push` no `main` publica o site**
+em `https://julioc3sardev.github.io/IBVS/` (GitHub Pages). Para o e-mail de conta
+e "Esqueci a senha" voltarem ao site, o endereço da página de entrar precisa
+estar em Supabase > Authentication > URL Configuration.
 
 ## Antes de dizer que terminou
 
@@ -384,6 +367,10 @@ Todos os versículos do site estão na NVI (a pedido). João 10:9 está só até
 
 A pedido, o botão laranja do menu (`.menu__cta`) deixou de ser "Sou novo aqui" e virou **"Entrar"**, levando a `entrar.html` (login e primeiro acesso da área do membro), em todas as páginas com menu. A seção "Se for sua primeira vez" (`#primeira-vez`) continua na home.
 
+## Logo do cabeçalho
+
+Logo da igreja e, ao lado, "IBVS" sobre "Vale do Senhor". **Tamanho fixo**: não encolhe nem cresce ao rolar (a pedido).
+
 ## Espaço sob o título (seção 11ad do CSS)
 
 Entre a banda de título e o primeiro bloco de cada página interna há 64px (eram ~116). A regra repete classes de propósito para vencer o `padding-top: var(--respiro)` da seção 1480.
@@ -531,3 +518,86 @@ Cada página de ministério (menos a Lumi) tem, logo depois dos pilares, um bloc
 - **Arca:** grade do Instagram em 3 colunas (6 cartões = 3 + 3). **Ação social:** coração menor, a 40% de opacidade, e no celular desce para baixo do botão. **Lumi:** uma estrela decorativa saía em cima do "L" do título.
 - **Novidades:** o cartão sem imagem (`.novidade` sem `.novidade__arte`) tem título maior e não estica.
 - Método da revisão: páginas em iframes de 1200 e 390 px (scripts de overflow, imagens, alt, h1, alvo de toque, contraste, links e âncoras) mais folhas de captura com todas as telas. Cuidado ao medir contraste: elementos do "aparecer ao rolar" (`animation-timeline: view()`) ficam com opacidade 0 até serem rolados e dão falso 1,0:1.
+
+## Revisão de design de 12/12/2026 (vale sobre tudo acima)
+
+- **Tema claro.** O teste do escuro (11aw) saiu; Mulheres, Louvor e Ação social voltaram ao claro. Base branca, laranja `--ambar`.
+- **Abertura da home (11bn):** título + cartão do próximo encontro, e a foto dos pastores num arco com o sol atrás (`.porta`). No celular o culto vem antes da foto. Os botões "Ver os horários"/"Como chegar" do topo saíram.
+- **Menos caixas (11bo):** caixa só no que se clica ou se preenche.
+- **"Entrar" no menu** (voltou em 13/12/2026, a pedido): leva a `entrar.html` e vira "Minha área" quando há sessão (`main.js`). Login com e-mail e senha, com "Esqueci a senha". A tela de entrar tem a banda de título das outras páginas **em cima** e o cartão de entrar no centro (a pedido, "da forma antiga"). Recusados: título ao lado do cartão, título só dentro do cartão, o sol sozinho ("feio"), a porta em arco com versículos e a foto dos pastores ("pare de usar tanto"; **não repetir essa foto em mais telas**), e **cabe sem rolagem** (cadastro em 2 passos; conferir em 360×640 e 1366×650) e **nunca diz se um e-mail tem conta** (cadastro, login e "Esqueci" respondem de forma neutra). A resposta de "criar conta" e "Esqueci" é uma tela no próprio cartão (`#forma-aviso`, "Confira seu e-mail"), não um recado em caixa branca. Sem Supabase o "Esqueci a senha" não envia nem troca nada: **ligar o Supabase (com "Confirm email" ativo) antes de publicar**. Datas e listas do cadastro usam `assets/js/campos.js` (componente próprio, não usar calendário nem `select` nativos ali); cadastro com nome, data de nascimento, e-mail e tempo de igreja (sem aviso de demonstração nem perfis de exemplo na tela, a pedido). `assets/js/conta.js` usa o Supabase (a demonstração no aparelho só vale com `SUPABASE_URL`/`SUPABASE_CHAVE` vazios). Servir exige conta: os botões "Quero servir" dos ministérios vão a `entrar.html?servir=NOME`, que guarda a intenção (`ibvs-servir`) para a nova área usar e leva a `membro.html`. `entrar.html`/`membro.html` seguem com `noindex`.
+- **Novidades:** cada item vale até `ate` em `dados/novidades.json` (sem `ate`, 60 dias após `data`); sem item em dia, a seção some. O HTML não tem mais cartões de reserva.
+- **Agenda > Ano:** só meses com evento.
+- **Formulários:** avisam antes do envio. Preencher `WHATSAPP_SECRETARIA` em `main.js` liga o envio por WhatsApp.
+- **Prévia de link:** `assets/img/compartilhar.jpg` (1200×630). **TROCAR:** `og:image` precisa de URL completa quando houver endereço.
+- **CSS:** removidas as declarações sobrescritas por regra posterior do mesmo seletor (estilos calculados conferidos iguais). Ao mudar algo, editar a regra que já existe em vez de empilhar outra seção.
+
+## Escuro de volta, com botão, e as três páginas refeitas (12/12/2026, vale sobre a revisão acima)
+
+- **Escuro é o padrão** (11bp no `style.css`); o botão do cabeçalho (11bq, criado no `main.js`) troca para o claro, grava `ibvs-tema` no `localStorage` e põe `data-tema="claro"` no `<html>`. Cada HTML tem um `<script>` curto no `<head>` para não piscar. Regra escura nova vai com o prefixo `:where(html:not([data-tema="claro"]))` (não soma especificidade). Arca, Imersão e Lumi têm paleta própria e escondem o botão. Conferir mudanças nos **dois** temas.
+- **Caixas de volta** (11av): a versão "menos caixas" foi desfeita a pedido ("solto").
+- **Valiosas** (`ministerios/mulheres.html`): nome da rede no título, identidade do @valiosasibvs (rosa, vinho, Great Vibes, marca em SVG). Conteúdo tirado das publicações: Rede Valiosas, Lugar de Filha, conferência "Eu tenho um chamado", Macrocélula. As capas dos Reels são lisas (`.mv-capa`) até a igreja autorizar imagens.
+- **Louvor** (pauta com notas, horários, cultos gravados) e **Ação social** (versículo no arco, como ajudar, precisa de ajuda). Não há perfil próprio desses dois: não inventar ações, projetos nem datas. `TROCAR`: líderes, ensaio, frequência dos encontros e como a igreja recebe pedidos de ajuda.
+
+## Home reordenada e Imersão, Arca e Lumi refeitas (12/12/2026, vale sobre as seções acima)
+
+- **Abertura da home:** slogan e foto dos pastores em cima, cartão do próximo encontro embaixo dos dois (no celular: slogan, foto, cartão). A foto **não tem legenda** (pedido); os nomes ficam no `alt`.
+- **Os seis ministérios têm tema escuro (padrão) e o botão claro/escuro.** Na Lumi ele é dia e noite (sol vira lua, regras `:where(html:not([data-tema="claro"]))` no fim do `lumi.css`).
+- **Imersão:** três cartazes na abertura (`.mi-cartazes`); a data do "Próximo encontro" é calculada no `main.js` (terceiro sábado do mês, 19h, `[data-terceiro-sabado]`). O acampamento de 2026 é citado no passado.
+- **Arca:** a arca no arco de porta com arco-íris (`.ma-porta`) e a seção "O que a gente vive junto".
+- **Lumi:** cartões Amor, Fé e Alegria no lugar de "Venha conhecer / Onde / Fale com a gente", e a faixa `.m-participe` como nos outros.
+- **Espaçamento dos ministérios:** as seis páginas usam `--respiro` menor (bloco no fim do `ministerios.css`), a pedido. O arco-íris da Arca saiu, também a pedido.
+- **Desenho da Arca (vale sobre o item anterior da porta):** a versão colorida com pomba, estrelas e ondas foi achada **infantil**. Agora é uma gravura num SVG só (`.ma-porta`): a arca em perfil, escura, com tábuas em traço fino, frestas e a porta acesa, contra o sol (claro) ou a lua (escuro), sobre água em riscos. Movimento quase parado (11 a 18 s). Não voltar com bichos, caras ou cores vivas.
+- **Cabeçalho flutuante de volta** (11au reescrita, a pedido): pílula com sombra, por cima da primeira seção (`--sob-topo`), pastilha que desliza no link atual. Substitui o "cabeçalho assentado".
+- **Vidro líquido (11br do `style.css`), a pedido:** luz colorida no fundo das seções, cartões translúcidos com fio de luz, cabeçalho e menu com desfoque. Desfoque só onde passa conteúdo atrás. Substitui o "sem vidro" das 11n. A Lumi fica de fora nos cartões (estética de figurinha). O versículo da Ação social deixou de ser um arco (apertava o texto) e virou painel de vidro com o sol atrás.
+- **Links de Instagram e YouTube abrem em outra aba** (`target="_blank" rel="noopener"`), a pedido. Link novo para essas redes segue a mesma regra.
+- **Sem divisa entre seções (11bs), a pedido:** seções transparentes, cor única por página e a luz do vidro fixa na janela. Não voltar a pôr fio, sombra ou folha arredondada. O vidro do cabeçalho usa `--lg-barra`, definido por tema. Lumi e Imersão mantêm as faixas delas.
+- **Vão entre seções:** sem divisa, o respiro de baixo de uma seção soma com o de cima da outra. Cada lado usa só `--meio-vao` (vão de ~64px no computador, ~44px no celular). Não voltar a dar `--respiro` inteiro dos dois lados.
+- **Voltar para Ministérios:** o link "Todos os ministérios" saiu do topo das seis páginas. No computador o item "Ministérios" do menu já fica marcado; no celular há o atalho `.topo__voltar` na barra, ao lado da logo (o nome "IBVS" some ali para caber em 360px).
+- **Abertura da home:** as recomposições (arcos, letreiro em itálico, texto em arco ou em bloco ao lado) foram desfeitas a pedido: o título segue em duas linhas, como antes, mas a porta é a nova (dois arcos finos, raios suaves, foto de até 22rem apoiada no cartão do próximo encontro), **sem animação no texto**. **Banner do Sobre:** dentro da largura do menu, abaixo dele, cantos de 20px; não voltar a ir de ponta a ponta. **Abas da agenda:** pílula inteira com três partes iguais.
+- **Data do próximo encontro:** porta laranja só com o dia (Fraunces) e o mês, com o arco fino da foto dos pastores; sem cruz, sem brilho e sem o dia da semana (já vai ao lado da hora). **Mensagem do Contato:** campos em caixa (como na Oração), nome e e-mail lado a lado quando cabe, aviso e botão no pé (`.campos-par`, `.forma-pe`).
+- **Sobre (vale sobre o que veio antes):** repete a composição da home: título e Josué 24:15, a foto na porta de dois arcos apoiada num cartão com os dois nomes (na ordem da foto), depois seis portas dos ministérios (`.portinhas`, um ícone de linha em cada) e um bloco de visita com endereço e horários. Os horários aparecem aqui, na home, na Agenda e nas páginas de ministério: ao mudar um, procurar os outros (o Contato não lista horários). História e declaração de fé seguem comentadas, à espera do texto real.
+- **Contato (vale sobre o que veio antes):** mapa e endereço numa peça só (`.rota`, com "Traçar rota" e "Copiar endereço"); "Fale com a gente" é uma lista de canais clicáveis (`.canais`, ícone numa portinha; WhatsApp do grupo primeiro) ao lado da mensagem, na mesma altura. **Sem horários de culto no Contato** (pedido): só o link para a Agenda.
+
+## Varredura completa de 13/12/2026 (seção 11bt do `style.css` e fim de `ministerios.css`)
+
+Regras que saíram dela e valem daqui para a frente:
+- **Link para fora do site** abre em outra aba (`target="_blank" rel="noopener"`), qualquer um.
+- **Campos de formulário** em caixa usam `.forma-caixa` (Entrar e cadastro da área).
+- **Fechar o menu** é só tirar a classe `aberto`; o observador do `main.js` acerta o fundo e o `aria-expanded`/texto.
+- **Janela dos Reels:** o botão de fechar tem linha própria (não cobre o player); o "voltar" do Android fecha a janela.
+- **Sem JavaScript** o menu do celular aparece aberto em forma de lista (`@media (scripting: none)`).
+- **Título escondido para leitor de tela** (`h2.so-leitor`) onde a página pularia de h1 para h3.
+- **Botão na área do membro** sempre com `acao--sol` ou `acao--linha`; só `acao` fica com o cinza do navegador.
+- **CSS sem uso** foi retirado de novo. As regras de `.m-fotos` ficaram: o HTML delas está comentado de propósito, à espera das fotos.
+- **Como conferir:** servir com `python -m http.server` e olhar as 17 páginas em 320, 390, 768 e 1366, nos dois temas, mais menu aberto, abas da agenda, janela do Reel e área do membro nos quatro perfis.
+
+## Agenda no banco (13/12/2026)
+
+Cultos da semana e eventos são mudados em `paginas/admin.html` (tabelas `encontros` e `eventos`, `docs/supabase-agenda.sql`). `assets/js/agenda.js` reescreve `.agenda-semana`, `#eventos-dados` e `[data-horarios]` e avisa o `main.js` (`ibvs:agenda`); o HTML é só reserva. Endereço e chave do Supabase em `assets/js/banco.js`. Os horários escritos em texto nas páginas de ministério **não** mudam sozinhos.
+
+## Avisos no banco (13/12/2026)
+
+Administração > Avisos grava na tabela `avisos` e no bucket `cartazes` (`docs/supabase-avisos.sql`). O `main.js` mostra esses avisos antes das novidades do `dados/novidades.json`, em `.novidades`; os "só membros" só na área do membro. No SQL Editor do Supabase, sempre nomear e salvar a consulta.
+
+A aba "Problemas" do admin (`assets/js/saude.js`) mostra **só falhas técnicas** (a pedido): erros de código e tela larga ao abrir cada página, links, âncoras e arquivos quebrados, imagem pesada, banco e login. Pendência de conteúdo (TROCAR, número, evento, publicação) **não** entra. Página nova entra na lista `ABERTAS`/`PAGINAS` dele.
+
+Evento que já acabou (`fim` ou `data` antes de hoje) não aparece no site, e o banco o apaga todo dia (`docs/supabase-limpeza.sql`, pg_cron).
+
+## Administração completa (13/12/2026, vale sobre o que veio antes)
+
+- **SQL:** `docs/supabase-completo.sql` (consulta "6" no Supabase): tabelas `mensagens`, `textos`, `videos`, `celulas`, `celula_membros`, `erros`; colunas `perfis.bloqueado`, `avisos.grupo/autor`. Quem vê o quê está nas políticas dele.
+- **Textos, fotos e contatos:** o que o admin pode mudar é marcado no HTML com `data-texto="pagina.chave"`, `data-foto`, `data-link`, `data-mostrar` (só aparece preenchido) e `data-copiar-chave`. `assets/js/conteudo.js` aplica; a aba Site (`admin-site.js`) descobre os campos lendo as páginas. **Texto novo que deva ser editável precisa do `data-texto` com chave única**; não marcar elemento escondido por CSS nem calculado por JS.
+- `conteudo.js` carrega em todas as páginas, depois do `banco.js` e antes do `main.js`. Ele também envia os formulários (`Site.enviar`) e registra erros de visitantes (só fora do localhost).
+- **Vídeos:** tabela `videos`; `dados/videos.json` é só reserva.
+- **Liderança:** líder vê os pedidos de oração, quem quer servir no ministério dele e os participantes da célula que lidera e publica aviso para o ministério; pastor vê também conversa e célula.
+- **Dois tipos de líder** (`docs/supabase-lideres.sql`, consulta "8"): de ministério (papel `lider`) e de célula (`celulas.lider`). Cada um vê na aba Liderança os pedidos e os participantes do seu grupo e publica aviso para ele. Pedidos de oração chegam aos dois.
+- **Responder e aceitar** (`docs/supabase-respostas.sql`, consulta "9"): na aba Liderança (e em Administração > Mensagens) dá para responder quem tem conta e aceitar no ministério ou na célula; a pessoa vê em "Seus pedidos", no Início. Visitante sem conta só pelo contato.
+- **Agenda da pessoa e escala** (`docs/supabase-escalas.sql`, consulta "10"): a aba Agenda é um calendário só com célula (aro) e dias de servir (cheio). O líder de ministério monta a escala em Liderança > Escala. A aba Liderança é dividida em Pedidos, Meu grupo, Escala e Avisar.
+- **Aba Célula** (`docs/supabase-celula.sql`, consulta "11"): próximo encontro, Vou/Não vou, tema escrito pelo líder, avisos da célula e mensagem ao líder. Só o líder vê a lista de quem vai.
+- **Conversa da célula** (`docs/supabase-chat.sql`, consulta "12", `assets/js/chat.js`): grupo de mensagens dentro da aba Célula, só para quem é da célula e o líder (pastor e admin fora da célula não leem). Atualiza a cada 5 s só com a conversa na tela. Cada um apaga a própria; o líder apaga qualquer uma. Sem notificação e sem fotos.
+- **Cargo:** a área do membro confere o papel e os ministérios no banco a cada abertura (`Conta.atualizarPapel`) e recarrega se mudou.
+
+## Área do membro com a cara do site (13/12/2026)
+
+A pedido ("design fraco e antigo"), `membro.html` e `admin.html` repetem a linguagem das páginas públicas: banda de título com o sol (`.faixa--titulo.capa`; o avatar fica ao lado da saudação) e a barra de abas assentada no horizonte, na largura da página (no celular segue embaixo). Cada aba tem título, uma frase e o conteúdo (`.aba__cabeca`); no computador usa duas colunas. Datas e atalhos usam o arco de porta (`.porta-icone`; `.portinha` é do Sobre, não reusar). Servir mostra os ministérios como cartões (frases em `SOBRE`, no `membro.js`, iguais às de `ministerios.html`: mudar nos dois). Nada de cor nova nem efeito futurista.
+

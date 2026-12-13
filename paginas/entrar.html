@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Contato &mdash; IBVS, Igreja Batista Vale do Senhor</title>
-<meta name="description" content="Endereço, telefone e formulário de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
-<link rel="icon" href="assets/img/favicon.png">
+<title>Área do membro · IBVS</title>
+<meta name="description" content="Entre na área do membro da IBVS: célula, agenda, conversa com o pastor e escalas de voluntários.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
-<link rel="preconnect" href="https://maps.google.com">
-<link rel="preconnect" href="https://www.google.com" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/area.css">
 </head>
-<body>
+<body data-pagina="entrar">
 
 <a class="pula-para" href="#conteudo">Ir direto para o conteúdo</a>
 
@@ -27,23 +29,21 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="index.html">
+    <a class="selo" href="../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
-
     <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">
       <span class="so-leitor">Abrir o menu</span>
       <i></i><i></i><i></i>
     </button>
-
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="../index.html">Início</a></li>
           <li><a href="ministerios.html">Ministérios</a></li>
           <li><a href="agenda.html">Agenda</a></li>
           <li><a href="assista.html">Assista</a></li>
@@ -53,8 +53,8 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -65,73 +65,91 @@
 
   <section class="faixa faixa--noite faixa--titulo">
     <div class="interno">
-      <h1>Como chegar e falar com a gente</h1>
-      <p class="abertura-do-titulo">Estamos em Dois Unidos, na zona norte do Recife.</p>
+      <h1>Área do membro</h1>
+      <p class="abertura-do-titulo">Entre na sua conta para servir nos ministérios e acompanhar a igreja.</p>
     </div>
   </section>
 
-  <section class="faixa faixa--pedra">
-    <div class="interno chegar">
-      <div class="chegar__texto">
-        <h2 class="so-leitor">Endereço</h2>
-        <p class="chegar__endereco">Rua Compositor Raul Valença, 73</p>
-        <p class="chegar__bairro">Dois Unidos, Recife/PE &middot; CEP 52160-295</p>
-        <div class="acoes">
-          <a class="acao acao--sol" href="https://www.google.com/maps/dir/?api=1&destination=-7.988558,-34.9187438" rel="noopener">Traçar rota</a>
-          <a class="acao acao--linha" href="https://www.google.com/maps/place/Igreja+Batista+Vale+do+Senhor/@-7.988558,-34.9187438,17z" rel="noopener">Abrir no Google Maps</a>
+  <section class="faixa faixa--pedra acesso">
+    <div class="interno">
+      <div class="conta">
+        <p class="conta__porque" id="porque" hidden></p>
+        <div class="conta__modos" data-em="entrar">
+          <button type="button" data-modo="entrar" aria-pressed="true">Entrar</button>
+          <button type="button" data-modo="criar" aria-pressed="false">Criar conta</button>
         </div>
-        <ul class="chegar__horarios" aria-label="Horários dos encontros">
-          <li><b>Domingo</b> <span>10h30 e 18h30</span></li>
-          <li><b>Terça</b> <span>14h</span></li>
-          <li><b>Quarta</b> <span>19h30</span></li>
-          <li><b>Sábado</b> <span>06h e 19h30</span></li>
-        </ul>
-      </div>
-      <div class="chegar__mapa">
-        <iframe class="mapa" title="Mapa com a localização da igreja" fetchpriority="high" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-7.988558,-34.9187438&z=17&hl=pt-BR&output=embed"></iframe>
+        <p class="recado" role="status"></p>
+        <div class="conta__palco">
+
+          <form class="forma forma-caixa" id="forma-entrar" novalidate>
+            <div class="campo"><label for="en-email">E-mail</label><input type="email" id="en-email" name="email" autocomplete="username"></div>
+            <div class="campo"><div class="campo__topo"><label for="en-senha">Senha</label></div><div class="senha"><input type="password" id="en-senha" name="senha" autocomplete="current-password"><button type="button" class="senha__ver" data-ver-senha aria-pressed="false" aria-label="Mostrar a senha">Mostrar</button></div></div>
+            <p class="conta__esqueci"><button type="button" class="area-link" data-modo="esqueci">Esqueci a senha</button></p>
+            <button class="acao acao--sol" type="submit">Entrar</button>
+          </form>
+
+          <form class="forma forma-caixa" id="forma-criar" novalidate hidden>
+            <div class="passos" aria-hidden="true"><i></i><i></i></div>
+            <div class="passos__linha"><p id="onde" aria-live="polite">Passo 1 de 2: sobre você</p><button type="button" class="area-link" data-voltar-passo aria-label="Voltar ao passo 1" hidden>Voltar</button></div>
+            <div class="passo" data-passo="1">
+              <div class="campo"><label for="cr-nome">Nome</label><input type="text" id="cr-nome" name="nome" autocomplete="name"></div>
+              <div class="campo" id="cr-nascimento"></div>
+              <div class="campo"><label for="cr-tempo">Há quanto tempo você está na igreja?</label>
+                <select id="cr-tempo" name="tempo">
+                  <option value="">Escolha</option>
+                  <option value="novo convertido">Sou novo convertido</option>
+                  <option value="menos de 1 ano">Menos de 1 ano</option>
+                  <option value="1 a 5 anos">De 1 a 5 anos</option>
+                  <option value="mais de 5 anos">Mais de 5 anos</option>
+                </select>
+              </div>
+              <button class="acao acao--sol" type="submit">Continuar</button>
+            </div>
+            <div class="passo" data-passo="2" hidden>
+              <div class="campo"><label for="cr-email">E-mail</label><input type="email" id="cr-email" name="email" autocomplete="email"></div>
+              <div class="campo"><div class="campo__topo"><label for="cr-senha">Senha</label><span class="campo__dica">mínimo 8 caracteres</span></div><div class="senha"><input type="password" id="cr-senha" name="senha" autocomplete="new-password"><button type="button" class="senha__ver" data-ver-senha aria-pressed="false" aria-label="Mostrar a senha">Mostrar</button></div></div>
+              <div class="campo"><div class="campo__topo"><label for="cr-confirma">Confirme a senha</label></div><div class="senha"><input type="password" id="cr-confirma" name="confirma" autocomplete="new-password"></div></div>
+              <div class="campo campo--marcar"><label><input type="checkbox" name="aceito"> Aceito que a igreja guarde estes dados para me atender como membro.</label></div>
+              <button class="acao acao--sol" type="submit">Criar conta</button>
+            </div>
+          </form>
+
+          <form class="forma forma-caixa" id="forma-esqueci" novalidate hidden>
+            <h2>Esqueci a senha</h2>
+            <p>Escreva seu e-mail. O link para criar uma senha nova vai para ele.</p>
+            <div class="campo"><label for="es-email">E-mail</label><input type="email" id="es-email" name="email" autocomplete="username"></div>
+            <button class="acao acao--sol" type="submit">Enviar link</button>
+            <p class="conta__troca"><button type="button" class="area-link" data-modo="entrar">Voltar para entrar</button></p>
+          </form>
+
+          <form class="forma forma-caixa" id="forma-nova" novalidate hidden>
+            <h2>Criar senha nova</h2>
+            <div class="campo"><div class="campo__topo"><label for="no-senha">Senha nova</label><span class="campo__dica">mínimo 8 caracteres</span></div><div class="senha"><input type="password" id="no-senha" name="senha" autocomplete="new-password"><button type="button" class="senha__ver" data-ver-senha aria-pressed="false" aria-label="Mostrar a senha">Mostrar</button></div></div>
+            <div class="campo"><div class="campo__topo"><label for="no-confirma">Confirme a senha</label></div><div class="senha"><input type="password" id="no-confirma" name="confirma" autocomplete="new-password"></div></div>
+            <button class="acao acao--sol" type="submit">Salvar senha</button>
+            <p class="conta__troca"><button type="button" class="area-link" data-modo="entrar">Voltar para entrar</button></p>
+          </form>
+
+          <!-- o que aparece depois de criar a conta ou de pedir a senha nova (texto no area.js) -->
+          <div class="conta__feito" id="forma-aviso" hidden>
+            <span class="conta__carta" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span>
+            <h2 tabindex="-1">Confira seu e-mail</h2>
+            <p id="feito-texto"></p>
+            <p class="conta__nota" id="feito-nota"></p>
+            <button type="button" class="acao acao--sol" data-modo="entrar">Voltar para entrar</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="faixa faixa--pedra">
-    <div class="interno quadros">
-      <div class="quadro">
-        <h2>Contatos</h2>
-        <ul class="dados">
-          <!-- TROCAR: WhatsApp e telefone reais da igreja. Estavam como (81) 00000-0000 e foram tirados do ar para não aparecer número falso.
-          <li><b>WhatsApp</b> <span><a href="https://wa.me/55819XXXXXXXX">(81) 00000-0000</a></span></li>
-          <li><b>Telefone</b> <span><a href="tel:+55819XXXXXXXX">(81) 00000-0000</a></span></li>
-          -->
-          <li><b>E-mail</b> <span><a href="mailto:contato@ibvs.com.br">contato@ibvs.com.br</a></span></li>
-          <li><b>Instagram</b> <span><a href="https://www.instagram.com/ibvsoficial">@ibvsoficial</a></span></li>
-          <li><b>YouTube</b> <span><a href="https://youtube.com/@ibvs-igrejabatistavaledose6900">Canal da IBVS</a></span></li>
-        </ul>
-      </div>
-
-      <div class="quadro">
-        <h2>Mandar uma mensagem</h2>
-        <form class="forma" data-forma="contato" novalidate>
-          <p class="recado" role="status"></p>
-          <div class="campo">
-            <label for="c-nome">Seu nome</label>
-            <input type="text" id="c-nome" name="nome" autocomplete="name" required>
-          </div>
-          <div class="campo">
-            <label for="c-email">E-mail</label>
-            <input type="email" id="c-email" name="email" autocomplete="email" required>
-          </div>
-          <div class="campo">
-            <label for="c-msg">Mensagem</label>
-            <textarea id="c-msg" name="mensagem" required></textarea>
-          </div>
-          <button class="acao acao--sol" type="submit">Enviar</button>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 
-
-<script src="assets/js/main.js"></script>
+<script src="../assets/js/banco.js"></script>
+<script src="../assets/js/conteudo.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/campos.js"></script>
+<script src="../assets/js/conta.js"></script>
+<script src="../assets/js/area.js"></script>
 </body>
 </html>

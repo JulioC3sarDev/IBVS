@@ -3,18 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Agenda &mdash; IBVS, Igreja Batista Vale do Senhor</title>
-<meta name="description" content="Programação semanal, mensal e anual da Igreja Batista Vale do Senhor.">
-<link rel="icon" href="assets/img/favicon.png">
+<title>Contato · IBVS</title>
+<meta property="og:title" content="Contato · IBVS">
+<meta property="og:description" content="Endereço, telefone e formulário de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
+<!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
+<meta property="og:image" content="../assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Endereço, telefone e formulário de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preconnect" href="https://maps.google.com">
+<link rel="preconnect" href="https://www.google.com" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
@@ -25,12 +35,12 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="index.html">
+    <a class="selo" href="../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
 
@@ -41,7 +51,7 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="../index.html">Início</a></li>
           <li><a href="ministerios.html">Ministérios</a></li>
           <li><a href="agenda.html">Agenda</a></li>
           <li><a href="assista.html">Assista</a></li>
@@ -51,8 +61,8 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -61,88 +71,78 @@
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite faixa--titulo faixa--agenda">
+  <section class="faixa faixa--noite faixa--titulo">
     <div class="interno">
-      <h1>Agenda</h1>
-      <p class="abertura-do-titulo">O que acontece toda semana, neste mês e ao longo do ano.</p>
+      <h1 data-texto="contato.t1">Como chegar e falar com a gente</h1>
+      <p class="abertura-do-titulo" data-texto="contato.t2">Estamos em Dois Unidos, na zona norte do Recife.</p>
+    </div>
+  </section>
 
-      <div class="abas" role="tablist" aria-label="Período da agenda">
-        <span class="abas__marca" aria-hidden="true"></span>
-        <button class="abas__aba" type="button" role="tab" id="aba-semana" aria-controls="painel-semana" aria-selected="true">Semana</button>
-        <button class="abas__aba" type="button" role="tab" id="aba-mes" aria-controls="painel-mes" aria-selected="false" tabindex="-1">Mês</button>
-        <button class="abas__aba" type="button" role="tab" id="aba-ano" aria-controls="painel-ano" aria-selected="false" tabindex="-1">Ano</button>
-      </div>
-
-      <div class="palco">
-        <div class="painel" id="painel-semana" role="tabpanel" aria-labelledby="aba-semana">
-          <div class="agenda-semana">
-            <div class="encontro" data-dia="0">
-              <p class="encontro__dia">Domingo</p>
-              <p class="encontro__nome">Culto de celebração <small>Manhã</small></p>
-              <p class="encontro__hora">10h30</p>
-            </div>
-            <div class="encontro" data-dia="0">
-              <p class="encontro__dia">Domingo</p>
-              <p class="encontro__nome">Culto de celebração <small>Noite</small></p>
-              <p class="encontro__hora">18h30</p>
-            </div>
-            <div class="encontro" data-dia="2">
-              <p class="encontro__dia">Terça</p>
-              <p class="encontro__nome">Círculo de oração</p>
-              <p class="encontro__hora">14h</p>
-            </div>
-            <div class="encontro" data-dia="3">
-              <p class="encontro__dia">Quarta</p>
-              <p class="encontro__nome">Culto de edificação</p>
-              <p class="encontro__hora">19h30</p>
-            </div>
-            <div class="encontro" data-dia="6">
-              <p class="encontro__dia">Sábado</p>
-              <p class="encontro__nome">Consagração</p>
-              <p class="encontro__hora">06h</p>
-            </div>
-            <div class="encontro" data-dia="6">
-              <p class="encontro__dia">Sábado</p>
-              <p class="encontro__nome">Redes</p>
-              <p class="encontro__hora">19h30</p>
-            </div>
-          </div>
+  <section class="faixa faixa--pedra">
+    <div class="interno">
+      <div class="rota">
+        <div class="chegar__mapa">
+          <iframe class="mapa" title="Mapa com a localização da igreja" fetchpriority="high" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-7.988558,-34.9187438&z=17&hl=pt-BR&output=embed"></iframe>
         </div>
-
-        <div class="painel" id="painel-mes" role="tabpanel" aria-labelledby="aba-mes">
-          <div class="mes">
-            <div class="mes__calendario">
-              <div class="mes__topo">
-                <button class="mes__passa" type="button" id="mes-anterior" aria-label="Mês anterior">&larr;</button>
-                <h3 id="mes-titulo" aria-live="polite">Mês</h3>
-                <button class="mes__passa" type="button" id="mes-proximo" aria-label="Próximo mês">&rarr;</button>
-              </div>
-              <div class="mes__grade" id="calendario"></div>
-              <p class="mes__legenda"><span class="mes__ponto mes__ponto--culto"></span>Culto ou encontro da semana <span class="mes__ponto mes__ponto--evento"></span>Evento especial</p>
-            </div>
-            <div class="mes__dia-detalhe" id="lista-mes" aria-live="polite"></div>
+        <div class="rota__texto">
+          <h2 class="so-leitor">Endereço</h2>
+          <p class="chegar__endereco" data-texto="contato.endereco">Rua Compositor Raul Valença, 73</p>
+          <p class="chegar__bairro" data-texto="contato.bairro">Dois Unidos, Recife/PE &middot; CEP&nbsp;52160-295</p>
+          <div class="acoes">
+            <a class="acao acao--sol" href="https://www.google.com/maps/dir/?api=1&destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Traçar rota</a>
+            <button class="acao acao--linha" type="button" data-copiar="Rua Compositor Raul Valença, 73, Dois Unidos, Recife/PE, CEP 52160-295" data-copiado="Endereço copiado" data-copiar-chave="contato.endereco" data-sem-copia="Copie o endereço acima">Copiar endereço</button>
           </div>
-          <noscript><p>Ative o JavaScript para ver o calendário do mês. A lista completa de eventos está na aba Ano.</p></noscript>
-        </div>
-
-        <div class="painel" id="painel-ano" role="tabpanel" aria-labelledby="aba-ano">
-          <h2 id="ano-titulo">Agenda do ano</h2>
-          <div class="ano" id="ano-grade"></div>
+          <p class="rota__horarios">Os dias e horários dos cultos estão na <a class="vinculo" href="agenda.html">Agenda</a>.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- TROCAR: um <li> por evento, com a data no formato AAAA-MM-DD.
-           Exemplo: <li data-data="2027-03-14">Culto de aniversário, 18h, no templo.</li>
-           O calendário do mês e o quadro do ano são montados a partir desta lista. -->
-      <ul id="eventos-dados" hidden>
-        <li data-data="2026-10-30">Acampamento Imersão 2026, em Guabiraba (vai até 2 de novembro).</li>
-        <li data-data="2026-11-20">Última Rede Lumi do ano, às 19h30.</li>
-      </ul>
+  <section class="faixa faixa--pedra">
+    <div class="interno quadros quadros--contato">
+      <div class="quadro">
+        <h2 data-texto="contato.t3">Fale com a gente</h2>
+        <!-- TROCAR: quando houver WhatsApp e telefone reais da secretaria, acrescentar aqui como mais um .canal. -->
+        <ul class="canais">
+          <li><a class="canal" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo"><span class="canal__porta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20l1.300-4A8 8 0 1 1 8 18.700z"/><path d="M9 9.500c.3 2.800 2.700 5.200 5.500 5.500l1-1.500-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2z"/></svg></span><span class="canal__texto"><b>Grupo no WhatsApp</b><span>Entre no grupo da igreja</span></span><i class="seta" aria-hidden="true"></i></a></li>
+          <!-- TROCAR: confirmar com a igreja se este e-mail existe e é lido -->
+          <li><a class="canal" href="mailto:contato@ibvs.com.br" data-link="contato.email"><span class="canal__porta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg></span><span class="canal__texto"><b>E-mail</b><span data-texto="contato.email">contato@<wbr>ibvs.com.br</span></span><i class="seta" aria-hidden="true"></i></a></li>
+          <li><a class="canal" href="https://www.instagram.com/ibvsoficial" rel="noopener" target="_blank" data-link="contato.instagram"><span class="canal__porta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span><span class="canal__texto"><b>Instagram</b><span>@ibvsoficial</span></span><i class="seta" aria-hidden="true"></i></a></li>
+          <li><a class="canal" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" target="_blank" data-link="contato.youtube"><span class="canal__porta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.200v5.600l5-2.800z"/></svg></span><span class="canal__texto"><b>YouTube</b><span>Cultos e mensagens</span></span><i class="seta" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+
+      <div class="quadro">
+        <h2>Mandar uma mensagem</h2>
+        <form class="forma" data-forma="contato" novalidate>
+          <p class="recado" role="status"></p>
+          <div class="campos-par">
+            <div class="campo">
+              <label for="c-nome">Seu nome</label>
+              <input type="text" id="c-nome" name="nome" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="c-email">E-mail</label>
+              <input type="email" id="c-email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="c-msg">Mensagem</label>
+            <textarea id="c-msg" name="mensagem" required></textarea>
+          </div>
+          <div class="forma-pe">
+            <p class="forma-aviso">A mensagem chega para a administração da igreja. Se preferir, fale no <a class="vinculo" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">grupo da igreja no WhatsApp</a>.</p>
+            <button class="acao acao--sol" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 
-<script src="assets/js/main.js"></script>
+<script src="../assets/js/banco.js"></script>
+<script src="../assets/js/conteudo.js"></script>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>

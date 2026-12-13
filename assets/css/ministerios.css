@@ -52,10 +52,6 @@
   --grafite: #231E1B; --grafite-2: #6B625C; --tinta-sol: #231E1B; --marfim: #231E1B;
   --fumaca: rgba(35,30,27,.14); --areia: rgba(35,30,27,.13);
 }
-/* o topo destes três ficou claro, então o botão volta ao laranja com texto branco */
-body.tema-mulheres, body.tema-louvor, body.tema-social {
-  --sol-fundo: #C2500A; --sol-fundo-2: #A94707; --sol-texto: #FFFFFF;
-}
 
 /* ---------- 2. Topo da página do ministério ---------- */
 
@@ -82,16 +78,13 @@ body.tema-mulheres, body.tema-louvor, body.tema-social {
 }
 .mhero .acao--linha { color: var(--marfim); }
 .mhero .acao--linha:hover { background: var(--marfim); color: var(--noite); border-color: var(--marfim); }
-.mhero__arte { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 
 /* entrada do título: cada letra sobe com um quique */
 .mhero h1 .l { display: inline-block; animation: m-letra .9s var(--mola) calc(.15s + var(--n) * .07s) backwards; }
 @keyframes m-letra { from { opacity: 0; transform: translateY(.6em) scale(.7, 1.3); } }
 
 /* ondas de baixo, comuns a todos: a cor da próxima seção sobe em onda */
-.onda { position: absolute; left: 0; bottom: -1px; width: 100%; z-index: 1; line-height: 0; overflow: hidden; }
-.onda svg { max-width: none; width: 200%; height: clamp(46px, 8vw, 90px); animation: onda-corre var(--v, 14s) linear infinite; }
-.onda path { fill: var(--pedra); }
+
 @keyframes onda-corre { to { transform: translateX(-50%); } }
 
 /* Artes do Instagram do ministério */
@@ -99,76 +92,20 @@ body.tema-mulheres, body.tema-louvor, body.tema-social {
 /* ---------- 3. Arte de cada ministério ---------- */
 
 /* Imersão: águas (imersão = batismo) e a palavra gigante em contorno */
-.arte-imersao .palavra {
-  position: absolute; right: -2vw; bottom: 8%; font: 800 clamp(8rem, 24vw, 22rem)/.8 var(--display); letter-spacing: -.07em;
-  color: transparent; -webkit-text-stroke: 2px rgba(var(--ambar-rgb), .35); white-space: nowrap;
-}
-.arte-imersao .agua { position: absolute; left: 0; width: 100%; line-height: 0; overflow: hidden; }
-.arte-imersao .agua svg { max-width: none; width: 200%; height: clamp(60px, 11vw, 140px); animation: onda-corre var(--v) linear infinite; }
-.arte-imersao .agua--1 { bottom: 14%; opacity: .22; --v: 22s; }
-.arte-imersao .agua--2 { bottom: 7%; opacity: .45; --v: 16s; }
-.arte-imersao .agua--3 { bottom: 0; opacity: 1; --v: 11s; }
-.arte-imersao .agua path { fill: var(--ambar); }
-.arte-imersao .agua--3 path { fill: var(--pedra); }
-.arte-imersao .gota { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--ambar-claro); opacity: .7; animation: gota-cai var(--v) ease-in infinite var(--a); left: var(--x); top: -20px; }
+
 @keyframes gota-cai { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .8; } 100% { transform: translateY(62vh); opacity: 0; } }
 
-/* Arca: a arca balançando sobre a água (duas camadas de onda: uma atrás, outra na frente, para o casco ficar dentro d'água) */
-.arte-arca .arca { position: absolute; right: 8%; bottom: calc(clamp(24px, 5vw, 60px) + clamp(44px, 7vw, 84px) * .12); width: min(46vw, 440px); animation: arca-balanca 6s ease-in-out infinite; transform-origin: 50% 90%; }
-.arte-arca .arca svg { width: 100%; height: auto; overflow: visible; }
-@keyframes arca-balanca { 0%, 100% { transform: rotate(-2deg) translateY(2px); } 50% { transform: rotate(2deg) translateY(-4px); } }
-.arte-arca .agua { position: absolute; left: 0; bottom: clamp(24px, 5vw, 60px); width: 100%; line-height: 0; overflow: hidden; opacity: .5; }
-.arte-arca .agua svg { max-width: none; width: 200%; height: clamp(60px, 10vw, 120px); animation: onda-corre 12s linear infinite; }
-.arte-arca .agua path { fill: var(--ambar); }
-.arte-arca .agua--frente { opacity: 1; z-index: 1; }
-.arte-arca .agua--frente svg { height: clamp(44px, 7vw, 84px); animation-direction: reverse; animation-duration: 9s; }
-.arte-arca .agua--frente path { fill: var(--ambar-meio); }
-
 /* Lumi: luz, estrelas que piscam e bolhas */
-
-
-
-
-
 
 .tema-lumi .mhero h1 { font-size: clamp(3.8rem, 1.6rem + 11vw, 10rem); }
 .tema-lumi .mhero h1 .l:nth-child(odd) { animation-name: m-letra, m-quica; animation-duration: .9s, 3.4s; animation-delay: calc(.15s + var(--n) * .07s), calc(1.4s + var(--n) * .12s); animation-iteration-count: 1, infinite; animation-fill-mode: backwards, none; animation-timing-function: var(--mola), ease-in-out; }
 @keyframes m-quica { 0%, 80%, 100% { transform: none; } 90% { transform: translateY(-.12em) scale(1.03, .98); } }
 
 /* Mulheres: flor que gira devagar */
-.arte-mulheres .flor { position: absolute; right: -6%; top: 50%; width: min(70vw, 620px); translate: 0 -50%; animation: flor-gira 90s linear infinite; }
-.arte-mulheres .flor svg { width: 100%; height: auto; }
-@keyframes flor-gira { to { transform: rotate(360deg); } }
-.arte-mulheres .petala { position: absolute; left: var(--x); top: -30px; width: var(--t); aspect-ratio: 1 / 1.3; border-radius: 80% 0 80% 0; background: var(--ambar-claro); opacity: .55;
-  animation: petala-cai var(--v) linear infinite var(--a); }
-@keyframes petala-cai { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 10% { opacity: .7; } 100% { transform: translate(var(--dx), 75vh) rotate(300deg); opacity: 0; } }
 
 /* Louvor: barras de som que dançam, ondas de som */
-.arte-louvor .barras { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(3px, .8vw, 10px); padding-inline: 2vw; opacity: .55; }
-.arte-louvor .barras i { flex: 1; height: 100%; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--ambar-claro), var(--ambar-meio)); transform-origin: 50% 100%; animation: barra-dança var(--v) ease-in-out infinite var(--a); }
-@keyframes barra-dança { 0%, 100% { transform: scaleY(.12); } 50% { transform: scaleY(var(--h)); } }
-
-
-
-/* Ação social: coração que bate e ondas de cuidado */
-.arte-social .coracao { position: absolute; right: 12%; top: 50%; width: min(42vw, 360px); translate: 0 -50%; animation: coracao-bate 2.2s ease-in-out infinite; }
-.arte-social .coracao svg { width: 100%; height: auto; filter: none; }
-@keyframes coracao-bate { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } 36% { transform: scale(1.06); } 48% { transform: scale(1); } }
-.arte-social .anel { position: absolute; right: calc(12% + min(21vw, 180px)); top: 50%; width: min(42vw, 360px); aspect-ratio: 1; translate: 50% -50%; border-radius: 50%; border: 2px solid rgba(var(--claro-rgb), .5); opacity: 0; animation: anel-cuidado 4s ease-out infinite var(--a); }
-@keyframes anel-cuidado { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.1); } }
 
 /* ---------- 4. Corpo da página ---------- */
-
-.m-info { display: grid; gap: var(--e3, 1rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin-top: var(--e5, 2.5rem); }
-.m-info__item {
-  padding: clamp(1.3rem, 2.5vw, 1.8rem); border-radius: var(--curva);
-  background: var(--pedra-2); box-shadow: 0 1px 0 var(--areia), 0 10px 30px rgba(var(--noite-rgb), .08);
-}
-.m-info__item h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .6em; }
-.m-info__item h3 .icone { font-size: 1.2em; color: var(--brasa); }
-.m-info__item p { color: var(--grafite-2); margin: 0 0 .4em; }
-.m-info__item p:last-child { margin-bottom: 0; }
-.m-info__item .grande { font: 800 clamp(1.5rem, 1.2rem + 1.2vw, 2rem)/1.1 var(--display); letter-spacing: -.03em; color: var(--grafite); margin-bottom: .3em; }
 
 .m-versiculo { text-align: center; }
 .m-versiculo .icone { font-size: 2.2rem; color: var(--ambar); margin-bottom: 1rem; }
@@ -178,15 +115,20 @@ body.tema-mulheres, body.tema-louvor, body.tema-social {
 
 /* Vizinhos: os outros ministérios, cada um na sua cor */
 
-.voltar { display: flex; width: fit-content; align-items: center; gap: .5rem; margin-bottom: var(--e4, 1.5rem); font: 700 .95rem/1 var(--display); color: var(--ambar-claro); text-decoration: none; }
-.voltar:hover { text-decoration: underline; text-underline-offset: .25em; }
+/* no celular o menu fica fechado: o atalho para Ministérios vai na barra do topo */
+.topo__voltar { display: none; }
+@media (max-width: 920px) {
+  .topo__voltar { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-right: auto; padding-left: .75rem; border-left: 1px solid var(--areia); font: 700 .92rem/1 var(--display); color: var(--grafite); text-decoration: none; white-space: nowrap; }
+  .topo__voltar .voltar__seta { color: var(--brasa); }
+  .topo .topo__voltar ~ .tema-botao { margin-left: 0; }
+  .topo .selo:has(+ .topo__voltar) > span[aria-hidden="true"] { display: none; }
+}
 .voltar__seta {
   width: 1.1rem; height: 1.1rem; flex: none; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 5l-7 7 7 7M4 12h16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 5l-7 7 7 7M4 12h16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: translate .35s var(--mola);
 }
-.voltar:hover .voltar__seta { translate: -4px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .mhero h1 .l { animation: none; }
@@ -194,17 +136,14 @@ body.tema-mulheres, body.tema-louvor, body.tema-social {
 
 /* a primeira seção depois do topo não sobe sobre ele: a onda faz a emenda */
 main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-radius: 0; }
-/* Arca: a água da frente continua para baixo, sem faixa escura entre ela e a onda da página */
-.arte-arca .agua--frente { overflow: visible; }
-.arte-arca .agua--frente::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: clamp(26px, 5vw, 62px); background: var(--ambar-meio); }
 
 /* Direto do Instagram: cada cartão leva ao post; reels abrem aqui ao tocar */
-.insta-grade { margin-top: var(--e5); display: grid; gap: var(--e4) var(--e3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); align-items: start; }
+.insta-grade { margin-top: var(--e5); display: grid; gap: var(--e4) var(--e3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .insta { display: grid; gap: var(--e1); align-content: start; }
 .insta__midia {
   position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; cursor: pointer; text-decoration: none;
   border: 0; border-radius: var(--curva); background: rgba(var(--noite-rgb), .12);
-  box-shadow: 0 20px 44px -22px rgba(var(--noite-rgb), .6); transition: transform .45s var(--mola), box-shadow .3s;
+  transition: transform .45s var(--mola), box-shadow .3s;
 }
 .insta__midia:hover { transform: translateY(-5px); box-shadow: 0 28px 54px -22px rgba(var(--noite-rgb), .7); }
 .insta__midia:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
@@ -219,7 +158,7 @@ main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-r
   background: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, .25), transparent 45%), linear-gradient(160deg, var(--ambar), var(--ambar-meio) 55%, var(--noite));
 }
 .insta__capa > svg { position: absolute; width: 58%; height: auto; max-width: none; color: rgba(255, 255, 255, .13); }
-.insta__capa .video__play { position: relative; }
+
 .insta h3 { margin: var(--e2) 0 0; font-size: 1.15rem; line-height: 1.2; }
 .insta p { margin: 0; max-width: none; font-size: .98rem; color: var(--grafite-2); }
 .insta .vinculo { justify-self: start; margin-top: .25rem; }
@@ -259,15 +198,11 @@ main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-r
   background-color: #111111; color: var(--marfim);
 }
 .tema-imersao .mhero {
-  background-image:
-    radial-gradient(circle at 1.5px 1.5px, rgba(255,77,166,.55) 1.4px, transparent 1.9px),
-    radial-gradient(70% 90% at 92% 8%, rgba(255,122,26,.55), transparent 70%),
-    radial-gradient(60% 80% at 4% 100%, rgba(255,77,166,.35), transparent 70%);
+  
   background-size: 14px 14px, auto, auto;
   padding-bottom: clamp(5rem, 11vw, 8rem);
 }
-.tema-imersao .mhero .onda, .tema-imersao .arte-imersao .gota, .tema-imersao .arte-imersao .agua { display: none; }
-.tema-imersao .arte-imersao .palavra { color: transparent; -webkit-text-stroke: 2px rgba(246,241,230,.14); opacity: 1; }
+
 .tema-imersao .mhero::after {   /* borda de papel rasgado */
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(22px, 3.2vw, 38px); z-index: 3;
   background: var(--pedra);
@@ -275,13 +210,13 @@ main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-r
 }
 .tema-imersao .mhero h1 {
   font-size: clamp(4.6rem, 3rem + 11vw, 11rem); color: var(--marfim); margin: .1em 0 .12em;
-  text-shadow: .045em .045em 0 var(--ambar), .09em .09em 0 var(--laranja);
-  transform: rotate(-2deg); transform-origin: left bottom; letter-spacing: .005em;
+  
+  transform-origin: left bottom; letter-spacing: .005em;
 }
 .tema-imersao .mhero__tipo {   /* etiqueta de fita adesiva amarela */
   display: inline-block; background: var(--amarelo); color: var(--tinta); border: 0; border-radius: 2px;
   padding: .45rem 1rem; font: 800 .85rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
-  transform: rotate(-3deg); box-shadow: 0 6px 14px -8px rgba(0,0,0,.6);
+  
 }
 .tema-imersao .mhero .mhero__frase {   /* faixa de marca-texto */
   display: inline; background: var(--marfim); color: var(--tinta);
@@ -298,19 +233,7 @@ main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-r
 .tema-imersao .acao--escura:hover { transform: none; }
 
 /* ----- "O que é": cartões de papel colados, levemente tortos ----- */
-.tema-imersao .m-info__item, .tema-imersao .m-info__item:nth-child(n) {
-  background: var(--pedra-2); border: 2px solid var(--tinta); border-radius: 4px; box-shadow: 6px 6px 0 var(--tinta);
-  position: relative;
-}
-.tema-imersao .m-info__item:nth-child(1) { transform: rotate(-.9deg); }
-.tema-imersao .m-info__item:nth-child(2) { transform: rotate(.7deg); box-shadow: 6px 6px 0 var(--ambar); }
-.tema-imersao .m-info__item:nth-child(3) { transform: rotate(-.5deg); box-shadow: 6px 6px 0 var(--laranja); }
-.tema-imersao .m-info__item::before {   /* fita adesiva */
-  content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; translate: -50% 0; rotate: -3deg;
-  background: rgba(255,216,74,.85); box-shadow: 0 2px 4px rgba(0,0,0,.18);
-}
-.tema-imersao .m-info__item h3 .icone { color: var(--ambar-meio); }
-.tema-imersao .m-info__item .grande { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
+
 .tema-imersao .vinculo { text-decoration-color: var(--ambar); text-decoration-thickness: 3px; color: var(--tinta); font-weight: 700; }
 
 /* ----- Instagram: cartazes como colagem ----- */
@@ -335,7 +258,7 @@ main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-r
 /* no celular: menos inclinação, para não estourar a largura */
 @media (max-width: 640px) {
   .tema-imersao .mhero h1 { transform: rotate(-1deg); }
-  .tema-imersao .m-info__item, .tema-imersao .insta__midia { transform: none !important; }
+  .tema-imersao .insta__midia { transform: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .tema-imersao .acao--sol, .tema-imersao .acao--escura, .tema-imersao .insta__midia { transition: none; } }
 .tema-imersao .mhero .acao--linha { border-color: var(--marfim); color: var(--marfim); }
@@ -346,26 +269,15 @@ main > .faixa.faixa--reta { margin-top: 0; padding-top: var(--respiro); border-r
 body[class*="tema-"] { --sol-fundo: var(--ambar); --sol-fundo-2: var(--ambar-meio); --sol-texto: var(--tinta-sol); }
 
 /* ---- minimalista: sem caixas nem partículas soltas ---- */
-.m-info__item { background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0; box-shadow: none; padding-inline: 0; }
-body:not(.tema-lumi):not(.tema-imersao) .mhero__arte > i { display: none; }
+
 body:not(.tema-imersao) .m-versiculo blockquote { background: none; border: 0; box-shadow: none; padding: 0; }
 body:not(.tema-imersao) .m-versiculo blockquote::before { display: none; }
 .insta__midia { box-shadow: none; }
 
 /* No celular a arte do topo (flor, barras, coração) passa por trás do texto.
    No desktop ela fica à direita, livre; aqui só clareia para não disputar. */
-@media (max-width: 700px) {
-  .mhero__arte { opacity: .45; }
-}
 
 /* ---------- Três pontos do ministério (substitui "o que é" genérico) ---------- */
-.m-pilares { list-style: none; margin: var(--e5, 2.5rem) 0 0; padding: 0; display: grid; gap: var(--e4, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.m-pilares li { padding-top: var(--e3, 1rem); border-top: 3px solid var(--m-cor, var(--ambar)); }
-.m-pilares b { display: block; margin-bottom: .35em; font: 600 clamp(1.5rem, 1.2rem + 1.3vw, 2.1rem)/1.1 var(--serif); color: var(--grafite); }
-.m-pilares span { display: block; max-width: 28ch; color: var(--grafite-2); line-height: 1.5; }
-.tema-imersao .m-pilares li { border-top-width: 4px; }
-.tema-imersao .m-pilares b { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
-.m-pilares + .m-info { margin-top: var(--e6, 4rem); }
 
 /* ==========================================================================
    Imersão: limpeza (mais moderno, mesma identidade de cartaz)
@@ -375,14 +287,7 @@ body:not(.tema-imersao) .m-versiculo blockquote::before { display: none; }
 .tema-imersao .mhero { background-image: none; }
 .tema-imersao .mhero h1 { text-shadow: .05em .05em 0 var(--ambar); transform: rotate(-1deg); }
 .tema-imersao .mhero__tipo { transform: none; box-shadow: none; }
-.tema-imersao .m-info__item, .tema-imersao .m-info__item:nth-child(n) {
-  transform: none; padding: var(--e4); box-shadow: none; border: 2px solid var(--tinta); border-radius: 8px;
-  background: var(--pedra); transition: background-color .2s ease, border-color .2s ease;
-}
-.tema-imersao .m-info__item:hover { border-color: var(--ambar); }
-.tema-imersao .m-info__item::before { display: none; }
-.tema-imersao .m-info__item .grande { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.8rem); margin: .35rem 0 .5rem; }
-.tema-imersao .m-pilares + .m-info { margin-top: var(--e5); }
+
 .tema-imersao .insta-grade { grid-template-columns: repeat(3, 1fr); }
 .tema-imersao .insta:nth-child(n) .insta__midia { transform: none; box-shadow: none; border: 2px solid var(--tinta); border-radius: 8px; }
 .tema-imersao .insta:nth-child(n) .insta__midia:hover { transform: none; border-color: var(--ambar); box-shadow: 0 0 0 3px var(--ambar); }
@@ -428,28 +333,16 @@ body:not(.tema-lumi):not(.tema-imersao) .mhero h1 { font-size: clamp(4rem, 1.2re
 
 @keyframes m-sobe { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .mhero .interno > .voltar { animation: m-sobe .6s cubic-bezier(.2, .9, .3, 1) backwards; }
   .mhero .interno > .mhero__tipo { animation: m-sobe .6s cubic-bezier(.2, .9, .3, 1) .08s backwards; }
   .mhero .interno > .mhero__frase { animation: m-sobe .7s cubic-bezier(.2, .9, .3, 1) .55s backwards; }
   .mhero .interno > .acoes { animation: m-sobe .7s cubic-bezier(.2, .9, .3, 1) .7s backwards; }
 }
 
 /* pilares em cartões */
-.m-pilares.m-pilares { gap: var(--e3, 1rem); }
-.m-pilares.m-pilares li {
-  background: var(--pedra-2, #FFFFFF); border: 1px solid var(--areia); border-top: 4px solid var(--m-cor, var(--ambar));
-  border-radius: 16px; padding: var(--e4, 1.5rem);
-}
-.m-pilares.m-pilares b { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
-.m-pilares.m-pilares span { max-width: none; }
 
 /* informações: cartões com ícone em disco */
-.m-info__item.m-info__item {
-  background: var(--pedra-2, #FFFFFF); border: 1px solid var(--areia); border-radius: 16px; padding: var(--e4, 1.5rem); box-shadow: none;
-}
-.m-info__item h3 { font-size: 1rem; font-weight: 700; color: var(--grafite-2); }
+
 /* o ícone usa máscara: fundo e disco por cima dele apagavam o desenho; fica só o desenho, em cor cheia */
-.m-info__item h3 .icone { display: inline-block; width: 1.5rem; height: 1.5rem; border-radius: 0; background: currentColor; color: var(--brasa); }
 
 /* atalho para os outros ministérios */
 .m-outros { background: var(--pessego, var(--pedra)); border-top: 1px solid var(--areia); }
@@ -470,8 +363,6 @@ body:not(.tema-lumi):not(.tema-imersao) .mhero h1 { font-size: clamp(4rem, 1.2re
 .m-outros.m-outros { padding-bottom: var(--e6, 4rem); }
 
 /* Louvor: barras de som em laranja chapado (sem degradê), no fundo da abertura */
-.tema-louvor .arte-louvor .barras { opacity: .22; height: 78%; }
-.tema-louvor .arte-louvor .barras i { background: var(--ambar); }
 @media (max-width: 560px) {
   .m-outros__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m-outros__lista a { min-height: 7.5rem; padding: var(--e3, 1rem); }
@@ -487,7 +378,6 @@ body:not(.tema-lumi):not(.tema-imersao) .mhero h1 { font-size: clamp(4rem, 1.2re
 .tema-imersao .m-outros__lista b { font-family: var(--cartaz, "Anton", Impact, sans-serif); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
 
 /* varredura: as barras do Louvor ficavam atrás do título e da frase; agora só na faixa de baixo da abertura */
-.tema-louvor .arte-louvor .barras { height: 46%; }
 
 /* varredura: foco visível na abertura preta da Imersão (o contorno era preto sobre preto) */
 .tema-imersao .mhero :focus-visible, .tema-imersao .m-versiculo :focus-visible { outline: 3px solid #FFE04D; outline-offset: 3px; }
@@ -510,28 +400,9 @@ body:not(.tema-lumi):not(.tema-imersao) .mhero h1 { font-size: clamp(4rem, 1.2re
 .m-participe .grande { margin: 0 0 .35rem; font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.6rem)/1.1 var(--serif); letter-spacing: -.015em; color: var(--grafite); max-width: none; }
 .m-participe p:not(.grande) { margin: 0; color: var(--grafite-2); }
 .m-participe .m-participe__acoes { display: flex; flex-wrap: wrap; gap: var(--e2, .75rem); }
-.m-pilares + .m-participe { margin-top: var(--e6, 4rem); }
+
 .tema-imersao .m-participe { border-top: 4px solid var(--tinta); }
 .tema-imersao .m-participe .grande { font-family: var(--cartaz); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
-
-body.tema-mulheres, body.tema-louvor, body.tema-social {
-  --noite: #231E1B; --noite-2: #2B2521; --pedra: #231E1B; --pedra-2: #302A26; --pessego: #231E1B; --cartao: #302A26;
-  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --marfim: #F5F0EB; --brasa: #FFB88A; --aurora: #3A2E26;
-  --fumaca: rgba(255, 255, 255, .16); --areia: rgba(255, 255, 255, .16);
-  background: #231E1B; color: #F5F0EB;
-}
-body.tema-mulheres .acao--linha, body.tema-louvor .acao--linha, body.tema-social .acao--linha { color: #F5F0EB; border-color: rgba(245, 240, 235, .5); }
-body.tema-mulheres .acao--linha:hover, body.tema-louvor .acao--linha:hover, body.tema-social .acao--linha:hover { background: rgba(255, 255, 255, .1); border-color: #F5F0EB; color: #FFFFFF; }
-body.tema-mulheres main > .faixa.faixa, body.tema-louvor main > .faixa.faixa, body.tema-social main > .faixa.faixa { background: #231E1B; color: #F5F0EB; }
-body.tema-mulheres main > .faixa.faixa.m-versiculo, body.tema-louvor main > .faixa.faixa.m-versiculo, body.tema-social main > .faixa.faixa.m-versiculo { background: #2B2521; }
-
-body.tema-mulheres .topo.topo, body.tema-louvor .topo.topo, body.tema-social .topo.topo { background: #231E1B; border-bottom-color: rgba(255, 255, 255, .16); box-shadow: none; }
-@media (max-width: 920px) {
-  body.tema-mulheres .topo .menu, body.tema-louvor .topo .menu, body.tema-social .topo .menu { background: #2B2521; border-bottom: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6); }
-  body.tema-mulheres .topo .menu a:not(.menu__cta), body.tema-louvor .topo .menu a:not(.menu__cta), body.tema-social .topo .menu a:not(.menu__cta) { color: #F5F0EB; }
-  body.tema-mulheres .topo .menu a[aria-current="page"], body.tema-louvor .topo .menu a[aria-current="page"], body.tema-social .topo .menu a[aria-current="page"] { color: #FFB88A; background: rgba(244, 131, 51, .16); }
-  body.tema-mulheres .topo .menu .menu__rede, body.tema-louvor .topo .menu .menu__rede, body.tema-social .topo .menu .menu__rede { color: #F5F0EB; border-color: rgba(255, 255, 255, .28); }
-}
 
 /* ==========================================================================
    Fotos do ministério (`.m-fotos`)
@@ -542,7 +413,7 @@ body.tema-mulheres .topo.topo, body.tema-louvor .topo.topo, body.tema-social .to
 .m-fotos figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--cartao, #302A26); aspect-ratio: 4 / 3; }
 .m-fotos .m-fotos__grande { grid-row: 1 / span 2; aspect-ratio: auto; min-height: 20rem; }
 .m-fotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.m-fotos + .m-participe, .m-pilares + .m-fotos { margin-top: var(--e6, 4rem); }
+.m-fotos + .m-participe { margin-top: var(--e6, 4rem); }
 .tema-imersao .m-fotos figure { border: 3px solid var(--tinta); border-radius: 0; }
 @media (max-width: 700px) {
   .m-fotos { grid-template-columns: 1fr; grid-template-rows: none; }
@@ -557,10 +428,268 @@ body.tema-mulheres .topo.topo, body.tema-louvor .topo.topo, body.tema-social .to
 .tema-arca .insta-grade { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .tema-arca .insta-grade { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .tema-arca .insta-grade { grid-template-columns: 1fr; } }
-.arte-social .coracao { right: 5%; width: min(30vw, 280px); opacity: .4; }
-.arte-social .anel { right: calc(5% + min(15vw, 140px)); width: min(30vw, 280px); }
-@media (max-width: 700px) {
-  /* no celular o título ocupa a largura toda: o coração desce para o espaço vazio embaixo do botão */
-  .arte-social .coracao { top: auto; bottom: 8%; translate: 0 0; right: 8%; width: 36vw; }
-  .arte-social .anel { display: none; }
+
+/* ==========================================================================
+   Valiosas, Louvor e Ação social (refeitas)
+   Valiosas usa a identidade do @valiosasibvs: rosa claro, vinho e o nome em
+   letra cursiva. Louvor e Ação social usam o laranja da igreja.
+   ========================================================================== */
+body.tema-mulheres {
+  --ambar: #7A1733; --ambar-meio: #5C0F24; --ambar-claro: #F6B8C6; --aurora: #FBE0E6; --brasa: #7A1733;
+  --ambar-rgb: 122,23,51; --claro-rgb: 246,184,198; --noite-rgb: 61,10,24;
+  --noite: #FBE3E8; --noite-2: #FDEFF2; --pedra: #FFF7F8; --pedra-2: #FFFFFF; --pessego: #FBE3E8; --cartao: #FFFFFF;
+  --grafite: #3D0A18; --grafite-2: #7A4652; --marfim: #3D0A18; --tinta-sol: #3D0A18;
+  --areia: rgba(92,15,36,.16); --fumaca: rgba(92,15,36,.16);
+  --sol-fundo: #7A1733; --sol-fundo-2: #5C0F24; --sol-texto: #FFFFFF;
+  --cursiva: "Great Vibes", "Segoe Script", cursive;
+  background: var(--pedra);
+}
+body.tema-mulheres main > .faixa.faixa--pedra { background: var(--pedra); }
+body.tema-mulheres main > .faixa.m-versiculo { background: var(--pessego); }
+body.tema-mulheres .acao--linha { color: var(--grafite); border-color: rgba(92,15,36,.4); background: transparent; }
+body.tema-mulheres .acao--linha:hover { background: var(--ambar); border-color: var(--ambar); color: var(--sol-texto); }
+
+/* topo das três */
+.tema-mulheres .mhero.mhero, .tema-louvor .mhero.mhero, .tema-social .mhero.mhero { min-height: 0; padding: var(--e4) 0 var(--e6); }
+.tema-mulheres .mhero h1, .tema-louvor .mhero h1, .tema-social .mhero h1 { margin: 0; }
+.tema-mulheres .mhero .mhero__frase { max-width: 26ch; }
+
+/* Valiosas: a marca delas dentro do arco de porta do site */
+.mv-marca { width: 100%; height: auto; }
+.mv-porta { width: min(46%, 11rem); margin: var(--e4) auto var(--e3); aspect-ratio: 4 / 5; border-radius: 999px 999px 20px 20px; background: #FFC3D2; color: #520C20; display: grid; place-items: center; padding: 1.25rem; box-shadow: 0 0 0 8px rgba(255,195,210,.28); }
+.tema-mulheres .mv-topo .interno { text-align: center; }
+body.tema-mulheres .mhero h1.mv-nome { font: 400 clamp(4.6rem, 1.5rem + 15vw, 10rem)/1.05 var(--cursiva); letter-spacing: 0; color: var(--ambar); }
+.mv-sub { margin: 0 0 var(--e3); font: 600 clamp(1.15rem, 1rem + .8vw, 1.5rem)/1.3 var(--serif); color: var(--grafite); }
+.tema-mulheres .mhero .mhero__frase, .tema-mulheres .mhero .acoes { margin-inline: auto; justify-content: center; }
+@media (min-width: 900px) {
+  .tema-mulheres .mv-topo .interno { display: grid; grid-template-columns: 1.35fr 1fr; column-gap: var(--e6); align-content: center; text-align: left; }
+  .tema-mulheres .mv-topo .interno > * { grid-column: 1; justify-self: start; }
+  .tema-mulheres .mv-topo .mv-porta { grid-column: 2; grid-row: 1 / span 5; justify-self: center; align-self: center; width: min(100%, 20rem); margin: 0; padding: 2rem; }
+  .tema-mulheres .mv-topo .mhero__frase, .tema-mulheres .mv-topo .acoes { margin-inline: 0; justify-content: flex-start; }
+}
+.tema-mulheres .m-cartas h3, .tema-mulheres main h2 { color: var(--ambar); }
+
+/* capa dos reels sem foto: vinho com a marca, até as imagens entrarem */
+.insta__midia.mv-capa { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; border: 0; padding: 0; cursor: pointer; border-radius: 999px 999px 16px 16px; background: #520C20; color: rgba(255,195,210,.3); overflow: hidden; }
+.mv-capa .mv-marca { width: 52%; }
+.mv-capa .video__play { position: absolute; left: 50%; top: 50%; right: auto; bottom: auto; translate: -50% -50%; }
+.mv-grade.insta-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .mv-grade.insta-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4) var(--e3); } .mv-grade h3 { font-size: 1.02rem; } .mv-grade p { display: none; } }
+
+/* cartões das três */
+.m-cartas { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; gap: var(--e3); }
+.m-cartas li { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--e2); padding: var(--e4); background: var(--cartao, var(--pedra-2)); border: 1px solid var(--areia); border-radius: 16px; }
+.m-cartas h3 { margin: 0; font: 600 clamp(1.45rem, 1.25rem + .9vw, 1.9rem)/1.15 var(--serif); }
+.m-cartas p { margin: 0; color: var(--grafite-2); line-height: 1.5; }
+.m-cartas .acao { margin-top: auto; }
+@media (min-width: 700px) { .m-cartas--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m-cartas--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Louvor: a pauta atravessa a abertura */
+.tema-louvor .mhero h1 { font-size: clamp(4.5rem, 1.5rem + 15vw, 11rem); line-height: .95; }
+.tema-louvor .mhero .mhero__frase { max-width: 34ch; }
+.ml-pauta { display: block; width: 100%; height: clamp(8rem, 22vw, 16rem); margin-top: var(--e4); overflow: visible; }
+.ml-linhas { fill: none; stroke: var(--areia); stroke-width: 1.5; }
+.ml-nota { fill: var(--ambar); }
+.ml-nota path { stroke: var(--ambar); stroke-width: 3; }
+@media (prefers-reduced-motion: no-preference) { .ml-nota { animation: nota-canta 3.2s ease-in-out calc(var(--n) * -.55s) infinite; } }
+@keyframes nota-canta { 50% { translate: 0 -12px; } }
+.tema-louvor .mhero.mhero { padding-bottom: var(--e4); }
+.m-horas { list-style: none; margin: var(--e4) 0; padding: 0; }
+.m-horas li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e3); margin: 0; padding: var(--e3) 0; border-top: 1px solid var(--areia); }
+.m-horas li:last-child { border-bottom: 1px solid var(--areia); }
+.m-horas span { font-weight: 600; color: var(--grafite); }
+.m-horas b { font: 600 clamp(2rem, 1.4rem + 3vw, 3.5rem)/1 var(--serif); color: var(--ambar); }
+
+/* Ação social: o versículo num painel de vidro, com o sol atrás */
+.ms-porta { position: relative; isolation: isolate; width: min(100%, 30rem); margin: var(--e5) 0 0; padding: var(--e5) clamp(1.5rem, 6vw, 2.75rem); }
+.ms-porta::before { content: ""; position: absolute; z-index: -2; right: -.5rem; top: -2.25rem; width: 9.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--ambar); }
+.ms-porta::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 30px; border: 1px solid var(--lg-borda);
+  background: var(--lg-fundo); box-shadow: var(--lg-brilho), var(--lg-sombra);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+}
+.ms-porta blockquote { margin: 0; padding: 0; border: 0; font: 600 clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.4 var(--serif); color: var(--grafite); text-wrap: pretty; }
+.ms-porta figcaption { margin-top: var(--e4); font-weight: 700; color: var(--brasa); }
+.tema-social .mhero h1 { font-size: clamp(3.4rem, 1.2rem + 9vw, 7.5rem); line-height: .95; }
+@media (min-width: 900px) {
+  .tema-social .ms-topo .interno { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: var(--e6); align-content: center; }
+  .tema-social .ms-topo .interno > * { grid-column: 1; justify-self: start; }
+  .tema-social .ms-topo .ms-porta { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: center; margin: 0; }
+}
+body.tema-louvor .acao--linha, body.tema-social .acao--linha { color: var(--grafite); border-color: var(--grafite-2); }
+body.tema-louvor .acao--linha:hover, body.tema-social .acao--linha:hover { background: var(--grafite); border-color: var(--grafite); color: var(--pedra); }
+
+body.tema-mulheres main > .faixa.faixa { --ambar-claro: #7A1733; --noite: #FBE3E8; --noite-2: #FDEFF2; --marfim: #3D0A18; }
+
+/* ---------- escuro (o padrão) ---------- */
+:where(html:not([data-tema="claro"])) body.tema-mulheres, :where(html:not([data-tema="claro"])) body.tema-louvor, :where(html:not([data-tema="claro"])) body.tema-social { color-scheme: dark; }
+:where(html:not([data-tema="claro"])) body.tema-louvor, :where(html:not([data-tema="claro"])) body.tema-social {
+  --noite: #231E1B; --noite-2: #2B2521; --pedra: #231E1B; --pedra-2: #302A26; --pessego: #231E1B; --cartao: #302A26;
+  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --marfim: #F5F0EB; --brasa: #FFB88A; --aurora: #3A2E26;
+  --fumaca: rgba(255,255,255,.16); --areia: rgba(255,255,255,.18);
+  background: #231E1B; color: #F5F0EB;
+}
+:where(html:not([data-tema="claro"])) body.tema-mulheres {
+  --noite: #2E0A17; --noite-2: #3A0F1F; --pedra: #220811; --pedra-2: #35101D; --pessego: #2E0A17; --cartao: #35101D;
+  --grafite: #FCEDF0; --grafite-2: #D9AFB9; --marfim: #FCEDF0; --brasa: #F7B7C6; --aurora: #4A1628; --ambar: #F7B7C6; --ambar-meio: #E89AAE; --ambar-rgb: 247,183,198;
+  --areia: rgba(247,183,198,.22); --fumaca: rgba(247,183,198,.22);
+  --sol-fundo: #F7B7C6; --sol-fundo-2: #E89AAE; --sol-texto: #3D0A18; --tinta-sol: #3D0A18;
+  color: #FCEDF0;
+}
+:where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa { background: var(--pedra); color: var(--grafite); }
+:where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa.m-versiculo, :where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa.m-versiculo, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa.m-versiculo { background: var(--noite-2); }
+:where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa.mhero, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa.mhero { background: #231E1B; }
+:where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa.mhero { background: var(--pedra); }
+:where(html:not([data-tema="claro"])) body.tema-mulheres .acao--linha { color: #FCEDF0; border-color: rgba(247,183,198,.5); }
+:where(html:not([data-tema="claro"])) body.tema-mulheres .acao--linha:hover { color: #3D0A18; }
+:where(html:not([data-tema="claro"])) body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .topo.topo { background: var(--noite-2); border-color: var(--areia); }
+@media (max-width: 920px) {
+  :where(html:not([data-tema="claro"])) body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .topo .menu { background: var(--noite-2); border-color: var(--areia); box-shadow: 0 18px 30px -18px rgba(0,0,0,.6); }
+  :where(html:not([data-tema="claro"])) body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .topo .menu a:not(.menu__cta) { color: var(--grafite); }
+  :where(html:not([data-tema="claro"])) body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .topo .menu a[aria-current="page"] { color: var(--brasa); background: rgba(var(--ambar-rgb), .16); }
+  :where(html:not([data-tema="claro"])) body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .topo .menu .menu__rede { color: var(--grafite); border-color: var(--areia); }
+}
+
+/* a 11p do style.css redefine --noite e --marfim dentro de .faixa--noite; no escuro eles voltam aqui */
+:where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa { --noite: #231E1B; --noite-2: #2B2521; --marfim: #F5F0EB; --ambar-claro: #FFB88A; --fumaca: rgba(255,255,255,.16); }
+:where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa { --noite: #2E0A17; --noite-2: #3A0F1F; --marfim: #FCEDF0; --ambar-claro: #F6B8C6; --fumaca: rgba(247,183,198,.22); }
+.m-horas b { color: var(--brasa); }
+body.tema-mulheres .mhero .mhero__frase, body.tema-mulheres .m-versiculo cite { color: var(--brasa); }
+
+/* ritmo das três: seções seguidas não somam os dois respiros, e "Como participar" vira caixa (solto, parecia sobra) */
+.tema-mulheres .mhero h1 + .mv-sub { margin-top: var(--e1); }
+.tema-louvor .mhero .mhero__frase, .tema-social .mhero .mhero__frase { margin-top: var(--e3); }
+body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) main > .faixa.faixa--pedra + .faixa.faixa--pedra:not(.m-outros) { margin-top: 0; padding-top: var(--e4); border-top: 0; }
+body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .m-participe.m-participe { padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--cartao); border: 1px solid var(--areia); border-top: 3px solid var(--ambar); border-radius: 16px; }
+/* a .mhero é flex: sem isto a pauta ia parar ao lado do texto e passava por cima dele no celular */
+.tema-louvor .mhero.mhero { flex-direction: column; justify-content: center; }
+.ml-pauta { overflow: hidden; flex: none; }
+@media (min-width: 900px) { .tema-louvor .mhero .ml-pauta { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 60%; height: 16rem; margin: 0; } }
+
+/* ==========================================================================
+   Imersão, Arca e Lumi: abertura nova e tema escuro
+   ========================================================================== */
+.tema-imersao .mhero.mhero, .tema-arca .mhero.mhero { display: block; min-height: 0; padding: var(--e4) 0 var(--e6); }
+.tema-imersao .mhero h1, .tema-arca .mhero h1 { margin-bottom: var(--e3); }
+
+/* Imersão: os cartazes do acampamento na abertura */
+.mi-cartazes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e2); align-items: center; margin-top: var(--e5); }
+.mi-cartazes img { width: 100%; height: auto; aspect-ratio: 3 / 5; object-fit: cover; border: 3px solid #F6F1E6; border-radius: 6px; }
+.mi-cartazes img:nth-child(2) { border-color: #FF4DA6; scale: 1.08; position: relative; z-index: 1; }
+@media (min-width: 900px) {
+  .mi-topo .interno { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--e5); align-content: center; }
+  .mi-topo .interno > * { grid-column: 1; justify-self: start; }
+  .tema-imersao .mhero.mhero h1 { font-size: clamp(4.5rem, 10vw - 1rem, 8.5rem); white-space: nowrap; }
+  .mi-topo .interno > .acoes { justify-self: stretch; }
+  .mi-topo .mi-cartazes { grid-column: 2; grid-row: 1 / span 5; align-self: center; justify-self: stretch; margin: 0; }
+}
+
+/* Arca: a arca em perfil, como uma gravura, dentro do arco. Poucas cores, traço fino, quase parada. */
+.ma-porta { overflow: hidden; width: min(100%, 22rem); aspect-ratio: 400 / 440; margin: var(--e5) auto 0; border: 1px solid var(--areia); border-radius: 999px 999px 16px 16px; }
+.ma-porta svg { display: block; width: 100%; height: 100%; }
+.ma-ceu { fill: #E7F0EB; }
+.ma-disco { fill: #F3E3BC; }
+.ma-casco { fill: #163F2F; }
+.ma-traco { fill: none; stroke: #5E8F77; stroke-width: 1; }
+.ma-fresta { fill: #E7F0EB; opacity: .5; }
+.ma-luz { fill: #F0C276; }
+.ma-agua { fill: #245C45; }
+.ma-reflexo, .ma-onda { fill: none; stroke-linecap: round; }
+.ma-reflexo { stroke: #F3E3BC; stroke-width: 2; opacity: .55; }
+.ma-onda { stroke: #8FBBA6; stroke-width: 1.2; opacity: .6; }
+.ma-barco { transform-origin: 200px 318px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ma-barco { animation: ma-navega 11s ease-in-out infinite; }
+  .ma-onda--a { animation: ma-corrente 14s ease-in-out infinite alternate; }
+  .ma-onda--b { animation: ma-corrente 18s ease-in-out infinite alternate-reverse; }
+  .ma-reflexo { animation: ma-reflete 7s ease-in-out infinite; }
+}
+@keyframes ma-navega {
+  0%, 100% { transform: translateY(0) rotate(-.5deg); }
+  50% { transform: translateY(3px) rotate(.5deg); }
+}
+@keyframes ma-corrente { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes ma-reflete { 50% { opacity: .3; } }
+@media (min-width: 900px) {
+  .ma-topo .interno { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--e6); align-content: center; }
+  .ma-topo .interno > * { grid-column: 1; justify-self: start; }
+  .ma-topo .ma-porta { grid-column: 2; grid-row: 1 / span 5; align-self: center; justify-self: center; margin: 0; }
+}
+
+/* ---------- escuro (o padrão) ---------- */
+:where(html:not([data-tema="claro"])) body:is(.tema-arca, .tema-imersao, .tema-lumi) { color-scheme: dark; }
+
+:where(html:not([data-tema="claro"])) body.tema-arca, :where(html:not([data-tema="claro"])) body.tema-arca main > .faixa.faixa {
+  --noite: #06241A; --noite-2: #0D3626; --pedra: #06241A; --pedra-2: #0E3324; --pessego: #06241A; --cartao: #0E3324;
+  --grafite: #E5FAF0; --grafite-2: #A6CDBB; --marfim: #E5FAF0; --brasa: #8CE6BE; --ambar-claro: #8CE6BE; --aurora: #124530;
+  --areia: rgba(140,230,190,.2); --fumaca: rgba(140,230,190,.22);
+}
+:where(html:not([data-tema="claro"])) body.tema-arca { background: #06241A; color: #E5FAF0; }
+:where(html:not([data-tema="claro"])) body.tema-arca main > .faixa.faixa { background: #06241A; color: #E5FAF0; }
+:where(html:not([data-tema="claro"])) body.tema-arca .acao--linha { color: #E5FAF0; border-color: rgba(140,230,190,.5); background: transparent; }
+:where(html:not([data-tema="claro"])) body.tema-arca .acao--escura { background: #E5FAF0; color: #06241A; }
+
+:where(html:not([data-tema="claro"])) body.tema-imersao, :where(html:not([data-tema="claro"])) body.tema-imersao main > .faixa.faixa {
+  --noite: #111111; --noite-2: #1E1E1E; --pedra: #171614; --pedra-2: #242220; --pessego: #171614; --cartao: #242220;
+  --grafite: #F6F1E6; --grafite-2: #C3BBA9; --marfim: #F6F1E6; --brasa: #FF8FC6; --ambar-claro: #FFD84A; --aurora: #3A1A29;
+  --areia: rgba(246,241,230,.2); --fumaca: rgba(255,216,74,.28);
+}
+:where(html:not([data-tema="claro"])) body.tema-imersao { background: #171614; color: #F6F1E6; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main > .faixa.faixa { background: #171614; color: #F6F1E6; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main > .faixa.faixa.mhero, :where(html:not([data-tema="claro"])) body.tema-imersao main > .faixa.faixa.m-versiculo { background-color: #0C0C0C; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main h2:not(#_) { color: #F6F1E6; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main .vinculo { color: #F6F1E6; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main .acao--linha:not(#_) { color: #F6F1E6; border-color: #F6F1E6; background: transparent; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main .acao--linha:not(#_):hover { color: #111111; background: #F6F1E6; }
+:where(html:not([data-tema="claro"])) body.tema-imersao main .acao--escura { background: #F6F1E6; color: #111111; border-color: #F6F1E6; }
+:where(html:not([data-tema="claro"])) body.tema-imersao .m-participe { border-top-color: #FF4DA6; }
+
+/* na Lumi o botão é dia e noite: o sol vira lua */
+.lumi-lua { position: absolute; display: none; right: clamp(2%, 8vw, 12%); top: clamp(1rem, 4vw, 3rem); width: clamp(120px, 19vw, 240px); height: auto; aspect-ratio: 1; max-width: none; }
+@media (max-width: 640px) { .lumi-lua { right: -4%; top: 4rem; width: 130px; } }
+
+.tema-lumi .m-participe .grande { font-family: var(--titulo); font-weight: 700; }
+
+/* ---------- espaçamento mais justo nas seis páginas ---------- */
+body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) { --respiro: clamp(2rem, 3.4vw, 2.75rem); }
+body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) main > .faixa.faixa.mhero { padding-top: var(--e5); padding-bottom: var(--e5); }
+body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) main > .faixa.faixa:last-child { padding-bottom: var(--e5); }
+body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .m-participe.m-participe { margin-top: var(--e4); }
+
+/* Arca à noite: a lua atrás da arca e a porta acesa */
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-ceu { fill: #0C261C; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-disco { fill: #D9D3BC; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-casco { fill: #04120C; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-traco { stroke: #2F5A46; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-fresta { fill: #D9D3BC; opacity: .35; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-agua { fill: #08190F; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-reflexo { stroke: #D9D3BC; }
+:where(html:not([data-tema="claro"])) body.tema-arca .ma-onda { stroke: #3F7A61; }
+
+/* ==========================================================
+   Acertos da varredura completa
+   ========================================================== */
+/* Louvor: a pauta só fica ao lado do texto quando há espaço; senão passa por baixo, sem cruzar as letras */
+@media (min-width: 900px) and (max-width: 1099px) { .tema-louvor .mhero .ml-pauta { position: static; translate: none; width: 100%; height: clamp(8rem, 18vw, 12rem); margin-top: var(--e4); } }
+@media (min-width: 1100px) { .tema-louvor .mhero .ml-pauta { width: 50%; height: 11rem; } }
+/* a lista de horários não gruda nos cartões de baixo */
+.tema-louvor .m-horas { margin-bottom: var(--e5); }
+
+/* Ação social: painel opaco, o sol aparece inteiro atrás do canto (o desfoque virava mancha) */
+.ms-porta.ms-porta::after { background: var(--cartao, var(--pedra));border-color: var(--areia); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (min-width: 900px) { .tema-social .mhero.mhero h1 { font-size: clamp(3.4rem, 1.2rem + 7vw, 6.5rem); white-space: nowrap; } }
+
+/* Imersão: o "O que é" não encosta no topo da faixa */
+body.tema-imersao main > .faixa.faixa.faixa--pedra + .faixa.faixa--pedra:not(.m-outros) { padding-top: var(--e6); }
+
+/* "Conheça os outros": a última linha preenche a largura, sem cartão sozinho num canto */
+.m-outros__lista.m-outros__lista { display: flex; flex-wrap: wrap; }
+.m-outros__lista.m-outros__lista li { flex: 1 1 11.5rem; min-width: 0; }
+@media (max-width: 620px) { .m-outros__lista.m-outros__lista li { flex-basis: calc(50% - var(--e3, 1rem)); } }
+
+/* Reels no celular em duas colunas: a capa tem 230px e esticada na tela inteira borrava */
+@media (min-width: 360px) and (max-width: 620px) {
+  .tema-arca .insta-grade.insta-grade, .tema-imersao .insta-grade.insta-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4) var(--e3); }
+  .tema-arca .insta-grade h3, .tema-imersao .insta-grade h3 { font-size: 1.05rem; }
+  .tema-arca .insta-grade p, .tema-imersao .insta-grade p { font-size: .9rem; }
 }

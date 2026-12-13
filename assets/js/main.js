@@ -86,22 +86,16 @@
 
   if (botao && menu) {
     botao.addEventListener("click", function () {
-      var aberto = menu.classList.toggle("aberto");
-      botao.setAttribute("aria-expanded", aberto ? "true" : "false");
-      botao.querySelector(".so-leitor").textContent = aberto ? "Fechar o menu" : "Abrir o menu";
+      menu.classList.toggle("aberto");
     });
 
     menu.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        menu.classList.remove("aberto");
-        botao.setAttribute("aria-expanded", "false");
-      }
+      if (e.target.closest("a")) menu.classList.remove("aberto");
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.classList.contains("aberto")) {
         menu.classList.remove("aberto");
-        botao.setAttribute("aria-expanded", "false");
         botao.focus();
       }
     });
@@ -114,12 +108,15 @@
     fundo.setAttribute("aria-hidden", "true");
     document.body.appendChild(fundo);
     Array.prototype.forEach.call(menu.querySelectorAll("ul > li"), function (li, i) { li.style.setProperty("--i", i); });
-    var sincronizaFundo = function () { fundo.classList.toggle("ativo", menu.classList.contains("aberto")); };
+    var sincronizaFundo = function () {
+      var aberto = menu.classList.contains("aberto");
+      fundo.classList.toggle("ativo", aberto);
+      botao.setAttribute("aria-expanded", aberto ? "true" : "false");
+      // vale para qualquer forma de fechar (Esc, link, fundo): o leitor de tela não fica com o texto antigo
+      botao.querySelector(".so-leitor").textContent = aberto ? "Fechar o menu" : "Abrir o menu";
+    };
     new MutationObserver(sincronizaFundo).observe(menu, { attributes: true, attributeFilter: ["class"] });
-    fundo.addEventListener("click", function () {
-      menu.classList.remove("aberto");
-      botao.setAttribute("aria-expanded", "false");
-    });
+    fundo.addEventListener("click", function () { menu.classList.remove("aberto"); });
   }
 
   /* ---- Menu no computador: traço laranja que desliza entre os links ---- */
@@ -139,7 +136,7 @@
       if (!a || !largo.matches) { trilho.classList.remove("menu__trilho--ativo"); return; }
       trilho.classList.toggle("menu__trilho--sem-anima", !animado);
       var r = a.getBoundingClientRect(), l = lista.getBoundingClientRect();
-      var pad = 10;
+      var pad = 0;
       trilho.style.setProperty("--x", (r.left - l.left + pad) + "px");
       trilho.style.setProperty("--w", Math.max(0, r.width - pad * 2) + "px");
       trilho.classList.add("menu__trilho--ativo");
@@ -165,6 +162,14 @@
   Array.prototype.forEach.call(document.querySelectorAll("#menu a"), function (link) {
     if (link.getAttribute("href") === arquivo) link.setAttribute("aria-current", "page");
   });
+  /* Quem já entrou vê "Minha área" no lugar de "Entrar" (a sessão é gravada pelo conta.js). */
+  var botaoConta = document.querySelector("#menu .menu__cta");
+  var logado = false;
+  try { logado = !!localStorage.getItem("ibvs-sessao"); } catch (e) {}
+  if (botaoConta && logado) {
+    botaoConta.textContent = "Minha área";
+    botaoConta.setAttribute("href", botaoConta.getAttribute("href").replace("entrar.html", "membro.html"));
+  }
   if (window.__menuTrilho) window.__menuTrilho(false);
 
   /* ---- Agenda: abas (semana, mês, ano) e calendário ----
@@ -257,12 +262,17 @@
   if (dados) {
     var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
     var DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-    var eventos = Array.prototype.map.call(dados.querySelectorAll("li[data-data]"), function (li) {
+    var eventos, fixos;
+    var lerDados = function () {
+    eventos = Array.prototype.map.call(dados.querySelectorAll("li[data-data]"), function (li) {
       var p = li.getAttribute("data-data").split("-");
-      return { ano: +p[0], mes: +p[1] - 1, dia: +p[2], texto: li.textContent.trim() };
+      return { ano: +p[0], mes: +p[1] - 1, dia: +p[2], texto: li.textContent.trim(), ultimo: li.getAttribute("data-fim") || li.getAttribute("data-data") };
     });
+    // evento que já acabou não aparece (o banco também o apaga de madrugada)
+    var d = new Date(), hojeIso = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    eventos = eventos.filter(function (e) { return e.ultimo >= hojeIso; });
     // os cultos fixos da semana, lidos da aba Semana (data-dia: 0 = domingo)
-    var fixos = Array.prototype.map.call(document.querySelectorAll("#painel-semana .encontro[data-dia]"), function (l) {
+    fixos = Array.prototype.map.call(document.querySelectorAll("#painel-semana .encontro[data-dia]"), function (l) {
       var nomeEl = l.querySelector(".encontro__nome");
       return {
         dia: +l.getAttribute("data-dia"),
@@ -271,6 +281,8 @@
         hora: (l.querySelector(".encontro__hora") || {}).textContent.trim()
       };
     });
+    };
+    lerDados();
     var hoje = new Date();
 
     var vistoAno = hoje.getFullYear(), vistoMes = hoje.getMonth();
@@ -280,14 +292,15 @@
     var listaMes = document.getElementById("lista-mes");
     var tituloMes = document.getElementById("mes-titulo");
 
+    var limpo = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
     var desenharDetalhe = function () {
       var data = new Date(vistoAno, vistoMes, escolhido);
       var cultos = fixos.filter(function (f) { return f.dia === data.getDay(); });
       var especiais = eventos.filter(function (e) { return e.ano === vistoAno && e.mes === vistoMes && e.dia === escolhido; });
       var html = '<p class="detalhe__data"><b>' + escolhido + "</b><span>" + DIAS[data.getDay()] + ", " + MESES[vistoMes] + "</span></p>";
-      html += especiais.map(function (e) { return '<div class="detalhe__item detalhe__item--evento"><p>' + e.texto + "</p></div>"; }).join("");
+      html += especiais.map(function (e) { return '<div class="detalhe__item detalhe__item--evento"><p>' + limpo(e.texto) + "</p></div>"; }).join("");
       html += cultos.map(function (c) {
-        return '<div class="detalhe__item"><b>' + c.hora + "</b><p>" + c.nome + (c.nota ? " <small>" + c.nota + "</small>" : "") + "</p></div>";
+        return '<div class="detalhe__item"><b>' + limpo(c.hora) + "</b><p>" + limpo(c.nome) + (c.nota ? " <small>" + limpo(c.nota) + "</small>" : "") + "</p></div>";
       }).join("");
       if (!cultos.length && !especiais.length) html += '<p class="vazio">Nenhum encontro neste dia.</p>';
       listaMes.innerHTML = html;
@@ -342,19 +355,24 @@
     desenharMes(1);
 
     var gradeAno = document.getElementById("ano-grade");
-    if (gradeAno) {
+    var desenharAno = function () {
+      if (!gradeAno) return;
       var anoAtual = hoje.getFullYear();
       document.getElementById("ano-titulo").textContent = "Agenda de " + anoAtual;
-      gradeAno.innerHTML = MESES.map(function (nome, m) {
+      var mesesCom = MESES.map(function (nome, m) {
         var itens = eventos.filter(function (e) { return e.ano === anoAtual && e.mes === m; })
                            .sort(function (a, b) { return a.dia - b.dia; });
+        if (!itens.length) return "";
         var num = (m + 1 < 10 ? "0" : "") + (m + 1);
         return '<section class="ano__mes' + (m === hoje.getMonth() ? " ano__mes--agora" : "") + '" style="--i:' + m + '">' +
           '<span class="ano__num" aria-hidden="true">' + num + "</span><h3>" + nome + "</h3>" +
-          (itens.length ? "<ul>" + itens.map(function (e) { return "<li><b>" + e.dia + "</b>" + e.texto + "</li>"; }).join("") + "</ul>"
-                        : '<p class="vazio">Sem eventos marcados ainda.</p>') + "</section>";
+          "<ul>" + itens.map(function (e) { return "<li><b>" + e.dia + "</b>" + limpo(e.texto) + "</li>"; }).join("") + "</ul></section>";
       }).join("");
-    }
+      var vemAi = eventos.some(function (e) { return e.ano === anoAtual && (e.mes > hoje.getMonth() || (e.mes === hoje.getMonth() && e.dia >= hoje.getDate())); });
+      gradeAno.innerHTML = (vemAi ? "" : '<p class="ano__aviso">Por enquanto não há evento especial marcado daqui para o fim do ano. Os encontros da semana seguem nos mesmos horários.</p>') + mesesCom;
+    };
+    desenharAno();
+    document.addEventListener("ibvs:agenda", function () { lerDados(); desenharMes(1); desenharAno(); });
   }
 
   /* ---- Próximo encontro (home) ----
@@ -363,8 +381,11 @@
      0 = domingo ... 6 = sábado. Horário 00h00 conta como "ainda não
      preenchido": só o dia é considerado. */
   var cartao = document.querySelector("[data-proximo]");
-  var linhas = document.querySelectorAll(".encontro[data-dia]");
-  if (cartao && linhas.length) {
+  var relogio, icsLigado = false, proximo = null;
+  function desenharProximo() {
+    var linhas = document.querySelectorAll(".encontro[data-dia]");
+    clearInterval(relogio);
+    if (!cartao || !linhas.length) return;
     var NOMES = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
     var agora = new Date();
     var melhor = null;
@@ -392,16 +413,15 @@
       var nomeEl = melhor.linha.querySelector(".encontro__nome");
       var nome = nomeEl ? nomeEl.firstChild.textContent.trim() : "";
       var preencher = function (sel, texto) { var el = cartao.querySelector(sel); if (el && texto) el.textContent = texto; };
-      var SEMANA = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
       var MESES_CURTOS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
       preencher("[data-p-quando]", rotulo);
       preencher("[data-p-nome]", nome);
       preencher("[data-p-dia]", NOMES[melhor.dia]);
       preencher("[data-p-hora]", melhor.hora);
-      preencher("[data-p-semdia]", SEMANA[melhor.dia]);
       preencher("[data-p-num]", String(melhor.quando.getDate()));
       preencher("[data-p-mes]", MESES_CURTOS[melhor.quando.getMonth()]);
-      if (dias === 0) cartao.classList.add("proximo--hoje");
+      cartao.classList.toggle("proximo--hoje", dias === 0);
+      proximo = { quando: melhor.quando, conhecida: melhor.conhecida, dia: melhor.dia, nome: nome };
       melhor.linha.classList.add("encontro--proximo");
 
       // contagem regressiva (só quando o horário já foi preenchido)
@@ -413,11 +433,11 @@
         var min = Math.floor(falta / 60000), h = Math.floor(min / 60), d = Math.floor(h / 24);
         if (falta === 0) { contagem.innerHTML = "<b>Está acontecendo agora</b>"; return; }
         if (d >= 1) contagem.innerHTML = "Começa em <b>" + d + (d === 1 ? " dia" : " dias") + "</b> e <b>" + (h % 24) + " h</b>";
-        else if (h >= 1) contagem.innerHTML = "Começa em <b>" + h + " h " + (min % 60) + " min</b>";
-        else contagem.innerHTML = "Começa em <b>" + min + " min</b>";
+        else if (h >= 1) contagem.innerHTML = "Começa em <b>" + h + "&nbsp;h " + (min % 60) + "&nbsp;min</b>";
+        else contagem.innerHTML = "Começa em <b>" + min + "&nbsp;min</b>";
       };
       atualizarContagem();
-      if (melhor.conhecida) setInterval(atualizarContagem, 30000);
+      if (melhor.conhecida) relogio = setInterval(atualizarContagem, 30000);
 
       // a semana numa linha: dias com encontro e o próximo
       var faixa = cartao.querySelector("[data-p-semana]");
@@ -441,11 +461,12 @@
 
       // botão "Adicionar ao calendário": gera o arquivo .ics no próprio navegador
       var botaoIcs = cartao.querySelector("[data-p-ics]");
-      if (botaoIcs) {
+      if (botaoIcs && !icsLigado) {
+        icsLigado = true;
         botaoIcs.hidden = false;
         botaoIcs.addEventListener("click", function () {
           var d2 = function (n) { return (n < 10 ? "0" : "") + n; };
-          var q = melhor.quando;
+          var melhor = proximo, q = melhor.quando;
           var dia = q.getFullYear() + d2(q.getMonth() + 1) + d2(q.getDate());
           var inicio, fim;
           if (melhor.conhecida) {
@@ -458,7 +479,7 @@
           }
           var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IBVS//Site//PT", "BEGIN:VEVENT",
             "UID:" + dia + "-" + melhor.dia + "@ibvs", "DTSTAMP:" + dia + "T000000Z", inicio, fim,
-            "RRULE:FREQ=WEEKLY", "SUMMARY:" + (nome || "Encontro") + " - IBVS",
+            "RRULE:FREQ=WEEKLY", "SUMMARY:" + (melhor.nome || "Encontro") + " - IBVS",
             "LOCATION:Rua Compositor Raul Valença\\, 73\\, Dois Unidos\\, Recife - PE",
             "END:VEVENT", "END:VCALENDAR"].join("\r\n");
           var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
@@ -471,47 +492,58 @@
       }
     }
   }
+  desenharProximo();
+  document.addEventListener("ibvs:agenda", desenharProximo);
 
   /* ---- Ano no rodapé ---- */
   var ano = document.querySelector("[data-ano]");
   if (ano) ano.textContent = new Date().getFullYear();
 
-  /* ---- Formulários ----
-     Ainda sem back-end: valida e mostra um aviso na tela.
-     Para fazer enviar de verdade, veja as opções no README. */
+  /* ---- Formulários (oração e contato) ----
+     Vão para a caixa de entrada do administrador (tabela mensagens, pelo conteudo.js). */
   Array.prototype.forEach.call(document.querySelectorAll("form[data-forma]"), function (forma) {
     forma.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!forma.checkValidity()) { forma.reportValidity(); return; }
-      var recado = forma.querySelector(".recado");
-      if (recado) {
-        // Ainda não existe servidor: não dizer que recebemos. O texto fica na tela e o recado
-        // aponta o caminho que funciona hoje (grupo da igreja no WhatsApp).
-        recado.classList.add("recado--ok");
-        recado.textContent = "Ainda não dá para enviar por aqui. Seu texto continua na tela: copie e mande pelo ";
-        var link = document.createElement("a");
-        link.href = "https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv";
-        link.rel = "noopener";
-        link.textContent = "grupo da igreja no WhatsApp";
-        recado.appendChild(link);
-        recado.appendChild(document.createTextNode(", ou conte para a gente no culto."));
-      }
+      var recado = forma.querySelector(".recado"), botao = forma.querySelector("[type=submit]");
+      var dizer = function (texto, certo) {
+        if (!recado) return;
+        recado.className = "recado is-visivel recado--" + (certo ? "ok" : "erro");
+        recado.textContent = texto;
+      };
+      var f = forma.elements;
+      var valor = function (nome) { return f[nome] ? String(f[nome].value || "").trim() : ""; };
+      var oracao = forma.getAttribute("data-forma") === "oracao";
+      var dados = {
+        tipo: oracao ? "oracao" : "contato",
+        nome: valor("nome"), contato: valor("contato") || valor("email"),
+        assunto: valor("assunto"), texto: valor(oracao ? "pedido" : "mensagem")
+      };
+      if (!window.Site) { dizer("Não deu para enviar. Fale pelo grupo da igreja no WhatsApp."); return; }
+      if (botao) botao.disabled = true;
+      dizer("Enviando…", true);
+      Site.enviar("mensagens", dados).then(function () {
+        forma.reset();
+        dizer(oracao ? "Recebemos o seu pedido. Vamos orar por você." : "Recebemos a sua mensagem. Obrigado por escrever.", true);
+      }, function (erro) { dizer(erro.message + " Seu texto continua na tela."); })
+        .then(function () { if (botao) botao.disabled = false; });
     });
   });
 
-  /* ---- Copiar a chave PIX ---- */
+  /* ---- Copiar (chave PIX, endereço) ---- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-copiar]"), function (botao) {
     botao.addEventListener("click", function () {
       var valor = botao.getAttribute("data-copiar");
       var antes = botao.textContent;
+      var semCopia = botao.getAttribute("data-sem-copia") || "Copie a chave acima";
       var avisa = function (texto) {
         botao.textContent = texto;
         setTimeout(function () { botao.textContent = antes; }, 2500);
       };
-      if (!navigator.clipboard) { avisa("Copie a chave acima"); return; }
+      if (!navigator.clipboard) { avisa(semCopia); return; }
       navigator.clipboard.writeText(valor).then(function () {
-        avisa("Chave copiada");
-      }, function () { avisa("Copie a chave acima"); });
+        avisa(botao.getAttribute("data-copiado") || "Chave copiada");
+      }, function () { avisa(semCopia); });
     });
   });
   /* Vídeos do YouTube: o player só carrega ao tocar (poupa dados) */
@@ -558,8 +590,18 @@
   var blocoVideos = document.querySelector('.videos[data-rodizio], .videos[data-todos]');
   if (blocoVideos && window.fetch) {
     var rVid = (document.querySelector('script[src$="main.js"]').getAttribute('src') || '').replace('assets/js/main.js', '');
-    fetch(rVid + 'dados/videos.json', { cache: 'no-cache' })
-      .then(function (r) { return r.json(); })
+    // a lista é a que o administrador cuida (tabela videos); o arquivo é a reserva
+    var doArquivo = function () {
+      return fetch(rVid + 'dados/videos.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
+    };
+    var doBanco = function () {
+      if (!window.BANCO || !BANCO.url) return doArquivo();
+      return fetch(BANCO.url + '/rest/v1/videos?select=id,titulo,texto,tag&order=criado.desc', { headers: { apikey: BANCO.chave } })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (itens) { return itens.length ? { itens: itens } : doArquivo(); })
+        .catch(doArquivo);
+    };
+    doBanco()
       .then(function (d) {
         var lista = (d.itens || []).filter(function (v) { return v.id && v.titulo; });
         if (lista.length < 3) return;
@@ -626,9 +668,11 @@
     if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
     else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
   }
-  function fechaReel() {
+  function fechaReel(peloVoltar) {
     if (!janelaReel) return;
     janelaReel.remove(); janelaReel = null;
+    // fechou pelo X, Esc ou toque fora: desfaz a entrada que abreReel criou no histórico
+    if (peloVoltar !== true && history.state && history.state.reel) history.back();
     document.documentElement.classList.remove('reel-aberto');
     document.removeEventListener('keydown', teclaReel);
     if (abriuReel) { abriuReel.focus({ preventScroll: true }); abriuReel = null; }
@@ -641,12 +685,12 @@
     var j = document.createElement('div');
     j.className = 'reel'; j.setAttribute('role', 'dialog'); j.setAttribute('aria-modal', 'true'); j.setAttribute('aria-label', titulo);
     var fundo = document.createElement('div'); fundo.className = 'reel__fundo';
-    fundo.addEventListener('click', fechaReel);
+    fundo.addEventListener('click', function () { fechaReel(); });
     var caixa = document.createElement('div'); caixa.className = 'reel__caixa';
     var fechar = document.createElement('button');
     fechar.type = 'button'; fechar.className = 'reel__fechar'; fechar.setAttribute('aria-label', 'Fechar vídeo');
     fechar.innerHTML = '<span aria-hidden="true"></span>';
-    fechar.addEventListener('click', fechaReel);
+    fechar.addEventListener('click', function () { fechaReel(); });
     var f = document.createElement('iframe');
     f.className = 'reel__quadro'; f.src = 'https://www.instagram.com/' + cam + '/embed'; f.title = titulo;
     f.setAttribute('allowtransparency', 'true');
@@ -660,32 +704,66 @@
     janelaReel = j;
     document.documentElement.classList.add('reel-aberto');
     document.addEventListener('keydown', teclaReel);
+    history.pushState({ reel: true }, '');
     fechar.focus({ preventScroll: true });
   }
+  window.addEventListener('popstate', function () { fechaReel(true); });
   document.querySelectorAll('.insta__tocar').forEach(function (b) {
     b.addEventListener('click', function () { abreReel(b); });
   });
 
-  /* Novidades: lê dados/novidades.json (atualizado todo dia pelo GitHub Actions).
-     Se não conseguir ler, ficam os cartões escritos no HTML. */
+  /* Novidades: primeiro os avisos publicados em paginas/admin.html (tabela avisos),
+     depois dados/novidades.json (atualizado todo dia pelo GitHub Actions).
+     Cada item vale até o campo "ate" (AAAA-MM-DD) ou, sem ele, por 60 dias a partir
+     de "data". Sem nenhum item em dia, a seção continua escondida. */
   var blocoNovidades = document.querySelector('.novidades');
   if (blocoNovidades && window.fetch) {
     var raiz = blocoNovidades.getAttribute('data-raiz') || '';
-    fetch(raiz + 'dados/novidades.json', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-      .then(function (d) {
-        var itens = (d.itens || []).filter(function (i) { return i.titulo && i.link; }).slice(0, 6);
+    var avisosDoBanco = function () {
+      if (!window.BANCO || !BANCO.url) return Promise.resolve([]);
+      var d = new Date(), hojeAqui = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var q = 'avisos?select=titulo,texto,imagem,link,publico&ate=gte.' + hojeAqui + '&order=criado.desc&limit=6';
+      var visitante = function () {
+        return fetch(BANCO.url + '/rest/v1/' + q, { headers: { apikey: BANCO.chave } })
+          .then(function (r) { return r.ok ? r.json() : []; });
+      };
+      // na área do membro (conta.js presente) vêm também os avisos só para quem entrou
+      return (window.Conta && Conta.usuario() ? Conta.pedir('GET', q).catch(visitante) : visitante())
+        .catch(function () { return []; });
+    };
+    var doInstagram = function () {
+      return fetch(raiz + 'dados/novidades.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; });
+    };
+    var mostrarNovidades = function () {
+      Promise.all([avisosDoBanco(), doInstagram()]).then(function (partes) {
+        var avisos = partes[0] || [], d = partes[1];
+        var isoLocal = function (x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
+        var hojeIso = isoLocal(new Date());
+        var validade = function (i) {
+          if (i.ate) return i.ate;
+          var x = new Date(i.data + 'T12:00:00');
+          if (isNaN(x)) return '';
+          x.setDate(x.getDate() + 60);
+          return isoLocal(x);
+        };
+        var itens = avisos.map(function (a) {
+          return { aviso: true, titulo: a.titulo, texto: a.texto, imagem: a.imagem, link: a.link,
+            etiqueta: a.publico === 'membros' ? 'Só para membros' : 'Aviso' };
+        }).concat((d.itens || []).filter(function (i) { return i.titulo && i.link && validade(i) >= hojeIso; })).slice(0, 6);
         if (!itens.length) return;
         var rotulo = { igreja: 'da igreja', imersao: 'do Imersão', arca: 'da Arca', lumi: 'do Lumi' };
         var tema = /^(imersao|arca|lumi|igreja)$/;
         blocoNovidades.textContent = '';
         itens.forEach(function (i) {
           var a = document.createElement('article');
-          a.className = 'novidade' + (tema.test(i.tema) ? ' novidade--' + i.tema : '');
-          if (i.imagem) {
+          a.className = 'novidade' + (tema.test(i.tema) ? ' novidade--' + i.tema : '') + (i.aviso ? ' novidade--aviso' : '');
+          // imagem de aviso só vale se veio do nosso armazenamento
+          if (i.imagem && (!i.aviso || i.imagem.indexOf(BANCO.url + '/storage/v1/object/public/cartazes/') === 0)) {
             var im = document.createElement('img');
             im.className = 'novidade__arte'; im.loading = 'lazy'; im.alt = i.alt || '';
-            im.src = raiz + i.imagem; a.appendChild(im);
+            im.src = (i.aviso ? '' : raiz) + i.imagem; a.appendChild(im);
           }
           function add(tag, cls, txt) {
             if (!txt) return;
@@ -696,16 +774,21 @@
           add('h3', '', i.titulo);
           add('p', '', i.texto);
           add('p', 'novidade__meta', i.meta);
-          if (/^https:\/\/(www\.)?instagram\.com\//.test(i.link)) {
+          if (i.aviso ? /^https:\/\//.test(i.link) : /^https:\/\/(www\.)?instagram\.com\//.test(i.link)) {
             var l = document.createElement('a');
-            l.className = 'vinculo'; l.rel = 'noopener'; l.href = i.link;
-            l.textContent = 'Ver no Instagram ' + (rotulo[i.tema] || '');
+            l.className = 'vinculo'; l.rel = 'noopener'; l.target = '_blank'; l.href = i.link;
+            l.textContent = i.aviso ? 'Saiba mais' : 'Ver no Instagram ' + (rotulo[i.tema] || '');
             a.appendChild(l);
           }
           blocoNovidades.appendChild(a);
         });
-      })
-      .catch(function () {});
+        var secaoNovidades = blocoNovidades.closest('#novidades');   // home: a seção; membro: o bloco
+        if (secaoNovidades) secaoNovidades.hidden = false;
+      }).catch(function () {});
+    };
+    // espera o conta.js (vem depois deste arquivo) para saber se há alguém logado
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mostrarNovidades);
+    else mostrarNovidades();
   }
 
   /* Adianta o que a próxima página vai pedir: ao apontar, focar ou tocar num link do
@@ -713,7 +796,7 @@
      acontece com intenção, para não gastar dados de quem não clicou. */
   (function () {
     var feitos = {};
-    var extras = { 'sobre.html': ['assets/img/artes/banner-ibvs-1200.jpg', 'assets/img/artes/pastores-casal.jpg'] };
+    var extras = { 'sobre.html': ['../assets/img/artes/banner-ibvs-1200.jpg', '../assets/img/artes/pastores-casal.jpg'] };
     function adianta(url, tipo) {
       if (feitos[url]) return; feitos[url] = 1;
       var l = document.createElement('link');
@@ -737,4 +820,67 @@
     });
   })();
 
+
+  /* ---------- Imersão: próximo terceiro sábado, 19h ---------- */
+  var dataImersao = document.querySelector("[data-terceiro-sabado]");
+  if (dataImersao) {
+    var terceiroSabado = function (ano, mes) {
+      var d = new Date(ano, mes, 1, 19, 0);
+      d.setDate(1 + (6 - d.getDay() + 7) % 7 + 14);
+      return d;
+    };
+    var hojeImersao = new Date();
+    var proximaImersao = terceiroSabado(hojeImersao.getFullYear(), hojeImersao.getMonth());
+    // depois de três horas de encontro, já mostra o do mês seguinte
+    if (hojeImersao - proximaImersao > 3 * 3600e3) proximaImersao = terceiroSabado(hojeImersao.getFullYear(), hojeImersao.getMonth() + 1);
+    dataImersao.textContent = "Sábado, " + proximaImersao.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + ", 19h";
+  }
+
+  /* ---------- Vidro líquido: a luz do cartão acompanha o mouse (só com mouse) ---------- */
+  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+    var VIDROS = ".quadro, .pastores li, .bento__item, .lista-arco > li, .destinos li, .mcard, .novidade, .m-cartas li, .m-participe, .m-outros__lista a, .proximo, .faixa--jesus .interno, .oracao__form, .casa-nomes, .visita, .rota";
+    document.addEventListener("pointermove", function (e) {
+      var v = e.target.closest && e.target.closest(VIDROS);
+      if (!v) return;
+      var r = v.getBoundingClientRect();
+      v.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      v.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  /* ---------- Tema claro/escuro ---------- */
+  var barraTopo = document.querySelector(".topo__interno");
+  if (barraTopo) {
+    var botaoTema = document.createElement("button");
+    botaoTema.type = "button";
+    botaoTema.className = "tema-botao";
+    botaoTema.innerHTML = '<svg class="t-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="t-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+    var pintarTema = function () {
+      var claro = document.documentElement.getAttribute("data-tema") === "claro";
+      var rotulo = claro ? "Mudar para o tema escuro" : "Mudar para o tema claro";
+      botaoTema.setAttribute("aria-label", rotulo);
+      botaoTema.title = rotulo;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var rgb = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+      if (meta && rgb) meta.setAttribute("content", "#" + rgb.slice(0, 3).map(function (n) { return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase());
+    };
+    botaoTema.addEventListener("click", function () {
+      var claro = document.documentElement.getAttribute("data-tema") !== "claro";
+      try { localStorage.setItem("ibvs-tema", claro ? "claro" : "escuro"); } catch (e) {}
+      aplicarTema(claro);
+    });
+    var aplicarTema = function (claro) {
+      if (claro) document.documentElement.setAttribute("data-tema", "claro");
+      else document.documentElement.removeAttribute("data-tema");
+      pintarTema();
+    };
+    // página trazida pelo "voltar" não roda o script do <head>: o tema salvo é reposto aqui
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      var salvo; try { salvo = localStorage.getItem("ibvs-tema"); } catch (erro) {}
+      aplicarTema(salvo === "claro");
+    });
+    barraTopo.insertBefore(botaoTema, barraTopo.querySelector(".menu-botao, .menu__botao, [aria-controls='menu']"));
+    pintarTema();
+  }
 })();

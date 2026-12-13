@@ -4,19 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#BEE3FF">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Lumi &mdash; IBVS, Igreja Batista Vale do Senhor</title>
+<title>Lumi · IBVS</title>
+<meta property="og:title" content="Lumi · IBVS">
+<meta property="og:description" content="Lumi, rede de crianças da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Amor, fé e alegria para os pequenos.">
+<!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
+<meta property="og:image" content="../../assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="description" content="Lumi, rede de crianças da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Amor, fé e alegria para os pequenos.">
-<link rel="icon" href="../assets/img/favicon.png">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/ministerios.css">
-<link rel="stylesheet" href="../assets/css/lumi.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/ministerios.css">
+<link rel="stylesheet" href="../../assets/css/lumi.css">
 </head>
 <body class="tema-lumi">
 
@@ -61,14 +69,15 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="../index.html">
+    <a class="selo" href="../../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
+    <a class="topo__voltar" href="../ministerios.html"><i class="voltar__seta" aria-hidden="true"></i>Ministérios</a>
 
     <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">
       <span class="so-leitor">Abrir o menu</span>
@@ -77,7 +86,7 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="../index.html">Início</a></li>
+          <li><a href="../../index.html">Início</a></li>
           <li><a href="../ministerios.html">Ministérios</a></li>
           <li><a href="../agenda.html">Agenda</a></li>
           <li><a href="../assista.html">Assista</a></li>
@@ -87,8 +96,8 @@
           <li><a href="../sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="../entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -108,13 +117,19 @@
         <circle cx="72" cy="109" r="8.5" fill="#FF8FB1" opacity=".75"/><circle cx="128" cy="109" r="8.5" fill="#FF8FB1" opacity=".75"/>
         <path d="M82 111q18 19 36 0" fill="none" stroke="#2A1A5E" stroke-width="5.5" stroke-linecap="round"/>
       </svg>
+      <svg class="lumi-lua" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="#FFE9A8" opacity=".12"/>
+        <circle cx="100" cy="100" r="66" fill="#FFE9A8" stroke="#F4C94F" stroke-width="5"/>
+        <circle cx="135" cy="72" r="11" fill="#F4D77A"/><circle cx="68" cy="134" r="8" fill="#F4D77A"/><circle cx="142" cy="128" r="5" fill="#F4D77A"/>
+        <path d="M70 92q10 9 20 0M112 92q10 9 20 0M86 116q15 14 30 0" fill="none" stroke="#2A1A5E" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
       <svg class="lumi-nuvem lumi-nuvem--1"><use href="#l-nuvem"></use></svg>
       <svg class="lumi-nuvem lumi-nuvem--2"><use href="#l-nuvem"></use></svg>
       <svg class="lumi-nuvem lumi-nuvem--3"><use href="#l-nuvem"></use></svg>
       <svg class="lumi-pomba"><use href="#l-pomba"></use></svg>
       <svg class="lumi-estrela" style="--x:46%;--y:14%;--t:30px;--a:-0s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:58%;--y:34%;--t:20px;--a:-1.2s"><use href="#l-estrela"></use></svg>
-      <svg class="lumi-estrela" style="--x:38%;--y:46%;--t:16px;--a:-2.1s"><use href="#l-estrela"></use></svg>
+      <svg class="lumi-estrela lumi-estrela--sai" style="--x:38%;--y:46%;--t:16px;--a:-2.1s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:68%;--y:12%;--t:22px;--a:-0.6s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-morros" viewBox="0 0 1440 240" preserveAspectRatio="none">
         <path fill="#C5B3FF" d="M0 120C200 40 420 40 640 100S1040 170 1240 90 1380 60 1440 80V240H0z"/>
@@ -130,13 +145,12 @@
       <svg class="lumi-flor" style="--x:92%;--t:44px;color:#fff"><use href="#l-flor"></use></svg>
     </div>
     <div class="interno lumi-ceu__texto">
-      <a class="lumi-voltar" href="../ministerios.html"><i class="voltar__seta" aria-hidden="true"></i>Todos os ministérios</a>
       <p class="lumi-tipo">Rede de crianças</p>
       <h1 aria-label="Lumi"><span aria-hidden="true"><span class="lumi-letra" style="--n:0">L</span><span class="lumi-letra" style="--n:1">u</span><span class="lumi-letra" style="--n:2">m</span><span class="lumi-letra" style="--n:3">i</span></span></h1>
       <p class="lumi-frase">Amor, fé e alegria para os pequenos.</p>
       <div class="acoes">
-        <a class="acao lumi-botao" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Quero participar</a>
-        <a class="acao lumi-botao lumi-botao--branco" href="https://www.instagram.com/lumi.ibvs/" rel="noopener">@lumi.ibvs no Instagram</a>
+        <a class="acao lumi-botao" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Quero participar</a>
+        <a class="acao lumi-botao lumi-botao--branco" href="https://www.instagram.com/lumi.ibvs/" rel="noopener" target="_blank">@lumi.ibvs no Instagram</a>
       </div>
     </div>
   </section>
@@ -145,30 +159,42 @@
     <div class="interno">
       <h2>O que é a Lumi</h2>
       <p class="abertura-claro">A Lumi é a rede de crianças da IBVS: amor, fé e alegria para os pequenos, com ensino bíblico e muito carinho.</p>
+      <section class="m-fotos" aria-label="Lumi em ação" data-mostrar="lumi.foto1 lumi.foto2 lumi.foto3" hidden>
+        <figure class="m-fotos__grande" data-mostrar="lumi.foto1" hidden><img data-foto="lumi.foto1" alt="Lumi em ação" loading="lazy" decoding="async"></figure>
+        <figure data-mostrar="lumi.foto2" hidden><img data-foto="lumi.foto2" alt="Lumi em ação" loading="lazy" decoding="async"></figure>
+        <figure data-mostrar="lumi.foto3" hidden><img data-foto="lumi.foto3" alt="Lumi em ação" loading="lazy" decoding="async"></figure>
+      </section>
+
       <!-- TROCAR: dia, horário e nome do líder da Lumi, quando a igreja passar -->
 
       <div class="lumi-cartoes">
-        <article class="lumi-cartao lumi-cartao--sol">
-          <span class="lumi-cartao__bola" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="currentColor"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></g></svg></span>
-          <h3>Venha conhecer</h3>
-          <p class="lumi-cartao__grande">Domingo, 10h30 e 18h30</p>
-          <p>Nos cultos a criançada é bem-vinda. Tem culto também na quarta, às 19h30.</p>
-        </article>
         <article class="lumi-cartao lumi-cartao--rosa">
-          <span class="lumi-cartao__bola" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 5L5 21h5v20h11V30h6v11h11V21h5z"/></svg></span>
-          <h3>Onde</h3>
-          <p class="lumi-cartao__grande">Rua Compositor Raul Valença, 73</p>
-          <p>Dois Unidos, Recife/PE &middot; CEP 52160-295</p>
-          <p><a class="vinculo" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener">Como chegar</a></p>
+          <h3>Amor</h3>
+          <p>Muito carinho com cada criança que chega.</p>
         </article>
         <article class="lumi-cartao lumi-cartao--azul">
-          <span class="lumi-cartao__bola" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M8 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/></svg></span>
-          <h3>Fale com a gente</h3>
-          <p class="lumi-cartao__grande">Grupo no WhatsApp</p>
-          <p><a class="vinculo" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Entrar no grupo da igreja</a></p>
-          <p><a class="vinculo" href="https://www.instagram.com/lumi.ibvs/" rel="noopener">@lumi.ibvs</a></p>
-          <p><a class="vinculo" href="../contato.html">Outros contatos da igreja</a></p>
+          <h3>Fé</h3>
+          <p>Ensino bíblico no jeito dos pequenos.</p>
         </article>
+        <article class="lumi-cartao lumi-cartao--sol">
+          <h3>Alegria</h3>
+          <p>A turma de mascotes acompanha cada encontro.</p>
+        </article>
+      </div>
+
+      <div class="m-participe">
+        <div class="m-participe__quando">
+          <h3>Como participar</h3>
+          <p class="grande" data-texto="lumi.quando">Domingo, 10h30 e 18h30</p>
+          <p data-texto="lumi.quando-obs">Nos cultos a criançada é bem-vinda. Tem culto também na quarta, às 19h30.</p>
+          <p data-mostrar="lumi.lider" hidden><b>Liderança:</b> <span data-texto="lumi.lider" data-rotulo="Líder"></span></p>
+        </div>
+        <div class="m-participe__acoes">
+          <a class="acao lumi-botao" href="../entrar.html?servir=lumi">Quero servir</a>
+          <a class="acao lumi-botao lumi-botao--branco" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Entrar no grupo</a>
+          <a class="acao lumi-botao lumi-botao--branco" href="https://www.instagram.com/lumi.ibvs/" rel="noopener" target="_blank">@lumi.ibvs</a>
+          <a class="acao lumi-botao lumi-botao--branco" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
+        </div>
       </div>
     </div>
   </section>
@@ -179,13 +205,13 @@
         <h2>Conheça a turma da Lumi</h2>
         <p class="abertura-claro">Uma lanterna sorridente, um amiguinho com o seu livro, a nuvem de corações e o brotinho que cresce: são os mascotes que acompanham as crianças em cada encontro.</p>
         <div class="acoes">
-          <a class="acao lumi-botao" href="https://lumiibvs.com" rel="noopener">Site da Lumi</a>
-          <a class="acao lumi-botao lumi-botao--branco" href="https://www.instagram.com/lumi.ibvs/" rel="noopener">Ver no Instagram</a>
+          <a class="acao lumi-botao" href="https://lumiibvs.com" rel="noopener" target="_blank">Site da Lumi</a>
+          <a class="acao lumi-botao lumi-botao--branco" href="https://www.instagram.com/lumi.ibvs/" rel="noopener" target="_blank">Ver no Instagram</a>
         </div>
       </div>
       <div class="lumi-mascotes__cartazes">
-        <figure class="lumi-polaroide lumi-polaroide--1"><img src="../assets/img/artes/lumi-mascotes.jpg" width="600" height="752" loading="lazy" alt="Arte da Lumi com os mascotes: uma lanterna, um amiguinho azul lendo, uma nuvem com corações e brotinhos"><figcaption>Os mascotes da Lumi</figcaption></figure>
-        <figure class="lumi-polaroide lumi-polaroide--2"><img src="../assets/img/artes/lumi-maior-pintor.jpg" width="600" height="1073" loading="lazy" alt="Cartaz da última Rede Lumi do ano, O Maior Pintor do Mundo, 20 de novembro às 19h30"><figcaption>O Maior Pintor do Mundo: a última Rede do ano, com o Pastor Eliezer.</figcaption></figure>
+        <figure class="lumi-polaroide lumi-polaroide--1"><img src="../../assets/img/artes/lumi-mascotes.jpg" width="600" height="752" loading="lazy" alt="Arte da Lumi com os mascotes: uma lanterna, um amiguinho azul lendo, uma nuvem com corações e brotinhos"><figcaption>Os mascotes da Lumi</figcaption></figure>
+        <figure class="lumi-polaroide lumi-polaroide--2"><img src="../../assets/img/artes/lumi-maior-pintor.jpg" width="600" height="1073" loading="lazy" alt="Cartaz da última Rede Lumi do ano, O Maior Pintor do Mundo, 20 de novembro às 19h30"><figcaption>O Maior Pintor do Mundo: a última Rede do ano, com o Pastor Eliezer.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -194,7 +220,7 @@
     <div class="lumi-luz__estrelas" aria-hidden="true">
       <svg class="lumi-estrela" style="--x:93%;--y:16%;--t:26px;--a:-0s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:18%;--y:70%;--t:18px;--a:-1s"><use href="#l-estrela"></use></svg>
-      <svg class="lumi-estrela" style="--x:30%;--y:8%;--t:14px;--a:-2s"><use href="#l-estrela"></use></svg>
+      <svg class="lumi-estrela lumi-estrela--sai" style="--x:30%;--y:8%;--t:14px;--a:-2s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:52%;--y:80%;--t:22px;--a:-0.5s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:70%;--y:6%;--t:20px;--a:-1.6s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:84%;--y:72%;--t:28px;--a:-2.4s"><use href="#l-estrela"></use></svg>
@@ -243,7 +269,7 @@
       <ul class="m-outros__lista">
         <li><a href="imersao.html"><small>Adolescentes e jovens</small><b>Imersão</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
         <li><a href="arca.html"><small>Homens</small><b>Arca</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
-        <li><a href="mulheres.html"><small>Mulheres</small><b>Rede de mulheres</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="mulheres.html"><small>Mulheres</small><b>Valiosas</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
         <li><a href="louvor.html"><small>Música</small><b>Louvor</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
         <li><a href="acao-social.html"><small>Bairro</small><b>Ação social</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
       </ul>
@@ -254,6 +280,8 @@
 </main>
 
 
-<script src="../assets/js/main.js"></script>
+<script src="../../assets/js/banco.js"></script>
+<script src="../../assets/js/conteudo.js"></script>
+<script src="../../assets/js/main.js"></script>
 </body>
 </html>

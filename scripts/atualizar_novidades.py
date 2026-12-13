@@ -10,7 +10,7 @@ Regras (a igreja manda no que aparece no site):
 - a imagem é baixada para assets/img/novidades/ (os links do Instagram expiram);
 - cada perfil usa um token guardado como "secret" do repositório.
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,15 +35,26 @@ def baixar_json(url):
         return json.load(r)
 
 
-def renovar_token(token):
-    """Estende a validade do token (vale 60 dias). Só avisa se falhar."""
+def renovar_token(secret, token):
+    """Estende o token (vale 60 dias) e guarda o novo no secret. Devolve False se não deu."""
     try:
         url = API + "/refresh_access_token?" + urllib.parse.urlencode(
             {"grant_type": "ig_refresh_token", "access_token": token})
-        dias = baixar_json(url).get("expires_in", 0) // 86400
-        print(f"  token renovado, vale mais {dias} dias")
+        resposta = baixar_json(url)
+        print(f"  token renovado, vale mais {resposta.get('expires_in', 0) // 86400} dias")
+        novo = resposta.get("access_token")
+        if not novo or novo == token:
+            return True
+        # precisa do secret GH_PAT (permissão de escrever secrets do repositório)
+        if not os.environ.get("GH_TOKEN"):
+            print(f"  AVISO: o token mudou e não há GH_PAT para gravar {secret}")
+            return False
+        subprocess.run(["gh", "secret", "set", secret], input=novo, text=True, check=True)
+        print(f"  {secret} atualizado")
+        return True
     except Exception as e:  # noqa: BLE001
-        print(f"  AVISO: não consegui renovar o token ({e})")
+        print(f"  ERRO ao renovar o token ({type(e).__name__})")
+        return False
 
 
 def buscar_posts(token):
@@ -103,7 +114,7 @@ def main():
     with open(ARQUIVO, encoding="utf-8") as f:
         atual = json.load(f)
     sementes = [i for i in atual["itens"] if i.get("semente")]
-    novos, usou_token = [], False
+    novos, usou_token, falhou = [], False, False
 
     for secret, perfil, tema, etiqueta in PERFIS:
         token = os.environ.get(secret)
@@ -112,11 +123,13 @@ def main():
             continue
         usou_token = True
         print(f"{perfil}:")
-        renovar_token(token)
+        if not renovar_token(secret, token):
+            falhou = True
         try:
             posts = buscar_posts(token)
         except Exception as e:  # noqa: BLE001
-            print(f"  ERRO ao buscar publicações: {e}")
+            print(f"  ERRO ao buscar publicações: {type(e).__name__}")   # sem a URL, que leva o token
+            falhou = True
             continue
         escolhidos = [p for p in posts if HASHTAG in (p.get("caption") or "").lower()]
         print(f"  {len(posts)} publicações, {len(escolhidos)} com {HASHTAG}")
@@ -127,7 +140,7 @@ def main():
         return 0
     if not novos:
         print("Nenhuma publicação com a hashtag: mantendo o arquivo como está.")
-        return 0
+        return 1 if falhou else 0
 
     novos.sort(key=lambda i: i["data"], reverse=True)
     itens = novos[:MAXIMO]
@@ -142,7 +155,7 @@ def main():
         json.dump(saida, f, ensure_ascii=False, indent=2)
         f.write("\n")
     print(f"Gravado: {len(itens)} itens.")
-    return 0
+    return 1 if falhou else 0
 
 
 if __name__ == "__main__":

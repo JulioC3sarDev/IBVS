@@ -1,111 +1,18 @@
-/* Área do membro (fase 2) — PROTÓTIPO DE DEMONSTRAÇÃO.
-   Tudo é fictício e fica só no aparelho (localStorage). Nada sai daqui.
-   Quando houver servidor, só a camada "Dados" (logo abaixo) precisa ser trocada:
-   o resto da tela conversa com ela por funções simples. */
+/* Entrar, criar conta e a área do membro. */
 (function () {
   "use strict";
 
-  var CHAVE = "ibvs-area-v2";
   var pagina = document.body.getAttribute("data-pagina");
 
-  /* ------------------------------------------------------------------
-     Dados de exemplo (inventados)
-     ------------------------------------------------------------------ */
-  function hojeMenos(dias) {
-    var d = new Date(); d.setDate(d.getDate() - dias);
-    return d.toISOString().slice(0, 10);
-  }
-
-  function semente() {
-    return {
-      usuarios: [
-        { id: "u1", nome: "Marta Souza", email: "marta@exemplo.invalido", papel: "membro", celula: "c1", conv: hojeMenos(365 * 2 + 20), tempo: "1 a 5 anos", idade: 34, bairro: "Dois Unidos", status: "ativo", voluntario: [] },
-        { id: "u2", nome: "Carlos Lima", email: "carlos@exemplo.invalido", papel: "lider", celula: "c1", conv: hojeMenos(365 * 6), tempo: "mais de 5 anos", idade: 41, bairro: "Dois Unidos", status: "ativo", voluntario: ["Louvor"] },
-        { id: "u3", nome: "Pastor", email: "pastor@exemplo.invalido", papel: "pastor", celula: null, conv: null, tempo: "mais de 5 anos", idade: null, bairro: "", status: "ativo", voluntario: [] },
-        { id: "u4", nome: "Ana Paula", email: "ana@exemplo.invalido", papel: "membro", celula: "c1", conv: hojeMenos(40), tempo: "novo convertido", idade: 22, bairro: "Alto José do Pinho", status: "ativo", voluntario: ["Recepção"] },
-        { id: "u5", nome: "Jonas Pereira", email: "jonas@exemplo.invalido", papel: "membro", celula: "c2", conv: hojeMenos(365 + 3), tempo: "1 a 5 anos", idade: 28, bairro: "Casa Amarela", status: "ativo", voluntario: [] }
-      ],
-      celulas: [
-        { id: "c1", nome: "Célula Dois Unidos", lider: "u2", dia: "Quinta, 19h30", bairro: "Dois Unidos" },
-        { id: "c2", nome: "Célula Casa Amarela", lider: "u2", dia: "Sexta, 19h30", bairro: "Casa Amarela" },
-        { id: "c3", nome: "Célula Jovens", lider: "u2", dia: "Sábado, 16h", bairro: "Dois Unidos" }
-      ],
-      salas: [
-        { id: "p-novos", nome: "Novos convertidos", descr: "Primeiros passos na fé, com o pastor." },
-        { id: "p-casais", nome: "Casais", descr: "Conversa sobre casamento e família." },
-        { id: "p-jovens", nome: "Jovens", descr: "Perguntas da juventude." },
-        { id: "voluntarios", nome: "Voluntários e líder", descr: "Avisos e combinados das escalas." }
-      ],
-      pedidos: [
-        { id: "r1", usuario: "u4", sala: "p-novos", motivo: "Quero tirar dúvidas sobre o batismo.", status: "aprovado" }
-      ],
-      msgs: [
-        { sala: "p-novos", autor: "u3", texto: "Que a paz do Senhor esteja com vocês. Podem perguntar à vontade.", quando: Date.now() - 86400000 },
-        { sala: "p-novos", autor: "u4", texto: "Pastor, como faço para me preparar para o batismo?", quando: Date.now() - 80000000 },
-        { sala: "voluntarios", autor: "u2", texto: "Pessoal, domingo a equipe chega às 9h30 para o ensaio.", quando: Date.now() - 3600000 * 5 }
-      ],
-      escalas: [
-        { id: "e1", ministerio: "Louvor", dia: 0, hora: "10h30", funcao: "Violão", pessoas: ["u2"], confirmou: [] },
-        { id: "e2", ministerio: "Recepção", dia: 0, hora: "10h30", funcao: "Portaria", pessoas: ["u4"], confirmou: [] },
-        { id: "e3", ministerio: "Recepção", dia: 3, hora: "19h30", funcao: "Portaria", pessoas: ["u4"], confirmou: [] }
-      ],
-      preferencia: {},
-      sessao: null
-    };
-  }
-
-  /* ------------------------------------------------------------------
-     Camada de dados (trocar por servidor na fase real)
-     ------------------------------------------------------------------ */
-  var Dados = {
-    estado: null,
-    carregar: function () {
-      try { this.estado = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { this.estado = null; }
-      if (!this.estado || !this.estado.usuarios) { this.estado = semente(); this.salvar(); }
-      return this.estado;
-    },
-    salvar: function () { try { localStorage.setItem(CHAVE, JSON.stringify(this.estado)); } catch (e) {} },
-    reiniciar: function () { this.estado = semente(); this.salvar(); },
-    usuario: function (id) { return this.estado.usuarios.filter(function (u) { return u.id === id; })[0] || null; },
-    celula: function (id) { return this.estado.celulas.filter(function (c) { return c.id === id; })[0] || null; },
-    atual: function () { return this.estado.sessao ? this.usuario(this.estado.sessao) : null; },
-    novoId: function (p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 99); }
-  };
-
-  /* ------------------------------------------------------------------
-     Utilidades
-     ------------------------------------------------------------------ */
-  function el(tag, attrs) {
-    var n = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) {
-      if (k === "texto") n.textContent = attrs[k];
-      else if (k === "classe") n.className = attrs[k];
-      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
-      else n.setAttribute(k, attrs[k]);
-    });
-    for (var i = 2; i < arguments.length; i++) {
-      var c = arguments[i];
-      if (c == null || c === false) continue;
-      n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
-    }
-    return n;
-  }
-  function limpar(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
-  function primeiroNome(nome) { return String(nome || "").split(" ")[0]; }
   function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  function soDigitos(v) { return String(v || "").replace(/\D/g, ""); }
-  function hora(ts) {
-    return new Date(ts).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-  }
+  // data que existe, não é futura e não passa de 120 anos
+  function nascimentoOk(v) { return !!v && new Date(v + "T12:00:00") <= new Date() && anosDesde(v) <= 120; }
   function anosDesde(iso) {
     var d = new Date(iso + "T12:00:00"), h = new Date();
     var a = h.getFullYear() - d.getFullYear();
     if (h.getMonth() < d.getMonth() || (h.getMonth() === d.getMonth() && h.getDate() < d.getDate())) a--;
     return a;
   }
-  var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
-  var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-
   function aviso(texto, tipo) {
     var r = document.querySelector(".recado");
     if (!r) return;
@@ -114,413 +21,374 @@
   }
 
   /* ------------------------------------------------------------------
-     Conteúdo fixo
+     Página: entrar (login e cadastro)
+     ------------------------------------------------------------------ */
+  /* "Quero servir": os botões dos ministérios chegam com ?servir=louvor. A intenção
+     fica guardada até a pessoa entrar, mesmo que antes precise confirmar o e-mail. */
+  var SERVIR = "ibvs-servir";
+  var MINISTERIOS = {
+    louvor: "Louvor", arca: "Arca", imersao: "Imersão", lumi: "Lumi (crianças)",
+    mulheres: "Valiosas (mulheres)", "acao-social": "Ação social", recepcao: "Recepção", midia: "Mídia"
+  };
+  function intencao() { try { return localStorage.getItem(SERVIR); } catch (e) { return null; } }
+  function destino() { return "membro.html"; }
+
+  function paginaEntrar() {
+    var pedido = new URLSearchParams(location.search).get("servir");
+    if (pedido !== null) { try { localStorage.setItem(SERVIR, pedido || "1"); } catch (e) {} }
+    var link = Conta.linkDeSenha();
+    if (!link && Conta.usuario()) { location.replace(destino()); return; }
+    // confirmou o e-mail (ou entrou) em outra aba: esta segue junto
+    window.addEventListener("storage", function (e) {
+      if (e.key === "ibvs-sessao" && Conta.usuario()) location.replace(destino());
+    });
+
+    var formas = {
+      entrar: document.getElementById("forma-entrar"), criar: document.getElementById("forma-criar"),
+      esqueci: document.getElementById("forma-esqueci"), nova: document.getElementById("forma-nova"),
+      aviso: document.getElementById("forma-aviso")
+    };
+    var chaveSenha = null;
+    Campos.data(document.getElementById("cr-nascimento"), { nome: "nascimento", rotulo: "Data de nascimento", idade: true });
+    Campos.lista(formas.criar.elements.tempo);
+    var botoes = document.querySelectorAll("[data-modo]");
+    var recado = document.querySelector(".recado");
+    var modos = document.querySelector(".conta__modos");
+    var palco = document.querySelector(".conta__palco");
+    var passos = formas.criar.querySelectorAll(".passo");
+    var passo = 1;
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // troca o conteúdo com a altura acompanhando e o novo entrando de lado (sentido: 1 avança, -1 volta)
+    function deslizar(sentido, mudar) {
+      var antes = palco.offsetHeight;
+      mudar();
+      if (quieto || !palco.animate) return;
+      var novo = palco.querySelector(":scope > :not([hidden])");
+      var jeito = { duration: 320, easing: "cubic-bezier(.3, .9, .3, 1)" };
+      palco.classList.add("conta__palco--mexendo");
+      palco.animate([{ height: antes + "px" }, { height: palco.offsetHeight + "px" }], jeito).onfinish = function () {
+        palco.classList.remove("conta__palco--mexendo");
+      };
+      novo.animate([{ opacity: 0, transform: "translateX(" + sentido * 32 + "px)" }, { opacity: 1, transform: "none" }], jeito);
+    }
+    function irPasso(n) {
+      passo = n;
+      Array.prototype.forEach.call(passos, function (p) { p.hidden = +p.getAttribute("data-passo") !== n; });
+      formas.criar.setAttribute("data-em", n);
+
+      formas.criar.querySelector("[data-voltar-passo]").hidden = n === 1;
+      document.getElementById("onde").textContent = n === 1 ? "Passo 1 de 2: sobre você" : "Passo 2 de 2: seu acesso";
+    }
+    function esconderSenhas() {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-ver-senha]"), function (b) { verSenha(b, false); });
+    }
+    function verSenha(botao, ver) {
+      Array.prototype.forEach.call(botao.form.querySelectorAll(".senha input"), function (i) { i.type = ver ? "text" : "password"; });
+      botao.setAttribute("aria-pressed", ver ? "true" : "false");
+      botao.textContent = ver ? "Ocultar" : "Mostrar";
+    }
+
+    function mostrar(qual) {
+      Object.keys(formas).forEach(function (k) { formas[k].hidden = k !== qual; });
+      Array.prototype.forEach.call(modos.querySelectorAll("[data-modo]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-modo") === qual ? "true" : "false");
+      });
+      modos.setAttribute("data-em", qual);
+      modos.hidden = qual !== "entrar" && qual !== "criar";
+      recado.className = "recado"; recado.textContent = "";
+      esconderSenhas();
+    }
+    Array.prototype.forEach.call(botoes, function (b) {
+      b.addEventListener("click", function () {
+        var qual = b.getAttribute("data-modo");
+        if (!formas[qual].hidden) return;
+        deslizar(qual === "entrar" ? -1 : 1, function () { mostrar(qual); });
+        // nas abas o foco fica onde está (no celular o teclado não pula na tela)
+        if (b.parentNode !== modos) formas[qual].querySelector("input:not([type=hidden])").focus({ preventScroll: true });
+      });
+    });
+    formas.criar.querySelector("[data-voltar-passo]").addEventListener("click", function () {
+      deslizar(-1, function () { recado.className = "recado"; recado.textContent = ""; esconderSenhas(); irPasso(1); });
+      formas.criar.elements.nome.focus({ preventScroll: true });
+    });
+    mostrar("entrar");
+    irPasso(1);
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ver-senha]"), function (b) {
+      b.addEventListener("click", function () { verSenha(b, b.getAttribute("aria-pressed") !== "true"); });
+    });
+
+    if (intencao()) {
+      var nome = MINISTERIOS[intencao()];
+      var faixa = document.getElementById("porque");
+      faixa.textContent = "Para servir " + (nome ? "em " + nome : "nos ministérios") + " é preciso ter conta. Entre ou crie a sua.";
+      faixa.hidden = false;
+    }
+
+    function enviar(forma, validar, acao) {
+      forma.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var f = forma.elements, erro = validar(f);
+        if (erro) { aviso(erro[0], "erro"); var alvo = f[erro[1]]; if (alvo.foco) alvo.foco(); else alvo.focus(); return; }
+        var botao = ev.submitter || forma.querySelector("[type=submit]");
+        botao.disabled = true;
+        recado.className = "recado"; recado.textContent = "";
+        acao(f).then(function (r) {
+          // as respostas não dizem se o e-mail tem conta ou não
+          if (r.confirmar || r.enviado) {
+            forma.reset();
+            if (forma === formas.criar) irPasso(1);
+            porId("feito-texto").textContent = r.enviado
+              ? "Caso essa conta exista, você vai receber um e-mail com o link para criar a senha nova."
+              : "Se o cadastro for novo, o link para confirmar a conta chega em instantes.";
+            porId("feito-nota").textContent = r.enviado
+              ? "Não chegou? Olhe a caixa de spam."
+              : "Confirmando neste navegador, esta página entra sozinha. Não chegou? Olhe o spam. Se você já tinha conta, entre ou use “Esqueci a senha”.";
+            deslizar(1, function () { mostrar("aviso"); });
+            formas.aviso.querySelector("h2").focus({ preventScroll: true });
+          } else location.href = destino();
+          botao.disabled = false;
+        }).catch(function (e) { aviso(e.message, "erro"); botao.disabled = false; });
+      });
+    }
+
+    enviar(formas.entrar, function (f) {
+      if (!emailOk(f.email.value.trim())) return ["Escreva um e-mail válido.", "email"];
+      if (!f.senha.value) return ["Escreva sua senha.", "senha"];
+    }, function (f) { return Conta.entrar(f.email.value.trim().toLowerCase(), f.senha.value); });
+
+    enviar(formas.esqueci, function (f) {
+      if (!emailOk(f.email.value.trim())) return ["Escreva um e-mail válido.", "email"];
+    }, function (f) { return Conta.esqueci(f.email.value.trim().toLowerCase()); });
+
+    function senhaOk(f) {
+      if (f.senha.value.length < 8) return ["A senha precisa ter pelo menos 8 caracteres.", "senha"];
+      if (f.senha.value !== f.confirma.value) return ["As duas senhas não são iguais.", "confirma"];
+    }
+    enviar(formas.nova, function (f) {
+      return senhaOk(f);
+    }, function (f) { return Conta.novaSenha(f.senha.value, chaveSenha); });
+
+    if (link) {
+      history.replaceState(null, "", location.pathname);
+      if (link.chave) { chaveSenha = link.chave; mostrar("nova"); }
+      else if (link.confirmado) {
+        aviso("E-mail confirmado. Entrando…", "ok");
+        Conta.entrarPorLink(link.confirmado, link.renova)
+          .then(function () { location.replace(destino()); })
+          .catch(function () { aviso("E-mail confirmado. Agora é só entrar.", "ok"); });
+      }
+      else aviso(link.erro, "erro");
+    }
+
+    // o mesmo envio serve aos dois passos: no primeiro, só avança
+    formas.criar.addEventListener("submit", function (ev) {
+      if (passo !== 1) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var f = formas.criar.elements;
+      var erro = f.nome.value.trim().length < 3 ? ["Escreva seu nome.", "nome"]
+        : !nascimentoOk(f.nascimento.value) ? ["Escreva sua data de nascimento.", "nascimento"]
+        : !f.tempo.value ? ["Diga há quanto tempo você está na igreja.", "tempo"] : null;
+      if (erro) { aviso(erro[0], "erro"); var alvo = f[erro[1]]; if (alvo.foco) alvo.foco(); else alvo.focus(); return; }
+      deslizar(1, function () { recado.className = "recado"; recado.textContent = ""; irPasso(2); });
+      f.email.focus({ preventScroll: true });
+    });
+    enviar(formas.criar, function (f) {
+      if (!emailOk(f.email.value.trim())) return ["Escreva um e-mail válido.", "email"];
+      var erro = senhaOk(f);
+      if (erro) return erro;
+      if (!f.aceito.checked) return ["Marque a caixa para continuar.", "aceito"];
+    }, function (f) {
+      return Conta.cadastrar({
+        nome: f.nome.value.trim(), nascimento: f.nascimento.value, email: f.email.value.trim().toLowerCase(),
+        senha: f.senha.value, tempo: f.tempo.value
+      });
+    });
+
+    
+  }
+
+  /* ------------------------------------------------------------------
+     Página: membro (painel em abas)
      ------------------------------------------------------------------ */
   /* Só versículos já conferidos na NVI e usados no site. */
-  var MENSAGENS = [
-    { t: "Eu sou a luz do mundo. Quem me segue nunca andará em trevas, mas terá a luz da vida.", r: "João 8:12" },
-    { t: "Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.", r: "Salmos 119:105" },
-    { t: "Não andem ansiosos por coisa alguma, mas em tudo, por meio da oração e da súplica, com ação de graças, apresentem os seus pedidos a Deus.", r: "Filipenses 4:6" },
-    { t: "Vocês são a luz do mundo.", r: "Mateus 5:14" },
-    { t: "Eu, porém, e a minha família serviremos ao Senhor.", r: "Josué 24:15" },
-    { t: "Todo ser que respira louve ao Senhor!", r: "Salmos 150:6" },
-    { t: "Eu sou a porta; quem entra por mim será salvo.", r: "João 10:9" }
+  var PALAVRAS = [
+    ["Eu sou a luz do mundo. Quem me segue nunca andará em trevas, mas terá a luz da vida.", "João 8:12"],
+    ["Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.", "Salmos 119:105"],
+    ["Não andem ansiosos por coisa alguma, mas em tudo, por meio da oração e da súplica, com ação de graças, apresentem os seus pedidos a Deus.", "Filipenses 4:6"],
+    ["Vocês são a luz do mundo.", "Mateus 5:14"],
+    ["Eu, porém, e a minha família serviremos ao Senhor.", "Josué 24:15"],
+    ["Todo ser que respira louve ao Senhor!", "Salmos 150:6"],
+    ["Eu sou a porta; quem entra por mim será salvo.", "João 10:9"]
   ];
 
-  var CULTOS = [
-    { dia: 0, hora: "10h30", nome: "Culto de domingo" }, { dia: 0, hora: "18h30", nome: "Culto de domingo" },
-    { dia: 2, hora: "14h", nome: "Círculo de oração" }, { dia: 3, hora: "19h30", nome: "Culto de quarta" },
-    { dia: 6, hora: "06h", nome: "Consagração" }, { dia: 6, hora: "19h30", nome: "Encontro das Redes" }
-  ];
-
-  function proximosEncontros(qtd) {
-    var lista = [], hoje = new Date();
-    for (var i = 0; i < 8 && lista.length < qtd; i++) {
-      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
-      CULTOS.forEach(function (c) {
-        if (c.dia !== d.getDay() || lista.length >= qtd) return;
-        var h = parseInt(c.hora, 10), m = parseInt(c.hora.split("h")[1] || "0", 10) || 0;
-        var quando = new Date(d); quando.setHours(h, m, 0, 0);
-        if (quando > hoje) lista.push({ nome: c.nome, quando: quando, hora: c.hora });
-      });
-    }
-    return lista;
+  function no(tag, classe, texto) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texto) n.textContent = texto;
+    return n;
   }
-
-  function acessoSala(u, salaId) {
-    if (salaId === "voluntarios") return u.papel !== "membro" || u.voluntario.length > 0;
-    if (u.papel === "pastor" || u.papel === "lider") return true;
-    return Dados.estado.pedidos.some(function (p) { return p.usuario === u.id && p.sala === salaId && p.status === "aprovado"; });
-  }
-  function pedidoSala(u, salaId) {
-    return Dados.estado.pedidos.filter(function (p) { return p.usuario === u.id && p.sala === salaId; }).pop() || null;
-  }
-
-  /* ------------------------------------------------------------------
-     Página: entrar
-     ------------------------------------------------------------------ */
-  function paginaEntrar() {
-    var e = Dados.carregar();
-    if (e.sessao && Dados.atual()) { location.replace("membro.html"); return; }
-
-    var lista = document.getElementById("personas");
-    var rotulo = { membro: "Membro", lider: "Líder de célula", pastor: "Pastor" };
-    e.usuarios.filter(function (u) { return ["u1", "u2", "u3", "u4"].indexOf(u.id) > -1; }).forEach(function (u) {
-      var extra = u.voluntario.length ? " e voluntário" : "";
-      lista.appendChild(el("li", null,
-        el("button", { type: "button", classe: "persona", onclick: function () { entrarComo(u.id); } },
-          el("b", { texto: u.nome }),
-          el("span", { texto: rotulo[u.papel] + extra })
-        )));
-    });
-
-    var forma = document.getElementById("primeiro-acesso");
-    var selCel = forma.querySelector("[name=celula]");
-    e.celulas.forEach(function (c) { selCel.appendChild(el("option", { value: c.id, texto: c.nome + " — " + c.dia })); });
-
-    var tempo = forma.querySelector("[name=tempo]"), blocoConv = document.getElementById("bloco-conv");
-    tempo.addEventListener("change", function () { blocoConv.hidden = tempo.value !== "novo convertido"; });
-
-    forma.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var f = forma.elements, erro = null;
-      if (f.nome.value.trim().length < 3) erro = "Escreva seu nome.";
-      else if (!emailOk(f.email.value.trim())) erro = "Escreva um e-mail válido.";
-      else if (!f.tempo.value) erro = "Diga há quanto tempo você está na igreja.";
-      else if (f.tempo.value === "novo convertido" && !f.conv.value) erro = "Diga a data aproximada da sua conversão.";
-      else if (!f.celula.value) erro = "Escolha uma célula.";
-      else if (!f.aceito.checked) erro = "Marque a caixa para continuar.";
-      if (erro) { aviso(erro, "erro"); return; }
-      var novo = {
-        id: Dados.novoId("u"), nome: f.nome.value.trim(), email: f.email.value.trim(), papel: "membro",
-        celula: f.celula.value, conv: f.tempo.value === "novo convertido" ? f.conv.value : null,
-        tempo: f.tempo.value, idade: null, bairro: "", status: "pendente", voluntario: []
-      };
-      Dados.estado.usuarios.push(novo);
-      Dados.estado.sessao = novo.id; Dados.salvar();
-      location.href = "membro.html";
-    });
-
-    function entrarComo(id) { Dados.estado.sessao = id; Dados.salvar(); location.href = "membro.html"; }
-  }
-
-  /* ------------------------------------------------------------------
-     Página: membro
-     ------------------------------------------------------------------ */
-  var raiz, u;
+  function porId(id) { return document.getElementById(id); }
 
   function paginaMembro() {
-    Dados.carregar();
-    u = Dados.atual();
-    if (!u) { location.replace("entrar.html"); return; }
-    raiz = document.getElementById("area");
+    var sessao = Conta.usuario();
+    if (!sessao) { location.replace("entrar.html"); return; }
+    // dados de exemplo da área antiga, que não existe mais
+    try { localStorage.removeItem("ibvs-area-v2"); } catch (e) {}
 
-    var abas = [["inicio", "Início"], ["celula", "Minha célula"], ["pastor", "Pastor"], ["voluntarios", "Voluntários"]];
-    if (u.papel !== "membro") abas.push(["lider", u.papel === "pastor" ? "Gestão" : "Líder"]);
+    var agora = new Date(), primeiro = String(sessao.nome || "").split(" ")[0];
+    porId("ola").textContent = "Paz, " + primeiro + "!";
+    var hoje = agora.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+    porId("hoje").textContent = hoje.charAt(0).toUpperCase() + hoje.slice(1);
 
-    var quem = document.getElementById("quem");
-    quem.appendChild(el("span", { texto: u.nome }));
-    quem.appendChild(el("button", { type: "button", classe: "area-link", onclick: function () { Dados.estado.sessao = null; Dados.salvar(); location.href = "entrar.html"; }, texto: "Sair" }));
-    document.getElementById("reiniciar").addEventListener("click", function () {
-      if (window.confirm("Apagar os dados guardados neste aparelho e recomeçar?")) { Dados.reiniciar(); location.href = "entrar.html"; }
-    });
+    var palavra = PALAVRAS[Math.floor((agora - agora.getTimezoneOffset() * 60000) / 86400000) % PALAVRAS.length];
+    porId("versiculo").textContent = "“" + palavra[0] + "”";
+    porId("referencia").textContent = palavra[1];
 
-    var nav = document.getElementById("abas-area");
-    abas.forEach(function (a) {
-      nav.appendChild(el("a", { href: "#" + a[0], "data-aba": a[0], texto: a[1] }));
-    });
-    window.addEventListener("hashchange", desenhar);
-    desenhar();
-  }
-
-  var telas = {};
-
-  function desenhar() {
-    var aba = (location.hash || "#inicio").slice(1);
-    if (!telas[aba]) aba = "inicio";
-    if (aba === "lider" && u.papel === "membro") aba = "inicio";
-    if (aba !== "pastor") salaAberta = null;
-    Array.prototype.forEach.call(document.querySelectorAll("#abas-area a"), function (a) {
-      if (a.getAttribute("data-aba") === aba) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    limpar(raiz);
-    telas[aba]();
-  }
-  function redesenhar() { desenhar(); }
-
-  function cartao(titulo, sub) {
-    var c = el("section", { classe: "area-cartao" }, el("h2", { texto: titulo }));
-    if (sub) c.appendChild(el("p", { classe: "area-cartao__sub", texto: sub }));
-    raiz.appendChild(c);
-    return c;
-  }
-
-  /* ----- Início ----- */
-  telas.inicio = function () {
-    raiz.appendChild(el("h1", { classe: "area-titulo", texto: "Paz, " + primeiroNome(u.nome) + "!" }));
-
-    if (u.status === "pendente") {
-      var c = u.celula ? Dados.celula(u.celula) : null;
-      var a = cartao("Quase lá", "Seu pedido para entrar na " + (c ? c.nome : "célula") + " foi enviado. Assim que o líder te acrescentar, você passa a receber a agenda da célula e os lembretes.");
-      a.classList.add("area-cartao--destaque");
+    var doisDigitos = function (n) { return (n < 10 ? "0" : "") + n; };
+    if (sessao.nascimento && sessao.nascimento.slice(5) === doisDigitos(agora.getMonth() + 1) + "-" + doisDigitos(agora.getDate())) {
+      porId("aniversario").textContent = "Feliz aniversário, " + primeiro + "! A família IBVS celebra a sua vida hoje.";
+      porId("aniversario").hidden = false;
+    }
+    var quer = intencao();
+    if (quer) {
+      porId("servir").textContent = "Você quer servir" + (MINISTERIOS[quer] ? " em " + MINISTERIOS[quer] : " em um ministério") + ". Veja a aba Servir.";
+      porId("servir").hidden = false;
     }
 
-    var msg = MENSAGENS[Math.floor(Date.now() / 86400000) % MENSAGENS.length];
-    var cm = cartao("Mensagem de hoje");
-    cm.appendChild(el("blockquote", { classe: "area-versiculo" }, el("p", { texto: "“" + msg.t + "”" }), el("cite", { texto: msg.r })));
-    var pref = Dados.estado.preferencia[u.id] || "nenhum";
-    var sel = el("select", { id: "canal", "aria-label": "Como receber a mensagem diária" });
-    [["nenhum", "Não receber"], ["email", "Por e-mail"], ["notificacao", "Por notificação no celular"]].forEach(function (o) {
-      var op = el("option", { value: o[0], texto: o[1] }); if (o[0] === pref) op.selected = true; sel.appendChild(op);
-    });
-    sel.addEventListener("change", function () {
-      Dados.estado.preferencia[u.id] = sel.value; Dados.salvar();
-      nota.textContent = sel.value === "nenhum" ? "Combinado, você não vai receber." : "Preferência salva.";
-    });
-    var nota = el("p", { classe: "area-nota", role: "status" });
-    cm.appendChild(el("label", { classe: "area-rotulo", for: "canal", texto: "Como você quer receber" }));
-    cm.appendChild(sel); cm.appendChild(nota);
+    montarPerfil(sessao);
+    Conta.atualizarPapel().then(function (mudou) { if (mudou) location.reload(); });
 
-    /* aniversário de conversão no mês */
-    var mes = new Date().getMonth(), hoje = new Date().getFullYear();
-    var quem = Dados.estado.usuarios.filter(function (x) {
-      if (!x.conv || x.status !== "ativo") return false;
-      var mesmaCelula = x.celula && x.celula === u.celula;
-      if (!(mesmaCelula || x.id === u.id || u.papel !== "membro")) return false;
-      var d = new Date(x.conv + "T12:00:00");
-      return d.getMonth() === mes && d.getFullYear() < hoje;
-    });
-    var ca = cartao("Aniversário de conversão em " + MESES[mes]);
-    if (!quem.length) ca.appendChild(el("p", { texto: "Ninguém da sua célula faz aniversário de conversão neste mês." }));
-    else {
-      var ul = el("ul", { classe: "area-lista" });
-      quem.forEach(function (x) {
-        var d = new Date(x.conv + "T12:00:00");
-        ul.appendChild(el("li", null, el("b", { texto: x.nome }), el("span", { texto: " — " + anosDesde(x.conv) + (anosDesde(x.conv) === 1 ? " ano" : " anos") + " com Jesus, dia " + d.getDate() })));
+    // a aba Liderança é de líder de ministério, líder de célula, pastor e administrador
+    if ((!sessao.papel || sessao.papel === "membro") && !sessao.lideraCelula) {
+      document.querySelector('.painel__abas a[data-aba="lider"]').remove();
+      porId("aba-lider").remove();
+    }
+
+    var links = document.querySelectorAll(".painel__abas a"), abas = document.querySelectorAll(".aba");
+    function mostrar() {
+      var qual = location.hash.slice(1);
+      if (!porId("aba-" + qual)) qual = "inicio";
+      Array.prototype.forEach.call(abas, function (a) { a.hidden = a.id !== "aba-" + qual; });
+      Array.prototype.forEach.call(links, function (l) {
+        if (l.getAttribute("data-aba") === qual) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current");
       });
-      ca.appendChild(ul);
     }
+    window.addEventListener("hashchange", function () { mostrar(); window.scrollTo(0, 0); });
+    mostrar();
+  }
 
-    var cp = cartao("Próximos encontros", "Os horários dos cultos são os da igreja. A agenda completa está em Agenda.");
-    var ul2 = el("ul", { classe: "area-lista" });
-    proximosEncontros(4).forEach(function (p) {
-      ul2.appendChild(el("li", null, el("b", { texto: DIAS[p.quando.getDay()] + ", " + p.quando.getDate() + " de " + MESES[p.quando.getMonth()] + " às " + p.hora }), el("span", { texto: " — " + p.nome })));
+  /* ----- Perfil: foto, dados e sair ----- */
+  // recorta um quadrado e encolhe: a foto guardada fica com poucos KB
+  function prepararFoto(arquivo) {
+    return new Promise(function (certo, errado) {
+      var img = new Image(), url = URL.createObjectURL(arquivo);
+      img.onload = function () {
+        var lado = Math.min(img.naturalWidth, img.naturalHeight), tela = document.createElement("canvas");
+        tela.width = tela.height = 256;
+        var c = tela.getContext("2d");
+        c.fillStyle = "#FFF"; c.fillRect(0, 0, 256, 256);
+        // em foto de pé, o rosto costuma estar acima do meio
+        c.drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 3, lado, lado, 0, 0, 256, 256);
+        URL.revokeObjectURL(url);
+        certo(tela.toDataURL("image/jpeg", .82));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); errado(); };
+      img.src = url;
     });
-    var cel = u.celula ? Dados.celula(u.celula) : null;
-    if (cel && u.status === "ativo") ul2.appendChild(el("li", null, el("b", { texto: cel.dia }), el("span", { texto: " — " + cel.nome })));
-    cp.appendChild(ul2);
-    cp.appendChild(el("a", { classe: "acao acao--sol", href: "agenda.html", texto: "Abrir a agenda" }));
-  };
+  }
 
-  /* ----- Minha célula ----- */
-  telas.celula = function () {
-    raiz.appendChild(el("h1", { classe: "area-titulo", texto: "Minha célula" }));
-    var cel = u.celula ? Dados.celula(u.celula) : null;
-    if (!cel) { cartao("Sem célula", "Peça ao seu líder para te acrescentar a uma célula."); return; }
-    var lider = Dados.usuario(cel.lider);
-    var c = cartao(cel.nome, "Reunião: " + cel.dia + ". Líder: " + (lider ? lider.nome : "a definir") + ".");
-    if (u.status === "pendente") { c.appendChild(el("p", { texto: "Você ainda está aguardando o líder te acrescentar." })); return; }
-    var ul = el("ul", { classe: "area-lista" });
-    Dados.estado.usuarios.filter(function (x) { return x.celula === cel.id && x.status === "ativo"; }).forEach(function (x) {
-      ul.appendChild(el("li", null, el("b", { texto: x.nome }), el("span", { texto: x.id === cel.lider ? " — líder" : "" })));
+  // item do menu do perfil: ícone de linha e nome
+  function itemPerfil(desenho, texto, classe) {
+    var b = no("button", "perfil__item" + (classe ? " " + classe : ""));
+    b.type = "button";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + desenho + '</svg>';
+    b.appendChild(no("span", "", texto));
+    return b;
+  }
+
+  function blocoMinisterios(lista) {
+    var nomes = (lista || []).filter(function (m) { return Conta.MINISTERIOS.hasOwnProperty(m); });
+    if (!nomes.length) return null;
+    var caixa = no("div", "perfil__ministerios");
+    caixa.appendChild(no("span", "painel__email", nomes.length > 1 ? "Meus ministérios" : "Meu ministério"));
+    nomes.forEach(function (m) {
+      var a = no("a", "", Conta.MINISTERIOS[m]);
+      a.href = "ministerios/" + m + ".html";
+      caixa.appendChild(a);
     });
-    c.appendChild(el("h3", { texto: "Quem está na célula" }));
-    c.appendChild(ul);
-  };
+    return caixa;
+  }
 
-  /* ----- Pastor ----- */
-  var salaAberta = null;
-  telas.pastor = function () {
-    if (salaAberta) { return desenharChat(salaAberta); }
-    raiz.appendChild(el("h1", { classe: "area-titulo", texto: "Conversa com o pastor" }));
-    raiz.appendChild(el("p", { classe: "area-intro", texto: "A conversa é dividida em seções. Para entrar, você conta o motivo; o pedido vai para o seu líder, que aprova." }));
-    var grade = el("div", { classe: "area-grade" });
-    Dados.estado.salas.filter(function (s) { return s.id !== "voluntarios"; }).forEach(function (s) {
-      var c = el("section", { classe: "area-cartao" }, el("h2", { texto: s.nome }), el("p", { classe: "area-cartao__sub", texto: s.descr }));
-      var ped = pedidoSala(u, s.id);
-      if (acessoSala(u, s.id)) {
-        c.appendChild(el("button", { type: "button", classe: "acao acao--sol", onclick: function () { salaAberta = s.id; redesenhar(); }, texto: "Abrir conversa" }));
-      } else if (ped && ped.status === "pendente") {
-        c.appendChild(el("p", { classe: "area-estado", texto: "Pedido enviado. Aguardando o líder." }));
-      } else {
-        if (ped && ped.status === "recusado") c.appendChild(el("p", { classe: "area-estado area-estado--erro", texto: "O pedido anterior não foi aprovado. Você pode tentar de novo." }));
-        var id = "motivo-" + s.id;
-        var ta = el("textarea", { id: id, rows: "3", maxlength: "300", placeholder: "Por que você quer participar?" });
-        var msg = el("p", { classe: "area-nota", role: "status" });
-        c.appendChild(el("label", { classe: "area-rotulo", for: id, texto: "Motivo do pedido" }));
-        c.appendChild(ta);
-        c.appendChild(el("button", {
-          type: "button", classe: "acao acao--sol", onclick: function () {
-            if (ta.value.trim().length < 10) { msg.textContent = "Explique o motivo com pelo menos uma frase."; return; }
-            Dados.estado.pedidos.push({ id: Dados.novoId("r"), usuario: u.id, sala: s.id, motivo: ta.value.trim(), status: "pendente" });
-            Dados.salvar(); redesenhar();
-          }, texto: "Pedir para entrar"
-        }));
-        c.appendChild(msg);
-      }
-      grade.appendChild(c);
-    });
-    raiz.appendChild(grade);
-  };
+  function montarPerfil(sessao) {
+    var botao = porId("abre-perfil"), menu = porId("perfil");
+    var escolher = no("input"), rosto = no("span", "perfil__rosto"), estado = no("p", "painel__estado");
+    var trocar = itemPerfil('<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/>', "Adicionar foto");
+    var tirar = itemPerfil('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', "Remover foto");
+    var sair = itemPerfil('<path d="M14 5H6v14h8M11 12h9M17 8.5l3.5 3.5-3.5 3.5"/>', "Sair da conta", "perfil__item--sair");
+    escolher.type = "file"; escolher.accept = "image/*"; escolher.hidden = true;
+    estado.setAttribute("role", "status");
+    rosto.setAttribute("aria-hidden", "true");
+    var cargo = { lider: "Líder de ministério", pastor: "Pastor", admin: "Administrador" }[sessao.papel];
+    if (sessao.lideraCelula) cargo = !cargo ? "Líder de célula" : cargo + (sessao.papel === "lider" ? " e de célula" : " e líder de célula");
+    cargo = cargo || "Membro";
 
-  function desenharChat(salaId) {
-    var sala = Dados.estado.salas.filter(function (s) { return s.id === salaId; })[0];
-    var voltar = el("button", { type: "button", classe: "area-link", onclick: function () { salaAberta = null; redesenhar(); }, texto: "‹ Voltar" });
-    raiz.appendChild(voltar);
-    raiz.appendChild(el("h1", { classe: "area-titulo", texto: sala.nome }));
-    var caixa = el("div", { classe: "chat", role: "log", "aria-live": "polite", tabindex: "0", "aria-label": "Mensagens" });
+    var quem = no("div", "perfil__quem"), acoes = no("div", "perfil__acoes");
+    [rosto, no("b", "", sessao.nome), no("span", "painel__email", sessao.email), no("span", "perfil__cargo", cargo), blocoMinisterios(sessao.ministerios)]
+      .forEach(function (n) { if (n) quem.appendChild(n); });
+    if (sessao.papel === "admin") {
+      var painel = itemPerfil('<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/>', "Administração");
+      painel.addEventListener("click", function () { location.href = "admin.html"; });
+      acoes.appendChild(painel);
+    }
+    [trocar, tirar].forEach(function (n) { acoes.appendChild(n); });
+    [quem, acoes, estado, sair, escolher].forEach(function (n) { menu.appendChild(n); });
+
     function pintar() {
-      limpar(caixa);
-      var ms = Dados.estado.msgs.filter(function (m) { return m.sala === salaId; });
-      if (!ms.length) caixa.appendChild(el("p", { classe: "area-nota", texto: "Ainda não há mensagens. Escreva a primeira." }));
-      ms.forEach(function (m) {
-        var autor = Dados.usuario(m.autor);
-        caixa.appendChild(el("div", { classe: "chat__msg" + (m.autor === u.id ? " chat__msg--minha" : "") },
-          el("b", { texto: autor ? autor.nome : "Alguém" }),
-          el("p", { texto: m.texto }),
-          el("small", { texto: hora(m.quando) })));
+      var foto = Conta.foto(sessao.id), p = String(sessao.nome || "").trim().split(/\s+/);
+      var iniciais = (p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase();
+      [botao, rosto].forEach(function (alvo) {
+        alvo.textContent = "";
+        if (foto) { var img = no("img"); img.src = foto; img.alt = ""; alvo.appendChild(img); }
+        else alvo.textContent = iniciais;
       });
-      caixa.scrollTop = caixa.scrollHeight;
+      botao.setAttribute("aria-label", "Meu perfil");
+      trocar.querySelector("span").textContent = foto ? "Trocar foto" : "Adicionar foto";
+      tirar.hidden = !foto;
     }
-    raiz.appendChild(caixa); pintar();
-    var f = el("form", { classe: "chat__form" });
-    var campo = el("input", { type: "text", maxlength: "500", "aria-label": "Sua mensagem", placeholder: "Escreva sua mensagem" });
-    f.appendChild(campo);
-    f.appendChild(el("button", { type: "submit", classe: "acao acao--sol", texto: "Enviar" }));
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var t = campo.value.trim(); if (!t) return;
-      Dados.estado.msgs.push({ sala: salaId, autor: u.id, texto: t, quando: Date.now() });
-      Dados.salvar(); campo.value = ""; pintar(); campo.focus();
-    });
-    raiz.appendChild(f);
-    raiz.appendChild(el("p", { classe: "area-nota", texto: "As mensagens ficam só neste aparelho. Para ver o outro lado, saia e entre como outro perfil." }));
-  }
-
-  /* ----- Voluntários ----- */
-  telas.voluntarios = function () {
-    raiz.appendChild(el("h1", { classe: "area-titulo", texto: "Voluntários" }));
-    var ehVol = u.voluntario.length > 0 || u.papel !== "membro";
-    if (!ehVol) {
-      var c0 = cartao("Quer servir?", "Escolha onde você pode ajudar. O líder confirma com você depois.");
-      var s = el("select", { "aria-label": "Ministério" });
-      ["Louvor", "Recepção", "Mídia", "Lumi (crianças)", "Ação social"].forEach(function (m) { s.appendChild(el("option", { value: m, texto: m })); });
-      c0.appendChild(s);
-      c0.appendChild(el("button", { type: "button", classe: "acao acao--sol", onclick: function () { u.voluntario.push(s.value); Dados.salvar(); redesenhar(); }, texto: "Quero ser voluntário" }));
-      return;
+    var sumindo;
+    function aberto() { return botao.getAttribute("aria-expanded") === "true"; }
+    function abrir(sim) {
+      clearTimeout(sumindo);
+      botao.setAttribute("aria-expanded", sim ? "true" : "false");
+      menu.classList.toggle("fechando", !sim);
+      if (sim) menu.hidden = false;
+      // só some depois da animação de saída
+      else sumindo = setTimeout(function () { menu.hidden = true; }, 180);
     }
-    var c = cartao("Escalas da semana", "Confirme sua presença nos dias em que você estiver escalado.");
-    var ul = el("ul", { classe: "area-lista area-lista--escala" });
-    var tem = false;
-    Dados.estado.escalas.forEach(function (e) {
-      var minha = e.pessoas.indexOf(u.id) > -1;
-      if (!minha && u.papel === "membro") return;
-      tem = true;
-      var conf = e.confirmou.indexOf(u.id) > -1;
-      var quem = e.pessoas.map(function (id) { var x = Dados.usuario(id); return x ? primeiroNome(x.nome) : ""; }).join(", ");
-      var li = el("li", null,
-        el("b", { texto: e.ministerio + " · " + e.funcao }),
-        el("span", { texto: " — " + DIAS[e.dia] + ", " + e.hora + ". Escalados: " + quem + "." }));
-      if (minha) li.appendChild(el("button", {
-        type: "button", classe: "acao" + (conf ? "" : " acao--sol"), "aria-pressed": conf ? "true" : "false",
-        onclick: function () {
-          if (conf) e.confirmou = e.confirmou.filter(function (i) { return i !== u.id; }); else e.confirmou.push(u.id);
-          Dados.salvar(); redesenhar();
-        }, texto: conf ? "Presença confirmada (desfazer)" : "Confirmar presença"
-      }));
-      ul.appendChild(li);
+    botao.addEventListener("click", function () { abrir(!aberto()); });
+    document.addEventListener("pointerdown", function (e) {
+      if (aberto() && !menu.contains(e.target) && !botao.contains(e.target)) abrir(false);
     });
-    if (!tem) ul.appendChild(el("li", { texto: "Você não está em nenhuma escala por enquanto." }));
-    c.appendChild(ul);
-    c.appendChild(el("button", { type: "button", classe: "acao", onclick: function () { salaAberta = "voluntarios"; location.hash = "#pastor"; redesenhar(); }, texto: "Conversar com o líder" }));
-  };
-
-  /* ----- Líder / Gestão ----- */
-  telas.lider = function () {
-    raiz.appendChild(el("h1", { classe: "area-titulo", texto: u.papel === "pastor" ? "Gestão" : "Painel do líder" }));
-    var minhas = Dados.estado.celulas.filter(function (c) { return u.papel === "pastor" || c.lider === u.id; }).map(function (c) { return c.id; });
-
-    /* quem pediu entrada na célula */
-    var pend = Dados.estado.usuarios.filter(function (x) { return x.status === "pendente" && minhas.indexOf(x.celula) > -1; });
-    var c1 = cartao("Pedidos para entrar na célula");
-    if (!pend.length) c1.appendChild(el("p", { texto: "Nenhum pedido no momento." }));
-    pend.forEach(function (x) {
-      var cel = Dados.celula(x.celula);
-      c1.appendChild(el("div", { classe: "area-linha" },
-        el("span", null, el("b", { texto: x.nome }), " quer entrar na " + (cel ? cel.nome : "célula") + " (" + x.tempo + ")."),
-        el("button", { type: "button", classe: "acao acao--sol", onclick: function () { x.status = "ativo"; Dados.salvar(); redesenhar(); }, texto: "Acrescentar" }),
-        el("button", { type: "button", classe: "acao", onclick: function () { x.celula = null; x.status = "ativo"; Dados.salvar(); redesenhar(); }, texto: "Recusar" })));
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && aberto()) { abrir(false); botao.focus(); }
     });
-
-    /* pedidos de acesso ao pastor */
-    var ped = Dados.estado.pedidos.filter(function (p) {
-      var x = Dados.usuario(p.usuario);
-      return p.status === "pendente" && x && (u.papel === "pastor" || minhas.indexOf(x.celula) > -1);
+    trocar.addEventListener("click", function () { escolher.click(); });
+    tirar.addEventListener("click", function () { Conta.guardarFoto(sessao.id, null); estado.textContent = ""; pintar(); trocar.focus(); });
+    escolher.addEventListener("change", function () {
+      var arquivo = escolher.files[0];
+      escolher.value = "";   // deixa escolher a mesma foto de novo
+      if (!arquivo) return;
+      estado.textContent = "";
+      prepararFoto(arquivo).then(function (imagem) {
+        if (!Conta.guardarFoto(sessao.id, imagem)) estado.textContent = "Seu navegador não deixou guardar a foto.";
+        pintar();
+      }, function () { estado.textContent = "Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG."; });
     });
-    var c2 = cartao("Pedidos para conversar com o pastor", "Leia o motivo e decida.");
-    if (!ped.length) c2.appendChild(el("p", { texto: "Nenhum pedido no momento." }));
-    ped.forEach(function (p) {
-      var x = Dados.usuario(p.usuario), s = Dados.estado.salas.filter(function (z) { return z.id === p.sala; })[0];
-      c2.appendChild(el("div", { classe: "area-linha" },
-        el("span", null, el("b", { texto: x.nome }), " → " + s.nome + ": “" + p.motivo + "”"),
-        el("button", { type: "button", classe: "acao acao--sol", onclick: function () { p.status = "aprovado"; Dados.salvar(); redesenhar(); }, texto: "Aprovar" }),
-        el("button", { type: "button", classe: "acao", onclick: function () { p.status = "recusado"; Dados.salvar(); redesenhar(); }, texto: "Recusar" })));
-    });
-
-    /* cadastrar membro */
-    var c3 = cartao("Cadastrar membro na célula", "Preencha os dados de quem você está acrescentando.");
-    c3.appendChild(formularioCadastro(minhas));
-  };
-
-  function formularioCadastro(minhas) {
-    var f = el("form", { classe: "forma", novalidate: "novalidate" });
-    var recado = el("p", { classe: "recado", role: "status" });
-    f.appendChild(recado);
-    function campo(rotulo, nome, tipo, extra) {
-      var id = "cad-" + nome;
-      var inp = el("input", Object.assign({ type: tipo || "text", id: id, name: nome }, extra || {}));
-      f.appendChild(el("div", { classe: "campo" }, el("label", { for: id, texto: rotulo }), inp));
-      return inp;
-    }
-    campo("Nome completo", "nome", "text", { autocomplete: "off" });
-    campo("Idade", "idade", "number", { min: "0", max: "120" });
-    campo("Onde mora (bairro)", "bairro");
-    campo("Data da conversão (se souber)", "conv", "date");
-    var selId = "cad-celula";
-    var sel = el("select", { id: selId, name: "celula" });
-    Dados.estado.celulas.filter(function (c) { return minhas.indexOf(c.id) > -1; }).forEach(function (c) { sel.appendChild(el("option", { value: c.id, texto: c.nome })); });
-    f.appendChild(el("div", { classe: "campo" }, el("label", { for: selId, texto: "Célula" }), sel));
-
-    var cpf = campo("CPF", "cpf", "text", { inputmode: "numeric", maxlength: "14", autocomplete: "off", placeholder: "000.000.000-00" });
-    var rg = campo("RG", "rg", "text", { maxlength: "14", autocomplete: "off" });
-    f.appendChild(el("div", { classe: "area-lgpd" },
-      el("b", { texto: "Aviso de privacidade (LGPD)" }),
-      el("p", { texto: "O CPF e o RG servem só para o cadastro de membros da igreja. Quem acessa: o líder da célula e a liderança pastoral. O membro pode pedir para ver, corrigir ou apagar os próprios dados a qualquer momento." }),
-      el("p", { classe: "area-aviso-demo", texto: "Por enquanto, só os dois últimos dígitos ficam guardados, mascarados, e apenas neste aparelho." })));
-    f.appendChild(el("div", { classe: "campo campo--marcar" }, el("label", null, el("input", { type: "checkbox", name: "consentimento" }), " A pessoa cadastrada concordou com o uso dos dados.")));
-    f.appendChild(el("button", { type: "submit", classe: "acao acao--sol", texto: "Cadastrar" }));
-
-    function mascara(v, n) { return v.length > n ? "•".repeat(v.length - n) + v.slice(-n) : v; }
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var nome = f.elements.nome.value.trim(), d = soDigitos(cpf.value), erro = null;
-      if (nome.length < 3) erro = "Escreva o nome completo.";
-      else if (!f.elements.idade.value || +f.elements.idade.value < 0) erro = "Escreva a idade.";
-      else if (!f.elements.bairro.value.trim()) erro = "Escreva o bairro.";
-      else if (d.length !== 11) erro = "O CPF precisa ter 11 números.";
-      else if (soDigitos(rg.value).length < 5) erro = "Confira o RG.";
-      else if (!f.elements.consentimento.checked) erro = "Confirme o consentimento da pessoa.";
-      if (erro) { recado.textContent = erro; recado.className = "recado is-visivel recado--erro"; return; }
-      Dados.estado.usuarios.push({
-        id: Dados.novoId("u"), nome: nome, email: "", papel: "membro", celula: f.elements.celula.value,
-        conv: f.elements.conv.value || null, tempo: "", idade: +f.elements.idade.value, bairro: f.elements.bairro.value.trim(),
-        cpf: mascara(d, 2), rg: mascara(soDigitos(rg.value), 2), status: "ativo", voluntario: []
-      });
-      Dados.salvar();
-      redesenhar();
-      aviso(nome + " foi cadastrado na célula.", "ok");
-    });
-    return f;
+    sair.addEventListener("click", function () { Conta.sair(); location.href = "entrar.html"; });
+    pintar();
   }
 
   /* ------------------------------------------------------------------ */

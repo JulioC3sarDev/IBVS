@@ -3,20 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Assista &mdash; IBVS, Igreja Batista Vale do Senhor</title>
-<meta name="description" content="Mensagens, conferências e cultos da Igreja Batista Vale do Senhor, direto do canal da igreja no YouTube.">
-<link rel="icon" href="assets/img/favicon.png">
+<title>Ação social · IBVS</title>
+<meta property="og:title" content="Ação social · IBVS">
+<meta property="og:description" content="Ação social, ministério no bairro da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. O cuidado da igreja com o bairro.">
+<!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
+<meta property="og:image" content="../../assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Ação social, ministério no bairro da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. O cuidado da igreja com o bairro.">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/ministerios.css">
 </head>
-<body>
+<body class="tema-social">
 
 <a class="pula-para" href="#conteudo">Ir direto para o conteúdo</a>
 
@@ -25,14 +34,15 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="index.html">
+    <a class="selo" href="../../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
+    <a class="topo__voltar" href="../ministerios.html"><i class="voltar__seta" aria-hidden="true"></i>Ministérios</a>
 
     <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">
       <span class="so-leitor">Abrir o menu</span>
@@ -41,18 +51,18 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
-          <li><a href="ministerios.html">Ministérios</a></li>
-          <li><a href="agenda.html">Agenda</a></li>
-          <li><a href="assista.html">Assista</a></li>
-          <li><a href="oracao.html">Oração</a></li>
-          <li><a href="contribua.html">Contribua</a></li>
-          <li><a href="contato.html">Contato</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
+          <li><a href="../../index.html">Início</a></li>
+          <li><a href="../ministerios.html">Ministérios</a></li>
+          <li><a href="../agenda.html">Agenda</a></li>
+          <li><a href="../assista.html">Assista</a></li>
+          <li><a href="../oracao.html">Oração</a></li>
+          <li><a href="../contribua.html">Contribua</a></li>
+          <li><a href="../contato.html">Contato</a></li>
+          <li><a href="../sobre.html">Sobre</a></li>
+          <li><a class="menu__cta" href="../entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -61,59 +71,87 @@
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite faixa--titulo">
+  <section class="faixa faixa--noite mhero ms-topo">
     <div class="interno">
-      <h1>Assista às mensagens</h1>
-      <p class="abertura-do-titulo">Cultos e conferências do canal da igreja no YouTube.</p>
-    </div>
-  </section>
-
-  <section class="faixa faixa--pedra">
-    <div class="interno">
-      <div class="filtros" role="group" aria-label="Filtrar por assunto" hidden></div>
-      <div class="videos videos--todos" data-todos>
-        <article class="video">
-          <button class="video__tocar" type="button" data-yt="sXcTBNleJFc" data-titulo="De ruínas à restauração" aria-label="Assistir: De ruínas à restauração">
-            <img src="https://i.ytimg.com/vi/sXcTBNleJFc/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>De ruínas à restauração</h3>
-          <p>Noite de Edificação com a missionária Edméia Williams.</p>
-        </article>
-        <article class="video">
-          <button class="video__tocar" type="button" data-yt="p0MnLr0j-Fw" data-titulo="Conferência Uma Coisa Nova 2024" aria-label="Assistir: Conferência Uma Coisa Nova 2024">
-            <img src="https://i.ytimg.com/vi/p0MnLr0j-Fw/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>Conferência Uma Coisa Nova 2024</h3>
-          <p>Culto da tarde com o Bispo Paulo Ortêncio Filho.</p>
-        </article>
-        <article class="video">
-          <button class="video__tocar" type="button" data-yt="nMLjfGqogL0" data-titulo="Conferência Sobre Toda Carne 2023" aria-label="Assistir: Conferência Sobre Toda Carne 2023">
-            <img src="https://i.ytimg.com/vi/nMLjfGqogL0/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>Conferência Sobre Toda Carne 2023</h3>
-          <p>Mensagem de Gustavo Zanotta.</p>
-        </article>
-      </div>
-      <div class="acoes acoes--centro"><button class="acao acao--linha" type="button" data-mais hidden>Ver mais mensagens</button></div>
-    </div>
-  </section>
-
-  <section class="faixa faixa--sol">
-    <div class="interno">
-      <h2>Tem muito mais no canal</h2>
-      <p>Todos os vídeos ficam no YouTube da igreja. Os reels e as fotos dos encontros ficam no Instagram.</p>
+      <h1 data-texto="acao-social.t1">Ação social</h1>
+      <p class="mhero__frase" data-texto="acao-social.t2">O cuidado da igreja com quem mora por perto, em Dois Unidos.</p>
       <div class="acoes">
-        <a class="acao acao--escura" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener">Abrir o canal no YouTube</a>
-        <a class="acao acao--linha" href="https://www.instagram.com/ibvsoficial/reels/" rel="noopener">Reels no Instagram</a>
+        <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Quero ajudar</a>
+        <a class="acao acao--linha" href="#precisa">Preciso de ajuda</a>
+      </div>
+      <figure class="ms-porta">
+        <blockquote>&ldquo;Em verdade lhes digo que tudo o que vocês fizeram a algum desses meus pequenos irmãos, a mim o fizeram.&rdquo;</blockquote>
+        <figcaption>Mateus 25:40</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra faixa--reta">
+    <div class="interno">
+      <h2 data-texto="acao-social.t3">Como ajudar</h2>
+      <ul class="m-cartas m-cartas--2">
+        <li><h3 data-texto="acao-social.t4">Com o seu tempo</h3><p data-texto="acao-social.t5">Entre no grupo da igreja e diga que quer servir na ação social.</p><a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Entrar no grupo</a></li>
+        <li><h3 data-texto="acao-social.t6">Com a sua oferta</h3><p data-texto="acao-social.t7">Veja o PIX e os dados da conta da igreja.</p><a class="acao acao--linha" href="../contribua.html">Como contribuir</a></li>
+      </ul>
+      <section class="m-fotos" aria-label="Ação social em ação" data-mostrar="acao-social.foto1 acao-social.foto2 acao-social.foto3" hidden>
+        <figure class="m-fotos__grande" data-mostrar="acao-social.foto1" hidden><img data-foto="acao-social.foto1" alt="Ação social em ação" loading="lazy" decoding="async"></figure>
+        <figure data-mostrar="acao-social.foto2" hidden><img data-foto="acao-social.foto2" alt="Ação social em ação" loading="lazy" decoding="async"></figure>
+        <figure data-mostrar="acao-social.foto3" hidden><img data-foto="acao-social.foto3" alt="Ação social em ação" loading="lazy" decoding="async"></figure>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra" id="precisa">
+    <div class="interno">
+      <!-- TROCAR: confirmar com a liderança como a igreja quer receber pedidos de ajuda, e quem coordena -->
+      <div class="m-participe">
+        <div class="m-participe__quando">
+          <h3>Precisa de ajuda?</h3>
+          <p class="grande" data-texto="acao-social.quando">Fale com a gente</p>
+          <p data-texto="acao-social.quando-obs">Para você ou para um vizinho: venha a um culto (domingo, 10h30 e 18h30; quarta, 19h30) ou procure a gente no grupo.</p>
+          <p data-mostrar="acao-social.lider" hidden><b>Liderança:</b> <span data-texto="acao-social.lider" data-rotulo="Líder"></span></p>
+        </div>
+        <div class="m-participe__acoes">
+          <a class="acao acao--sol" href="../entrar.html?servir=acao-social">Quero servir</a>
+          <a class="acao acao--linha" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Falar pelo grupo</a>
+          <a class="acao acao--linha" href="../oracao.html">Pedir oração</a>
+          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="faixa faixa--pedra ms-passos">
+    <div class="interno">
+      <h2 data-texto="acao-social.t8">Do jeito que cuidamos</h2>
+      <ul class="m-cartas m-cartas--3">
+        <li><h3 data-texto="acao-social.t9">Ouvir</h3><p data-texto="acao-social.t10">Conhecer o bairro e as necessidades de quem mora por perto.</p></li>
+        <li><h3 data-texto="acao-social.t11">Cuidar</h3><p data-texto="acao-social.t12">Levar o amor de Jesus em atitudes práticas, a quem está perto.</p></li>
+        <li><h3 data-texto="acao-social.t13">Acompanhar</h3><p data-texto="acao-social.t14">Caminhar com quem precisa, sem pressa e com carinho.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa m-outros" aria-labelledby="outros-titulo">
+    <div class="interno">
+      <h2 id="outros-titulo">Conheça os outros ministérios</h2>
+      <ul class="m-outros__lista">
+        <li><a href="imersao.html"><small>Adolescentes e jovens</small><b>Imersão</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="arca.html"><small>Homens</small><b>Arca</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="lumi.html"><small>Crianças</small><b>Lumi</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="mulheres.html"><small>Mulheres</small><b>Valiosas</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+        <li><a href="louvor.html"><small>Música</small><b>Louvor</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
+      </ul>
+      <a class="acao acao--linha" href="../ministerios.html">Ver todos os ministérios</a>
+    </div>
+  </section>
+
 </main>
 
 
-<script src="assets/js/main.js"></script>
+<script src="../../assets/js/banco.js"></script>
+<script src="../../assets/js/conteudo.js"></script>
+<script src="../../assets/js/main.js"></script>
 </body>
 </html>

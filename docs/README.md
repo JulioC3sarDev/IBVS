@@ -38,12 +38,14 @@ fontes do sistema e o site continua legível.
 ```
 IBVS/
 ├── index.html          Abertura, próximo encontro, semana, primeira visita, eventos
-├── sobre.html          História, missão, no que cremos, liderança
-├── ministerios.html    Lista dos ministérios com dia, horário e responsável
-├── agenda.html         Programação semanal + eventos
-├── oracao.html         Formulário de pedido de oração
-├── contribua.html      PIX e dados bancários
-├── contato.html        Endereço, contatos, formulário e mapa
+├── paginas/            As outras páginas:
+│   ├── sobre.html          História, missão, no que cremos, liderança
+│   ├── ministerios.html    Lista dos ministérios com dia, horário e responsável
+│   ├── ministerios/        Uma página por ministério
+│   ├── agenda.html         Programação semanal + eventos
+│   ├── oracao.html         Formulário de pedido de oração
+│   ├── contribua.html      PIX e dados bancários
+│   └── contato.html        Endereço, contatos, formulário e mapa
 ├── 404.html / robots.txt
 ├── CONTEUDO.md         Checklist do que ainda falta preencher
 ├── CLAUDE.md           Contexto para o Claude Code
@@ -85,8 +87,7 @@ A versão antiga em vídeo foi removida.
 
 ## Pendências técnicas
 
-- **Formulários** validam e mostram aviso na tela, mas não enviam nada ainda.
-  Caminhos: link `wa.me` do WhatsApp, Formspree, Google Forms ou um back-end.
+- **Formulários** de oração e contato vão para Administração > Mensagens (tabela `mensagens`).
 - **Mapa** em `contato.html` já mostra a localização da igreja, com os botões
   "Traçar rota" e "Abrir no Google Maps".
 - **Hospedagem:** por ser estático, roda de graça no GitHub Pages, Netlify ou
@@ -101,4 +102,4 @@ nenhuma rolagem horizontal no celular.
 
 ## Ministérios
 
-Cada ministério tem a sua página em `ministerios/` (Imersão, Arca, Lumi, Mulheres, Louvor, Ação social) com cores e arte próprias. Para editar dia, horário e líder, procure `TROCAR` dentro da página dele e no cartão em `ministerios.html`.
+Cada ministério tem a sua página em `paginas/ministerios/` (Imersão, Arca, Lumi, Mulheres, Louvor, Ação social) com cores e arte próprias. Para editar dia, horário e líder, procure `TROCAR` dentro da página dele e no cartão em `ministerios.html`.

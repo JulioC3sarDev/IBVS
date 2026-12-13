@@ -3,21 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Louvor &mdash; IBVS, Igreja Batista Vale do Senhor</title>
-<meta name="description" content="Louvor, ministério de música da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Músicos e cantores que conduzem os cultos.">
+<title>Administração · IBVS</title>
+<meta name="description" content="Administração do site da IBVS.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/ministerios.css">
+<link rel="stylesheet" href="../assets/css/area.css">
 </head>
-<body class="tema-louvor">
+<body data-pagina="admin">
 
 <a class="pula-para" href="#conteudo">Ir direto para o conteúdo</a>
 
@@ -31,7 +34,7 @@
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
 
@@ -43,17 +46,17 @@
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
           <li><a href="../index.html">Início</a></li>
-          <li><a href="../ministerios.html">Ministérios</a></li>
-          <li><a href="../agenda.html">Agenda</a></li>
-          <li><a href="../assista.html">Assista</a></li>
-          <li><a href="../oracao.html">Oração</a></li>
-          <li><a href="../contribua.html">Contribua</a></li>
-          <li><a href="../contato.html">Contato</a></li>
-          <li><a href="../sobre.html">Sobre</a></li>
-          <li><a class="menu__cta" href="../entrar.html">Entrar</a></li>
+          <li><a href="ministerios.html">Ministérios</a></li>
+          <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="assista.html">Assista</a></li>
+          <li><a href="oracao.html">Oração</a></li>
+          <li><a href="contribua.html">Contribua</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -62,79 +65,124 @@
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite mhero">
-    <div class="mhero__arte arte-louvor" aria-hidden="true"><div class="barras"><i style="--h:0.65;--v:2.0s;--a:-0.9s"></i><i style="--h:0.35;--v:1.6s;--a:-1.2s"></i><i style="--h:0.35;--v:2.4s;--a:-1.2s"></i><i style="--h:0.35;--v:2.0s;--a:-0s"></i><i style="--h:0.35;--v:2.8s;--a:-0.9s"></i><i style="--h:0.35;--v:2.0s;--a:-0s"></i><i style="--h:0.95;--v:2.8s;--a:-0s"></i><i style="--h:0.95;--v:1.6s;--a:-0.3s"></i><i style="--h:0.95;--v:1.6s;--a:-1.2s"></i><i style="--h:0.95;--v:2.8s;--a:-0s"></i><i style="--h:0.5;--v:1.6s;--a:-1.2s"></i><i style="--h:0.5;--v:2.4s;--a:-0.9s"></i><i style="--h:0.5;--v:1.6s;--a:-1.2s"></i><i style="--h:0.65;--v:2.0s;--a:-0s"></i><i style="--h:0.95;--v:2.0s;--a:-0.6s"></i><i style="--h:0.35;--v:1.6s;--a:-1.2s"></i><i style="--h:0.35;--v:2.0s;--a:-0.9s"></i><i style="--h:0.95;--v:2.8s;--a:-0.6s"></i><i style="--h:0.8;--v:2.8s;--a:-0.6s"></i><i style="--h:0.65;--v:2.0s;--a:-0.3s"></i><i style="--h:0.5;--v:1.6s;--a:-1.2s"></i><i style="--h:0.65;--v:2.8s;--a:-0.6s"></i><i style="--h:0.8;--v:2.4s;--a:-1.2s"></i><i style="--h:0.35;--v:1.6s;--a:-1.2s"></i><i style="--h:0.8;--v:2.0s;--a:-0.6s"></i><i style="--h:0.5;--v:2.8s;--a:-0.9s"></i></div></div>
+  <section class="faixa faixa--noite faixa--titulo capa admin">
     <div class="interno">
-      <a class="voltar" href="../ministerios.html"><i class="voltar__seta" aria-hidden="true"></i>Todos os ministérios</a>
-      <p class="mhero__tipo">Ministério de música</p>
-      <h1 aria-label="Louvor"><span aria-hidden="true"><span class="l" style="--n:0">L</span><span class="l" style="--n:1">o</span><span class="l" style="--n:2">u</span><span class="l" style="--n:3">v</span><span class="l" style="--n:4">o</span><span class="l" style="--n:5">r</span></span></h1>
-      <p class="mhero__frase">Músicos e cantores que conduzem os cultos.</p>
-      <div class="acoes">
-        <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Quero participar</a>
-        
-      </div>
-    </div>
-    <div class="onda" aria-hidden="true"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60C150 0 350 120 600 60S1050 120 1200 60S1650 120 1800 60S2250 120 2400 60V120H0Z"/></svg></div>
-  </section>
-
-  <section class="faixa faixa--pedra faixa--reta">
-    <div class="interno">
-      <h2>O que é</h2>
-      <p class="abertura-claro">A equipe de músicos e cantores que conduz a igreja em adoração nos cultos.</p>
-      <ul class="m-pilares"><li><b>Cantar</b><span>A igreja inteira canta, e o Louvor conduz. Cada música aponta para Jesus.</span></li><li><b>Tocar</b><span>Instrumentos a serviço da adoração, e não da exibição.</span></li><li><b>Servir</b><span>Quem participa está a serviço de Deus e da igreja, no culto de cada semana.</span></li></ul>
-
-      <!-- TROCAR: fotos reais de Louvor (a igreja ainda vai mandar). Para ligar: tirar este comentário,
-           salvar as fotos em assets/img/artes/ (louvor-1.jpg, louvor-2.jpg, louvor-3.jpg; ~1200px, JPEG leve) e
-           escrever o alt de cada uma descrevendo a cena. Só fotos que a igreja autorizou; crianças e adolescentes só com ok dos responsáveis.
-      <section class="m-fotos" aria-label="Louvor em ação">
-        <figure class="m-fotos__grande"><img src="../assets/img/artes/louvor-1.jpg" alt="DESCREVER A CENA" width="1200" height="900" loading="lazy" decoding="async"></figure>
-        <figure><img src="../assets/img/artes/louvor-2.jpg" alt="DESCREVER A CENA" width="800" height="600" loading="lazy" decoding="async"></figure>
-        <figure><img src="../assets/img/artes/louvor-3.jpg" alt="DESCREVER A CENA" width="800" height="600" loading="lazy" decoding="async"></figure>
-      </section>
-      -->
-
-      <!-- TROCAR: dia, horário e nome do líder deste ministério, quando a igreja passar -->
-      <div class="m-participe">
-        <div class="m-participe__quando">
-          <h3>Como participar</h3>
-          <p class="grande">Domingo, 10h30 e 18h30</p>
-          <p>Nos cultos você conhece a equipe. Tem culto também na quarta, às 19h30.</p>
-        </div>
-        <div class="m-participe__acoes">
-          <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener">Entrar no grupo</a>
-          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener">Como chegar</a>
+      <p class="admin__voltar"><a class="voltar" href="membro.html"><span class="voltar__seta" aria-hidden="true">&#8592;</span> Minha área</a></p>
+      <div class="painel__topo">
+        <div>
+          <h1>Administração</h1>
+          <p class="painel__data" id="resumo" role="status">Carregando…</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="faixa faixa--noite m-versiculo">
+  <section class="faixa faixa--pedra painel admin">
     <div class="interno">
-      <i class="icone icone--cruz" aria-hidden="true"></i>
-      <blockquote>
-        <p>&ldquo;Todo ser que respira louve ao Senhor!&rdquo;</p>
-        <cite>Salmos 150:6</cite>
-      </blockquote>
-    </div>
-  </section>
 
-  <section class="faixa m-outros" aria-labelledby="outros-titulo">
-    <div class="interno">
-      <h2 id="outros-titulo">Conheça os outros ministérios</h2>
-      <ul class="m-outros__lista">
-        <li><a href="imersao.html"><small>Adolescentes e jovens</small><b>Imersão</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
-        <li><a href="arca.html"><small>Homens</small><b>Arca</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
-        <li><a href="lumi.html"><small>Crianças</small><b>Lumi</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
-        <li><a href="mulheres.html"><small>Mulheres</small><b>Rede de mulheres</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
-        <li><a href="acao-social.html"><small>Bairro</small><b>Ação social</b><i class="voltar__seta m-outros__seta" aria-hidden="true"></i></a></li>
-      </ul>
-      <a class="acao acao--linha" href="../ministerios.html">Ver todos os ministérios</a>
+      <nav class="admin__abas" aria-label="O que administrar" hidden>
+        <a href="#pessoas">Pessoas</a>
+        <a href="#mensagens">Mensagens</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#avisos">Avisos</a>
+        <a href="#site">Site</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#celulas">Células</a>
+        <a href="#problemas">Problemas</a>
+      </nav>
+
+      <div id="agenda" hidden>
+        <p class="admin__ajuda">O que você salvar aqui muda na página inicial, na Agenda, no Sobre e na área do membro. Toque num item para mudar.</p>
+        <p id="agenda-estado" role="status">Carregando…</p>
+        <h2>Cultos da semana</h2>
+        <ul class="pessoas" id="lista-encontros"></ul>
+        <p><button type="button" class="acao acao--linha" id="novo-encontro" disabled>Novo culto ou encontro</button></p>
+        <h2>Eventos com data</h2>
+        <ul class="pessoas" id="lista-eventos"></ul>
+        <p><button type="button" class="acao acao--linha" id="novo-evento" disabled>Novo evento</button></p>
+      </div>
+
+      <div id="avisos" hidden>
+        <p class="admin__ajuda">Recados e cartazes. Os de "todo mundo" aparecem na página inicial, em Novidades, e na área do membro. Cada um sai do ar sozinho depois da data que você escolher.</p>
+        <p id="avisos-estado" role="status">Carregando…</p>
+        <p><button type="button" class="acao acao--sol" id="novo-aviso" disabled>Novo aviso</button></p>
+        <ul class="pessoas" id="lista-avisos"></ul>
+      </div>
+
+      <div id="mensagens" hidden>
+        <p class="admin__ajuda">O que chega pelos formulários do site e pela área do membro. Toque para ler.</p>
+        <div class="forma-caixa">
+          <label class="campo"><span>Mostrar</span>
+            <select id="mensagens-tipo">
+              <option value="">Tudo</option>
+              <option value="oracao">Pedidos de oração</option>
+              <option value="contato">Contato</option>
+              <option value="servir">Quer servir</option>
+              <option value="pastor">Falar com o pastor</option>
+              <option value="celula">Células</option>
+            </select>
+          </label>
+        </div>
+        <p id="mensagens-estado" role="status">Carregando…</p>
+        <ul class="pessoas" id="lista-mensagens"></ul>
+      </div>
+
+      <div id="site" hidden>
+        <p class="admin__ajuda">Escolha a parte do site, toque no item e mude. O que está vazio só aparece no site depois de preenchido. Fotos com crianças ou adolescentes, só com autorização dos responsáveis.</p>
+        <div class="forma-caixa">
+          <label class="campo"><span>Parte do site</span><select id="site-grupo"></select></label>
+        </div>
+        <p id="site-estado" role="status">Carregando…</p>
+        <ul class="pessoas" id="lista-site"></ul>
+      </div>
+
+      <div id="videos" hidden>
+        <p class="admin__ajuda">Os vídeos da página Assista e da página inicial. Cole o link do YouTube.</p>
+        <p><button type="button" class="acao acao--sol" id="novo-video" disabled>Novo vídeo</button></p>
+        <p id="videos-estado" role="status">Carregando…</p>
+        <ul class="pessoas" id="lista-videos"></ul>
+      </div>
+
+      <div id="celulas" hidden>
+        <p class="admin__ajuda">Cadastre as células, escolha o líder e quem participa. Cada pessoa precisa ter conta no site.</p>
+        <p id="celulas-estado" role="status">Carregando…</p>
+        <ul class="pessoas" id="lista-celulas"></ul>
+        <p><button type="button" class="acao acao--linha" id="novo-celula" disabled>Nova célula</button></p>
+      </div>
+
+      <div id="problemas" hidden>
+        <p class="admin__ajuda">Falhas técnicas: erro de código, página que não abre direito, arquivo quebrado e banco fora do ar. Leva alguns segundos.</p>
+        <p id="problemas-estado" role="status">Conferindo…</p>
+        <ul class="pessoas" id="lista-problemas"></ul>
+        <p><button type="button" class="acao acao--linha" id="conferir">Conferir de novo</button></p>
+      </div>
+
+      <div id="pessoas" hidden>
+        <h2>Pessoas</h2>
+        <p class="admin__ajuda">Aqui você escolhe quem é pastor ou líder de ministério, e em qual ministério cada pessoa está. O líder de célula é escolhido em Células. Toque no nome para abrir.</p>
+        <div class="forma-caixa">
+          <div class="campo">
+            <label for="busca">Procurar por nome ou e-mail</label>
+            <input type="search" id="busca" autocomplete="off">
+          </div>
+        </div>
+        <ul class="pessoas" id="lista"></ul>
+        <p class="admin__ajuda" id="sozinho" hidden>Por enquanto só existe a sua conta. Quem se cadastrar no site aparece nesta lista.</p>
+        <p id="nenhuma" hidden>Ninguém com esse nome ou e-mail.</p>
+      </div>
     </div>
   </section>
 
 </main>
 
 
+<script src="../assets/js/banco.js"></script>
+<script src="../assets/js/conteudo.js"></script>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/conta.js"></script>
+<script src="../assets/js/saude.js"></script>
+<script src="../assets/js/caixa.js"></script>
+<script src="../assets/js/admin-site.js"></script>
+<script src="../assets/js/admin.js"></script>
 </body>
 </html>

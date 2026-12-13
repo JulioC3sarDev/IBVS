@@ -3,20 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#231E1B">
+<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<title>Sobre &mdash; IBVS, Igreja Batista Vale do Senhor</title>
-<meta name="description" content="História, missão e liderança da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
-<link rel="icon" href="assets/img/favicon.png">
+<title>Ministérios · IBVS</title>
+<meta property="og:title" content="Ministérios · IBVS">
+<meta property="og:description" content="Os ministérios da Igreja Batista Vale do Senhor: infantil, jovens, louvor, mulheres, homens e ação social.">
+<!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
+<meta property="og:image" content="../assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Os ministérios da Igreja Batista Vale do Senhor: infantil, jovens, louvor, mulheres, homens e ação social.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="preload" as="image" href="assets/img/artes/banner-ibvs-1200.jpg" imagesrcset="assets/img/artes/banner-ibvs-1200.jpg 1200w, assets/img/artes/banner-ibvs-1800.jpg 1800w, assets/img/artes/banner-ibvs-2600.jpg 2600w, assets/img/artes/banner-ibvs-3600.jpg 3600w" imagesizes="(max-width: 700px) 1066px, 100vw">
-<link rel="preload" as="image" href="assets/img/artes/pastores-casal.jpg" fetchpriority="low">
+<link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
@@ -27,12 +33,12 @@
 
 <header class="topo">
   <div class="interno topo__interno">
-    <a class="selo" href="index.html">
+    <a class="selo" href="../index.html">
       <svg class="marca marca--selo" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
       <span class="so-leitor">Página inicial da IBVS</span>
       <span aria-hidden="true">
         <b>IBVS</b>
-        <span>Igreja Batista Vale do Senhor</span>
+        <span>Vale do Senhor</span>
       </span>
     </a>
 
@@ -43,7 +49,7 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="../index.html">Início</a></li>
           <li><a href="ministerios.html">Ministérios</a></li>
           <li><a href="agenda.html">Agenda</a></li>
           <li><a href="assista.html">Assista</a></li>
@@ -53,8 +59,8 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="entrar.html">Entrar</a></li>
           <li class="menu__social">
-            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
-            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+            <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" aria-label="YouTube da IBVS" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
           </li>
       </ul>
     </nav>
@@ -63,73 +69,73 @@
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite faixa--banner">
-    <img src="assets/img/artes/banner-ibvs-2600.jpg" srcset="assets/img/artes/banner-ibvs-1200.jpg 1200w, assets/img/artes/banner-ibvs-1800.jpg 1800w, assets/img/artes/banner-ibvs-2600.jpg 2600w, assets/img/artes/banner-ibvs-3600.jpg 3600w" sizes="(max-width: 700px) 1066px, 100vw" fetchpriority="high" decoding="async" width="2400" height="396" alt="Uma família chamada igreja. Pra. Edja Bernardo e Pr. Eliezer Bernardo">
-  </section>
-
-  <section class="faixa faixa--pedra faixa--lideres">
-    <div class="interno lideranca">
-      <figure class="casal">
-        <div class="lider__foto casal__foto"><img src="assets/img/artes/pastores-casal.jpg" alt="Pra. Edja Bernardo e Pr. Eliezer Bernardo, sorrindo juntos" width="476" height="568" decoding="async"></div>
-      </figure>
-      <div class="lideranca__texto">
-        <h1>Quem cuida da casa</h1>
-        <p class="abertura-do-titulo">Os pastores da IBVS caminham com a igreja, de portas abertas.</p>
-        <ul class="pastores">
-          <li><b>Pr. Eliezer Bernardo</b><span>Pastor</span></li>
-          <li><b>Pra. Edja Bernardo</b><span>Pastora</span></li>
-        </ul>
-        <p class="lideranca__apoio">Cada ministério tem a sua liderança. Venha conhecer quem serve em cada um deles, ou converse com a gente.</p>
-        <div class="acoes">
-          <a class="acao acao--sol" href="contato.html">Falar com a igreja</a>
-          <a class="acao acao--linha" href="ministerios.html">Conhecer os ministérios</a>
-        </div>
-      </div>
-      <!-- TROCAR: demais lideranças (diáconos, líderes de louvor e dos ministérios), um item por pessoa -->
-    </div>
-  </section>
-
-  <!-- TROCAR: as seções "Nossa história" e "No que cremos" estavam com texto de exemplo (Primeiro parágrafo..., Primeiro ponto...) e foram tiradas do ar.
-     Quando a igreja mandar o texto real, descomente, troque os textos e apague este aviso.
-
-  <section class="faixa faixa--clara">
-    <div class="interno historia__titulo">
-      <h1>Nossa história</h1>
-      <p class="abertura-claro">Como a igreja começou em Dois Unidos e onde ela está hoje.</p>
-    </div>
-    <div class="interno duas-colunas duas-colunas--texto-largo">
-      <div>
-        <h2>Como tudo começou</h2>
-        <!-- TROCAR: a história da igreja. Quando começou, com quem, onde se reunia,
-             o que mudou pelo caminho. Dois ou três parágrafos bastam. -- >
-        <p>Primeiro parágrafo da história.</p>
-        <p>Segundo parágrafo.</p>
-      </div>
-      <div>
-        <p class="citacao">
-          <!-- TROCAR: a missão da igreja em uma frase -- >
-          A missão da igreja em uma frase.
-          <cite>Nossa missão</cite>
-        </p>
-      </div>
+  <section class="faixa faixa--noite faixa--titulo">
+    <div class="interno">
+      <h1 data-texto="ministerios.t1">Ministérios</h1>
+      <p class="abertura-do-titulo" data-texto="ministerios.t2">Cada um tem a sua cara, e todos têm o mesmo centro: Jesus. Entre em um e conheça.</p>
     </div>
   </section>
 
   <section class="faixa faixa--pedra">
     <div class="interno">
-      <h2>No que cremos</h2>
-      <ul class="lista-arco">
-        <!-- TROCAR: declaração de fé. Um item por ponto. -- >
-        <li><div><h3>Primeiro ponto</h3><p>Explicação em uma ou duas frases.</p></div></li>
-        <li><div><h3>Segundo ponto</h3><p>Explicação em uma ou duas frases.</p></div></li>
-        <li><div><h3>Terceiro ponto</h3><p>Explicação em uma ou duas frases.</p></div></li>
-      </ul>
+      <h2 class="so-leitor">Os seis ministérios</h2>
+      <div class="mcartoes">
+        <!-- TROCAR: dia e horário de cada ministério (aparecem também dentro da página dele). Hoje só a Imersão tem horário confirmado. -->
+        <a class="mcard mcard--imersao" href="ministerios/imersao.html">
+          <span class="mcard__para">Adolescentes e jovens</span>
+          <h3 data-texto="ministerios.t3">Imersão</h3>
+          <p class="mcard__texto" data-texto="ministerios.t4">Uma geração chamada à profundidade.</p>
+          <p class="mcard__quando">Todo terceiro sábado do mês, 19h</p>
+          <span class="mcard__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="mcard mcard--arca" href="ministerios/arca.html">
+          <span class="mcard__para">Homens</span>
+          <h3 data-texto="ministerios.t6">Arca</h3>
+          <p class="mcard__texto" data-texto="ministerios.t7">Homens de fé construindo caráter, propósito e comunhão.</p>
+          <span class="mcard__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="mcard mcard--lumi" href="ministerios/lumi.html">
+          <span class="mcard__para">Crianças</span>
+          <h3 data-texto="ministerios.t8">Lumi</h3>
+          <p class="mcard__texto" data-texto="ministerios.t9">Amor, fé e alegria para os pequenos.</p>
+          <span class="mcard__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="mcard mcard--mulheres" href="ministerios/mulheres.html">
+          <span class="mcard__para">Mulheres</span>
+          <h3 data-texto="ministerios.t10">Valiosas</h3>
+          <p class="mcard__texto" data-texto="ministerios.t11">Mulheres que vivem, servem e florescem em Deus.</p>
+          <span class="mcard__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="mcard mcard--louvor" href="ministerios/louvor.html">
+          <span class="mcard__para">Música</span>
+          <h3 data-texto="ministerios.t12">Louvor</h3>
+          <p class="mcard__texto" data-texto="ministerios.t13">Músicos e cantores que conduzem os cultos.</p>
+          <span class="mcard__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="mcard mcard--social" href="ministerios/acao-social.html">
+          <span class="mcard__para">Bairro</span>
+          <h3 data-texto="ministerios.t14">Ação social</h3>
+          <p class="mcard__texto" data-texto="ministerios.t15">O cuidado da igreja com o bairro.</p>
+          <span class="mcard__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+      </div>
     </div>
   </section>
-  -->
+
+  <section class="faixa faixa--sol">
+    <div class="interno">
+      <h2 data-texto="ministerios.t16">Tem um dom para servir?</h2>
+      <p data-texto="ministerios.t17">Todo ministério precisa de gente. Entre na sua conta e escolha onde você quer ajudar.</p>
+      <div class="acoes">
+        <a class="acao acao--sol" href="entrar.html?servir=1">Quero servir em algum deles</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 
-<script src="assets/js/main.js"></script>
+<script src="../assets/js/banco.js"></script>
+<script src="../assets/js/conteudo.js"></script>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>

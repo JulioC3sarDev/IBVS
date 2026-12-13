@@ -12,7 +12,8 @@
       "imagem": "assets/img/artes/imersao-improvaveis.jpg",
       "alt": "Cartaz do Acampamento Imersão 26: os Improváveis",
       "link": "https://www.instagram.com/imersaoibvs/",
-      "data": "2026-10-01"
+      "data": "2026-10-01",
+      "ate": "2026-11-02"
     },
     {
       "semente": true,
@@ -25,7 +26,8 @@
       "imagem": "assets/img/artes/lumi-maior-pintor.jpg",
       "alt": "Cartaz da última Rede Lumi do ano: O Maior Pintor do Mundo",
       "link": "https://www.instagram.com/lumi.ibvs/",
-      "data": "2026-09-30"
+      "data": "2026-09-30",
+      "ate": "2026-11-20"
     },
     {
       "semente": true,
@@ -38,7 +40,8 @@
       "imagem": "",
       "alt": "",
       "link": "https://www.instagram.com/ibvsoficial/",
-      "data": "2026-09-01"
+      "data": "2026-09-01",
+      "ate": "2026-10-24"
     }
   ]
 }
