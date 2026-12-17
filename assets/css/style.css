@@ -2958,3 +2958,32 @@ body:not([class*="tema-"]) main > .faixa:not(.faixa--titulo):not(.alvorada) .pre
   .topo .menu.menu .menu__rede { justify-content: center; min-width: 0; min-height: 46px; padding-inline: .4rem; gap: .4rem; font-size: .95rem; }
 }
 @media (max-width: 920px) and (scripting: none) { .topo .menu.menu ul { display: flex; } }
+
+/* o menu nasce do botão: o painel cresce a partir do canto dele, os blocos vêm em diagonal e, ao fechar, tudo recolhe de uma vez */
+@media (max-width: 920px) and (prefers-reduced-motion: no-preference) {
+  .topo .menu.menu {
+    transform-origin: calc(100% - 2rem) -2rem; transform: scale(.35);
+    transition: opacity .16s ease, transform .22s cubic-bezier(.5, 0, .75, .4), visibility 0s linear .22s;
+  }
+  .topo .menu.menu.aberto {
+    transform: none;
+    transition: opacity .18s ease, transform .42s cubic-bezier(.22, 1.12, .36, 1), visibility 0s;
+  }
+  .topo .menu.menu li { opacity: 0; transform: translate(8px, -8px) scale(.92); transition: opacity .12s ease, transform .2s ease; }
+  .topo .menu.menu.aberto li {
+    opacity: 1; transform: none;
+    transition: opacity .25s ease, transform .42s cubic-bezier(.22, 1.2, .36, 1);
+    transition-delay: calc(var(--d, 0) * 42ms + 60ms);
+  }
+  .topo .menu li:nth-child(1) { --d: 1; }
+  .topo .menu li:nth-child(2) { --d: 0; }
+  .topo .menu li:nth-child(3) { --d: 2; }
+  .topo .menu li:nth-child(4) { --d: 1; }
+  .topo .menu li:nth-child(5) { --d: 3; }
+  .topo .menu li:nth-child(6) { --d: 2; }
+  .topo .menu li:nth-child(7) { --d: 4; }
+  .topo .menu li:nth-child(8) { --d: 3; }
+  .topo .menu li:nth-child(9) { --d: 4.6; }
+  .topo .menu li:nth-child(10) { --d: 5.4; }
+}
+@media (max-width: 920px) and (scripting: none) { .topo .menu.menu li { opacity: 1; transform: none; } }
