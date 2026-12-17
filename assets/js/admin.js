@@ -71,6 +71,22 @@
     });
 
     if (p.papel !== "admin") corpo.appendChild(acesso(p, item, cargo));
+    // conta nova: até ser aprovada, a pessoa vê só o que um visitante vê
+    if (p.aprovado === false && p.papel !== "admin") {
+      var espera = no("div", "pessoa__pe"), aprovar = no("button", "acao acao--sol", "Aprovar conta"), dito = no("p", "", "Aguardando aprovação.");
+      aprovar.type = "button"; dito.setAttribute("role", "status");
+      cargo.textContent = "Aguardando aprovação";
+      aprovar.onclick = function () {
+        aprovar.disabled = true; dito.textContent = "Aprovando…";
+        Conta.rpc("aprovar_pessoa", { alvo: p.id }).then(function () {
+          p.aprovado = true; cargo.textContent = p.bloqueado ? "Bloqueada" : CARGOS[p.papel];
+          aprovar.remove(); dito.textContent = "Aprovada. Já vê os avisos de membros e as células.";
+        }, function (erro) { aprovar.disabled = false; dito.textContent = erro.message; });
+      };
+      espera.appendChild(aprovar); espera.appendChild(dito);
+      corpo.insertBefore(espera, corpo.firstChild);
+      ficha.open = true;
+    }
     ficha.appendChild(topo); ficha.appendChild(corpo); item.appendChild(ficha);
     item.setAttribute("data-busca", simples(p.nome + " " + p.email));
     return item;
@@ -449,9 +465,8 @@
     },
     depois: function (antes, agora, forma) {
       var marcados = Array.prototype.map.call(forma.querySelectorAll('input[name="membros"]:checked'), function (i) { return i.value; });
-      return Conta.pedir("DELETE", "celula_membros?celula=eq." + agora.id)
-        .then(function () { return marcados.length ? Conta.pedir("DELETE", "celula_membros?usuario=in.(" + marcados.join(",") + ")") : null; })
-        .then(function () { return marcados.length ? Conta.pedir("POST", "celula_membros", marcados.map(function (u) { return { usuario: u, celula: agora.id }; })) : null; })
+      // uma chamada só: se a internet cair no meio, a célula não fica vazia
+      return Conta.rpc("salvar_membros_celula", { p_celula: agora.id, p_usuarios: marcados })
         .then(function () {
           Object.keys(participa).forEach(function (u) { if (participa[u] === agora.id) delete participa[u]; });
           marcados.forEach(function (u) { participa[u] = agora.id; });
@@ -470,7 +485,9 @@
 
   Conta.rpc("pessoas").then(function (pessoas) {
     pessoas.forEach(function (p) { lista.appendChild(cartao(p)); });
-    resumo.textContent = pessoas.length === 1 ? "1 pessoa com conta" : pessoas.length + " pessoas com conta";
+    var esperando = pessoas.filter(function (p) { return p.aprovado === false && p.papel !== "admin"; }).length;
+    resumo.textContent = (pessoas.length === 1 ? "1 pessoa com conta" : pessoas.length + " pessoas com conta") +
+      (esperando ? ", " + esperando + " aguardando aprovação" : "");
     // sozinho na lista: já mostra aberto o que dá para fazer
     if (pessoas.length === 1) {
       lista.querySelector("details").open = true;

@@ -12,7 +12,7 @@
 <meta property="og:title" content="Louvor · IBVS">
 <meta property="og:description" content="Louvor, ministério de música da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Músicos e cantores que conduzem os cultos.">
 <!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
-<meta property="og:image" content="../../assets/img/compartilhar.jpg">
+<meta property="og:image" content="https://julioc3sardev.github.io/IBVS/assets/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="description" content="Louvor, ministério de música da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Músicos e cantores que conduzem os cultos.">
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/ministerios.css">
 </head>
@@ -68,22 +68,56 @@
     </nav>
   </div>
 </header>
+<script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("ibvs-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite mhero ml-topo">
+  <section class="faixa faixa--noite mhero m-topo ml-topo">
     <div class="interno">
+      <p class="mhero__tipo" data-texto="louvor.t3">Equipe de música</p>
       <h1 data-texto="louvor.t1">Louvor</h1>
-      <p class="mhero__frase" data-texto="louvor.t2">Todo ser que respira louve ao Senhor. A nossa equipe de música ajuda a igreja a fazer isso junta.</p>
+      <p class="mhero__frase" data-texto="louvor.t2">A equipe de música que ajuda a igreja a adorar junta.</p>
       <div class="acoes">
         <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Quero participar</a>
         <a class="acao acao--linha" href="../assista.html">Ver os cultos</a>
       </div>
+      <div class="m-porta" aria-hidden="true"><svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><path d="M45 24.500l52-11v12l-52 11zM45 30h7v58h-7zM90 19h7v57h-7z"/><ellipse cx="35" cy="89" rx="17" ry="13" transform="rotate(-18 35 89)"/><ellipse cx="80" cy="77" rx="17" ry="13" transform="rotate(-18 80 77)"/></svg></div>
     </div>
-    <svg class="ml-pauta" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="ml-linhas"><path d="M0 84C200 -16 400 184 600 84S1000 -16 1200 84"/><path d="M0 102C200 2 400 202 600 102S1000 2 1200 102"/><path d="M0 120C200 20 400 220 600 120S1000 20 1200 120"/><path d="M0 138C200 38 400 238 600 138S1000 38 1200 138"/><path d="M0 156C200 56 400 256 600 156S1000 56 1200 156"/></g><g class="ml-nota" style="--n:0"><ellipse cx="150" cy="74" rx="15" ry="11" transform="rotate(-20 150 74)"/><path d="M163 70V8"/></g><g class="ml-nota" style="--n:1"><ellipse cx="330" cy="156" rx="15" ry="11" transform="rotate(-20 330 156)"/><path d="M343 152V90"/></g><g class="ml-nota" style="--n:2"><ellipse cx="520" cy="140" rx="15" ry="11" transform="rotate(-20 520 140)"/><path d="M533 136V74"/></g><g class="ml-nota" style="--n:3"><ellipse cx="700" cy="72" rx="15" ry="11" transform="rotate(-20 700 72)"/><path d="M713 68V6"/></g><g class="ml-nota" style="--n:4"><ellipse cx="880" cy="76" rx="15" ry="11" transform="rotate(-20 880 76)"/><path d="M893 72V10"/></g><g class="ml-nota" style="--n:5"><ellipse cx="1060" cy="164" rx="15" ry="11" transform="rotate(-20 1060 164)"/><path d="M1073 160V98"/></g></svg>
   </section>
 
   <section class="faixa faixa--pedra faixa--reta">
+    <div class="interno">
+      <h2>O que é</h2>
+      <p class="abertura-claro">O Louvor é a equipe de música da IBVS. Canta e toca nos cultos, para a igreja inteira adorar junta.</p>
+      <ul class="m-cartas m-cartas--3">
+        <li><h3>Cantar</h3><p>A igreja inteira canta, e o Louvor conduz. Cada música aponta para Jesus.</p></li>
+        <li><h3>Tocar</h3><p>Instrumentos a serviço da adoração, e não da exibição.</p></li>
+        <li><h3>Servir</h3><p>Quem participa está a serviço de Deus e da igreja, no culto de cada semana.</p></li>
+      </ul>
+
+      <div class="m-participe">
+        <div class="m-participe__quando">
+          <h3>Como participar</h3>
+          <p class="grande" data-texto="louvor.quando">Você canta ou toca?</p>
+          <p data-texto="louvor.quando-obs">Venha a um culto e procure a equipe de louvor, ou fale pelo grupo da igreja.</p>
+          <p data-mostrar="louvor.lider" hidden><b>Liderança:</b> <span data-texto="louvor.lider" data-rotulo="Líder"></span></p>
+        </div>
+        <div class="m-participe__acoes">
+          <a class="acao acao--sol" href="../entrar.html?servir=louvor">Quero servir</a>
+          <a class="acao acao--linha" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Entrar no grupo da igreja</a>
+          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
+        </div>
+      </div>
+      <section class="m-fotos" aria-label="Louvor em ação" data-mostrar="louvor.foto1 louvor.foto2 louvor.foto3" hidden>
+        <figure class="m-fotos__grande" data-mostrar="louvor.foto1" hidden><img data-foto="louvor.foto1" alt="Louvor em ação" loading="lazy" decoding="async"></figure>
+        <figure data-mostrar="louvor.foto2" hidden><img data-foto="louvor.foto2" alt="Louvor em ação" loading="lazy" decoding="async"></figure>
+        <figure data-mostrar="louvor.foto3" hidden><img data-foto="louvor.foto3" alt="Louvor em ação" loading="lazy" decoding="async"></figure>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra">
     <div class="interno">
       <h2>Quando cantamos juntos</h2>
       <ul class="m-horas">
@@ -91,17 +125,6 @@
         <li><span>Domingo à noite</span><b>18h30</b></li>
         <li><span>Quarta-feira</span><b>19h30</b></li>
       </ul>
-      <ul class="m-cartas m-cartas--3">
-        <li><h3>Cantar</h3><p>A igreja inteira canta, e o Louvor conduz. Cada música aponta para Jesus.</p></li>
-        <li><h3>Tocar</h3><p>Instrumentos a serviço da adoração, e não da exibição.</p></li>
-        <li><h3>Servir</h3><p>Quem participa está a serviço de Deus e da igreja, no culto de cada semana.</p></li>
-      </ul>
-      <section class="m-fotos" aria-label="Louvor em ação" data-mostrar="louvor.foto1 louvor.foto2 louvor.foto3" hidden>
-        <figure class="m-fotos__grande" data-mostrar="louvor.foto1" hidden><img data-foto="louvor.foto1" alt="Louvor em ação" loading="lazy" decoding="async"></figure>
-        <figure data-mostrar="louvor.foto2" hidden><img data-foto="louvor.foto2" alt="Louvor em ação" loading="lazy" decoding="async"></figure>
-        <figure data-mostrar="louvor.foto3" hidden><img data-foto="louvor.foto3" alt="Louvor em ação" loading="lazy" decoding="async"></figure>
-      </section>
-
     </div>
   </section>
 
@@ -128,22 +151,13 @@
     </div>
   </section>
 
-  <section class="faixa faixa--pedra">
+  <section class="faixa faixa--noite m-versiculo">
     <div class="interno">
-      <!-- TROCAR: nome do líder, dia do ensaio e como entrar na equipe -->
-      <div class="m-participe">
-        <div class="m-participe__quando">
-          <h3>Como participar</h3>
-          <p class="grande" data-texto="louvor.quando">Você canta ou toca?</p>
-          <p data-texto="louvor.quando-obs">Venha a um culto e procure a equipe de louvor, ou fale pelo grupo da igreja.</p>
-          <p data-mostrar="louvor.lider" hidden><b>Liderança:</b> <span data-texto="louvor.lider" data-rotulo="Líder"></span></p>
-        </div>
-        <div class="m-participe__acoes">
-          <a class="acao acao--sol" href="../entrar.html?servir=louvor">Quero servir</a>
-          <a class="acao acao--linha" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Entrar no grupo da igreja</a>
-          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
-        </div>
-      </div>
+      <i class="icone icone--cruz" aria-hidden="true"></i>
+      <blockquote>
+        <p>&ldquo;Todo ser que respira louve ao Senhor!&rdquo;</p>
+        <cite>Salmos 150:6</cite>
+      </blockquote>
     </div>
   </section>
 

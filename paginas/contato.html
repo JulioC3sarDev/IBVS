@@ -10,18 +10,18 @@
 <meta property="og:type" content="website">
 <title>Contato · IBVS</title>
 <meta property="og:title" content="Contato · IBVS">
-<meta property="og:description" content="Endereço, telefone e formulário de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
+<meta property="og:description" content="Endereço, mapa e canais de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
 <!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
-<meta property="og:image" content="../assets/img/compartilhar.jpg">
+<meta property="og:image" content="https://julioc3sardev.github.io/IBVS/assets/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="description" content="Endereço, telefone e formulário de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
+<meta name="description" content="Endereço, mapa e canais de contato da Igreja Batista Vale do Senhor, em Dois Unidos, Recife.">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preconnect" href="https://maps.google.com">
 <link rel="preconnect" href="https://www.google.com" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -68,6 +68,7 @@
     </nav>
   </div>
 </header>
+<script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("ibvs-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
 
 <main id="conteudo">
 
@@ -110,31 +111,6 @@
           <li><a class="canal" href="https://www.instagram.com/ibvsoficial" rel="noopener" target="_blank" data-link="contato.instagram"><span class="canal__porta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span><span class="canal__texto"><b>Instagram</b><span>@ibvsoficial</span></span><i class="seta" aria-hidden="true"></i></a></li>
           <li><a class="canal" href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" target="_blank" data-link="contato.youtube"><span class="canal__porta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.200v5.600l5-2.800z"/></svg></span><span class="canal__texto"><b>YouTube</b><span>Cultos e mensagens</span></span><i class="seta" aria-hidden="true"></i></a></li>
         </ul>
-      </div>
-
-      <div class="quadro">
-        <h2>Mandar uma mensagem</h2>
-        <form class="forma" data-forma="contato" novalidate>
-          <p class="recado" role="status"></p>
-          <div class="campos-par">
-            <div class="campo">
-              <label for="c-nome">Seu nome</label>
-              <input type="text" id="c-nome" name="nome" autocomplete="name" required>
-            </div>
-            <div class="campo">
-              <label for="c-email">E-mail</label>
-              <input type="email" id="c-email" name="email" autocomplete="email" required>
-            </div>
-          </div>
-          <div class="campo">
-            <label for="c-msg">Mensagem</label>
-            <textarea id="c-msg" name="mensagem" required></textarea>
-          </div>
-          <div class="forma-pe">
-            <p class="forma-aviso">A mensagem chega para a administração da igreja. Se preferir, fale no <a class="vinculo" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">grupo da igreja no WhatsApp</a>.</p>
-            <button class="acao acao--sol" type="submit">Enviar</button>
-          </div>
-        </form>
       </div>
     </div>
   </section>

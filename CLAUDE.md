@@ -178,9 +178,33 @@ reescrever em poucas linhas e linkar o perfil. Para salvar um cartaz: abrir a im
 ## Publicação
 
 Repositório público `JulioC3sarDev/IBVS`. **`git push` no `main` publica o site**
-em `https://julioc3sardev.github.io/IBVS/` (GitHub Pages). Para o e-mail de conta
-e "Esqueci a senha" voltarem ao site, o endereço da página de entrar precisa
-estar em Supabase > Authentication > URL Configuration.
+em `https://julioc3sardev.github.io/IBVS/` (GitHub Pages).
+
+No Supabase, em Authentication > URL Configuration (conferido em 13/12/2026):
+**Site URL** e a única **Redirect URL** são
+`https://julioc3sardev.github.io/IBVS/paginas/entrar.html`. Por isso os links de
+confirmar conta e de senha nova pedidos pelo preview local (porta 5500) abrem o
+site publicado; para voltarem ao local, falta acrescentar
+`http://127.0.0.1:5500/paginas/entrar.html` às Redirect URLs. Se o site mudar de
+endereço, trocar os dois campos e os endereços dentro de `docs/emails/`.
+
+## E-mails da conta (Supabase)
+
+Os 13 modelos de `docs/emails/` estão no painel do Supabase (Authentication >
+Emails), com o desenho do site: fundo escuro, marca em pílula, sol e cartão. A
+tabela com o nome de cada modelo no painel, o assunto e o arquivo está em
+`docs/SUPABASE.md`, seção 5.
+
+- **O arquivo não vai sozinho para o painel:** ao mudar um modelo, colar no
+  Supabase, salvar e **recarregar para conferir** (o aviso de sucesso na tela já
+  enganou; o salvar às vezes não pega).
+- É HTML de e-mail, não do site: tabelas, estilo na própria tag, sem variável
+  CSS, sem SVG e sem fonte do Google (Georgia e Arial no lugar).
+- A imagem é `assets/img/logo-email.png` no endereço publicado: não apagar nem
+  renomear. Manter as variáveis `{{ .… }}` de cada modelo.
+- Os avisos de segurança (senha, e-mail ou telefone trocado etc.) estão com o
+  envio **desligado** no painel; só o desenho foi trocado.
+- Nenhum e-mail novo foi conferido numa caixa de entrada de verdade.
 
 ## Antes de dizer que terminou
 
@@ -535,7 +559,7 @@ Cada página de ministério (menos a Lumi) tem, logo depois dos pilares, um bloc
 
 - **Escuro é o padrão** (11bp no `style.css`); o botão do cabeçalho (11bq, criado no `main.js`) troca para o claro, grava `ibvs-tema` no `localStorage` e põe `data-tema="claro"` no `<html>`. Cada HTML tem um `<script>` curto no `<head>` para não piscar. Regra escura nova vai com o prefixo `:where(html:not([data-tema="claro"]))` (não soma especificidade). Arca, Imersão e Lumi têm paleta própria e escondem o botão. Conferir mudanças nos **dois** temas.
 - **Caixas de volta** (11av): a versão "menos caixas" foi desfeita a pedido ("solto").
-- **Valiosas** (`ministerios/mulheres.html`): nome da rede no título, identidade do @valiosasibvs (rosa, vinho, Great Vibes, marca em SVG). Conteúdo tirado das publicações: Rede Valiosas, Lugar de Filha, conferência "Eu tenho um chamado", Macrocélula. As capas dos Reels são lisas (`.mv-capa`) até a igreja autorizar imagens.
+- **Valiosas** (`ministerios/mulheres.html`): nome da rede no título, identidade do @valiosasibvs (rosa, vinho, Great Vibes, marca em SVG). Conteúdo tirado das publicações: Rede Valiosas, Lugar de Filha, conferência "Eu tenho um chamado", Macrocélula. Os Reels têm a capa real e o mesmo formato da Arca (`assets/img/artes/valiosas-reel-*.jpg`), a pedido; convém a igreja confirmar a autorização de uso das imagens.
 - **Louvor** (pauta com notas, horários, cultos gravados) e **Ação social** (versículo no arco, como ajudar, precisa de ajuda). Não há perfil próprio desses dois: não inventar ações, projetos nem datas. `TROCAR`: líderes, ensaio, frequência dos encontros e como a igreja recebe pedidos de ajuda.
 
 ## Home reordenada e Imersão, Arca e Lumi refeitas (12/12/2026, vale sobre as seções acima)
@@ -601,3 +625,34 @@ Evento que já acabou (`fim` ou `data` antes de hoje) não aparece no site, e o 
 
 A pedido ("design fraco e antigo"), `membro.html` e `admin.html` repetem a linguagem das páginas públicas: banda de título com o sol (`.faixa--titulo.capa`; o avatar fica ao lado da saudação) e a barra de abas assentada no horizonte, na largura da página (no celular segue embaixo). Cada aba tem título, uma frase e o conteúdo (`.aba__cabeca`); no computador usa duas colunas. Datas e atalhos usam o arco de porta (`.porta-icone`; `.portinha` é do Sobre, não reusar). Servir mostra os ministérios como cartões (frases em `SOBRE`, no `membro.js`, iguais às de `ministerios.html`: mudar nos dois). Nada de cor nova nem efeito futurista.
 
+
+## Movimento atual (seção 11az do `style.css` e "Revelar ao rolar" no `main.js`)
+
+Vale sobre o que este arquivo diz antes sobre animação ao rolar. A pedido ("site inteiro com animações fluidas"):
+- **Ao rolar:** `main.js` revela títulos e cartões em cascata (IntersectionObserver + Web Animations API; o `animation-timeline: view()` saiu). Só o que começa abaixo da tela; não roda em `entrar`, `membro`, `admin` nem com `prefers-reduced-motion`. Componente novo que deva entrar assim: acrescentar o seletor na lista `REVELA`.
+- **Ao abrir:** o sol das bandas de título nasce e o fio do h1 se desenha; na home e no Sobre os arcos da porta sobem e a foto se revela (o texto da home continua parado).
+- **Ao agir:** o tema troca abrindo em círculo a partir do botão; abas da área do membro e avisos de formulário entram subindo de leve.
+- Continua valendo: botões sem elástico e troca de página em .12s.
+- **Fonte dos títulos: Brygada 1918** (`--serif`), a pedido: o J da Fraunces foi achado esquisito e a Lora, pouco aconchegante. Onde este arquivo diz Fraunces, leia Brygada 1918. **O cartão do próximo encontro da home não tem contagem regressiva** (removida a pedido); não trazer de volta.
+- **Endereço completo no `og:image`** (WhatsApp ignora caminho relativo) e **`<base>` por script na `404.html`** (ela é servida em qualquer subpasta): se o site mudar de endereço, trocar o `og:image` de todas as páginas e o `/IBVS/` da 404.
+- **Assista em ordem de lançamento no YouTube**, do mais novo para o mais antigo (a pedido), numa grade só, sem títulos de série e **sem filtro "Cultos"** (tudo ali é culto). As datas ficam em `lancado`, no `main.js`; vídeo novo sem data aparece primeiro.
+- **Cultos ao vivo no Assista** (a pedido): `dados/aovivo.json` tem os ao vivo do canal (`[id, título, descrição, filtro, data]`, filtro e data tirados do título do YouTube), somados aos vídeos do banco só nessa página, de 24 em 24 com "Ver mais cultos". É uma foto do canal em 17/12/2026: ao vivo novo não entra sozinho.
+- **Assista desenha na hora** com `videos.json` + `aovivo.json` e confere o banco por trás; não voltar a esconder a grade esperando o Supabase ou as miniaturas. Enquanto a lista chega, os cartões do HTML viram esqueleto (até `.videos--pronta`), os filtros já vêm no HTML e as miniaturas entram em fundido. **O player do YouTube cresce a partir do cartão** até o centro (`abreYt`) e volta para ele ao fechar; substitui o player inline.
+- **Tema claro (11bu, no fim do `style.css`):** fundo e cartões brancos com fio fino e sombra leve, tinta `#231E1B`, laranja só no sol, nos botões e nos detalhes; montes da home quase brancos e rio laranja claro. Fundo marfim com montes e sombras em pêssego/marrom foi recusado ("parece filtro de inversão de cor"): não tingir as superfícies.
+- **Abertura da home sem porta e sem foto dos pastores** (a pedido): o desenho "o caminho até o amanhecer" é o fundo da área do texto, acima do cartão do próximo culto (`.paisagem` no `index.html`: um SVG largo para o computador e um alto para o celular, cores por tema). A foto e a porta seguem no Sobre. O rio nasce no sol e desce até o cartão ao abrir (`cena-caminho`) e depois fica parado: reflexos correndo foram recusados. O desenho passa por trás do cabeçalho: a `.alvorada` usa `overflow-y: visible`; voltar a `overflow: hidden` cria um corte reto embaixo da navbar.
+- **O cabeçalho nasce pronto**, antes do `main.js`: script curto logo após `</header>` em cada página com menu (aba atual e "Minha área") e lugar do botão de tema reservado no CSS. Sem isso o menu nascia 140px fora do lugar e saltava a cada troca de aba. Página nova com menu leva o mesmo script.
+- **Oração é uma carta** (vale sobre as descrições anteriores de `oracao.html`): dois painéis da mesma altura, com campos preenchidos (folha pautada e campos só com linha foram achados "de site antigo"): `.carta` com o pedido primeiro, assuntos em grade, nome e contato e o botão de largura inteira; ao lado, `.prece__lado` com Fp 4:6, "Depois que você envia" em três passos e o círculo de terça (no celular, abaixo da carta). Enviado, a carta dá lugar a `.carta__feito` (sol nascendo). Ao testar, simular `Site.enviar`: o envio real cai na caixa dos pastores.
+- **Os seis ministérios seguem o mesmo molde** (a pedido, com Imersão, Arca e Lumi de exemplo; vale sobre as descrições anteriores de Valiosas, Louvor e Ação social): topo com etiqueta `.mhero__tipo`, nome, uma frase, dois botões e a arte no arco à direita (`.m-topo` + `.m-porta`; no celular o arco vem depois dos botões); depois "O que é" (parágrafo, cartões e `.m-participe`), o conteúdo próprio, o versículo grande `.m-versiculo` e "Conheça os outros ministérios". Saíram a pauta com notas do Louvor e o versículo em painel no topo da Ação social. Cada um mantém a própria cor.
+- **Abertura atual** (vale sobre as descrições anteriores da vinheta): só a logo original da igreja, a pedido, construída em ~1,2 s: as asas se abrem, o sol nasce de trás delas, I B V S acendem e a saída é um fundido com zoom leve. ~1,8 s no total, achada lenta antes: não alongar. Toque ou tecla pula. **A intro e o sol/rio da home animam só `transform` e `opacity` em camadas inteiras** (um `<svg>` por camada): animar dentro do SVG, com `clip-path` ou máscara travava enquanto a página carregava (congelamentos de 0,3 a 0,7 s). Não voltar a isso.
+- **Superfícies foscas** (17/12/2026, escolhido pelo usuário entre fosco, porta e contorno; substitui todo o "vidro líquido" descrito antes): cartões sólidos um tom acima do fundo, sem brilho, borda de luz, reflexo, desfoque nem manchas de cor no fundo; cabeçalho e menu opacos; botões secundários preenchidos. Tudo sai dos tokens `--lg-*` da 11br (o nome ficou). Cartão novo entra na lista de seletores de lá.
+- **Notas da validação de 17/12/2026:** algumas artes têm versão leve ao lado do `.jpg` (banner do Sobre, foto dos pastores, cartazes da Arca e da Lumi em `.webp`; os três cartazes do topo da Imersão em `-320.jpg` e `-450.jpg`, pelo `srcset`): **ao trocar o `.jpg`, refazer a versão leve**, senão o site segue mostrando a antiga. No `conta.js` só o `renovar()` troca a chave de acesso (vários pedidos vencem juntos). No `main.js`, o que mede a página ao carregar roda em `requestAnimationFrame`, e o `preparaRevela` mede tudo antes de animar: não intercalar. As miniaturas de reserva dos vídeos da home ficam sem `src` até o rodízio decidir.
+- **A abertura não pode piscar para quem já viu:** um script no `<head>` do `index.html` põe `sem-vinheta` no `<html>` antes da primeira pintura (o `main.js` carrega tarde demais); com essa classe o sol e o rio começam sem atraso.
+
+- **Contato não tem formulário de mensagem** (removido a pedido em 17/12/2026): só o mapa e "Fale com a gente" com os canais. Não trazer de volta.
+
+## Aprovação de contas e oração (17/12/2026, vale sobre o que veio antes)
+
+- Conta nova nasce com `perfis.aprovado = false` e, até o admin aprovar (Administração > Pessoas), `meu_papel()` devolve nulo: a pessoa vê só o que um visitante vê. Regra nova no banco deve passar por `meu_papel()`.
+- **Pedido de oração: só pastor e administrador.** Líder não vê. Os textos do site dizem "pastores", sem "líderes".
+- Escala e participantes de célula são gravados por `salvar_escala` e `salvar_membros_celula` (uma transação); não voltar ao DELETE + POST.
+- Tudo em `docs/supabase-aprovacao.sql` (consulta "13", já rodada). Rodar de novo o completo, o lideres ou o respostas desfaz regras daqui: rodar o 13 depois.

@@ -180,12 +180,9 @@
       if (!data) { forma.reportValidity(); return; }
       var quem = Array.prototype.map.call(equipe.querySelectorAll("input:checked"), function (i) { return i.value; });
       botao.disabled = true; estado.textContent = "Salvando…";
-      // o dia é regravado inteiro: desmarcar alguém tira da escala
-      Conta.pedir("DELETE", "escalas?ministerio=eq." + qual.value + "&data=eq." + data).then(function () {
-        if (!quem.length) return null;
-        return Conta.pedir("POST", "escalas", quem.map(function (u) { return { ministerio: qual.value, data: data, hora: hora, usuario: u }; }))
-          .then(function (r) { if (!r || !r.length) throw new Error("O banco não aceitou essa escala."); });
-      }).then(listar).then(function () {
+      // o dia é regravado inteiro (desmarcar alguém tira da escala), numa transação só
+      Conta.rpc("salvar_escala", { p_ministerio: qual.value, p_data: data, p_hora: hora, p_usuarios: quem })
+        .then(listar).then(function () {
         estado.textContent = quem.length ? "Escala salva. Cada um vê o dia na própria agenda." : "Dia sem ninguém na escala.";
         carregarAgenda();
       }, function (erro) { estado.textContent = erro.message; }).then(function () { botao.disabled = false; });
@@ -463,7 +460,7 @@
     if (deMinisterio || pastoreia) escala(parte("escala"));
     var ministerios = (sessao.ministerios || []).filter(function (m) { return Conta.MINISTERIOS.hasOwnProperty(m); });
     var tipos = pastoreia ? ["oracao", "pastor", "servir", "celula"]
-      : ["oracao"].concat(deMinisterio ? ["servir"] : [], sessao.lideraCelula ? ["celula"] : []);
+      : [].concat(deMinisterio ? ["servir"] : [], sessao.lideraCelula ? ["celula"] : []);   // oração é só de pastor
     Caixa.listar(porId("lista-pedidos"), porId("pedidos-estado"), {
       marcar: true, apagar: pastoreia, responder: true, aceitou: function () { montarTurma(); },
       contar: function (n) { parte("pedidos").textContent = n ? "Pedidos (" + n + ")" : "Pedidos"; }, vazio: "Nenhum pedido por enquanto.", filtro: "&tipo=in.(" + tipos.join(",") + ")"
@@ -560,6 +557,18 @@
     }).catch(function () {});
   }
 
+  /* ---- Conta nova, ainda sem aprovação ---- */
+  function avisarEspera() {
+    Conta.pedir("GET", "perfis?select=aprovado,papel&id=eq." + encodeURIComponent(sessao.id)).then(function (r) {
+      if (!r || !r[0] || r[0].aprovado !== false || r[0].papel === "admin") return;
+      var caixa = no("div", "cartao"), alvo = porId("meus-pedidos");
+      caixa.appendChild(no("h2", "", "Sua conta está esperando aprovação"));
+      caixa.appendChild(no("p", "", "Alguém da igreja confere cada conta nova. Depois disso, os avisos dos membros e as células aparecem aqui."));
+      alvo.insertBefore(caixa, alvo.firstChild);
+    }).catch(function () {});
+  }
+
+  avisarEspera();
   meusPedidos();
   carregarCelula();
   agendaPessoal();

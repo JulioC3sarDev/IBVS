@@ -12,7 +12,7 @@
 <meta property="og:title" content="Valiosas · IBVS">
 <meta property="og:description" content="Valiosas, o ministério de mulheres da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Mulheres que vivem, servem e florescem em Deus: fé, comunhão e propósito.">
 <!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
-<meta property="og:image" content="../../assets/img/compartilhar.jpg">
+<meta property="og:image" content="https://julioc3sardev.github.io/IBVS/assets/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="description" content="Valiosas, o ministério de mulheres da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Mulheres que vivem, servem e florescem em Deus: fé, comunhão e propósito.">
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Great+Vibes&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Great+Vibes&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Great+Vibes&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Great+Vibes&display=swap"></noscript>
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/ministerios.css">
 </head>
@@ -68,30 +68,47 @@
     </nav>
   </div>
 </header>
+<script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("ibvs-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite mhero mv-topo">
+  <section class="faixa faixa--noite mhero m-topo mv-topo">
     <div class="interno">
-      <div class="mv-porta" aria-hidden="true"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg></div>
+      <p class="mhero__tipo" data-texto="mulheres.t1">Rede de mulheres</p>
       <h1 class="mv-nome">Valiosas</h1>
-      <p class="mv-sub">Rede de mulheres da IBVS</p>
       <p class="mhero__frase">Mulheres que vivem, servem e florescem em Deus.</p>
       <div class="acoes">
         <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Quero participar</a>
         <a class="acao acao--linha" href="https://www.instagram.com/valiosasibvs/" rel="noopener" target="_blank">@valiosasibvs</a>
       </div>
+      <div class="m-porta mv-porta" aria-hidden="true"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg></div>
     </div>
   </section>
 
   <section class="faixa faixa--pedra faixa--reta">
     <div class="interno">
-      <h2>Fé, comunhão e propósito</h2>
+      <h2>O que é</h2>
+      <p class="abertura-claro">As Valiosas são a rede de mulheres da IBVS: fé, comunhão e propósito, vividos juntas.</p>
       <ul class="m-cartas m-cartas--3">
         <li><h3>Fé</h3><p>Crescer na Palavra e na oração, juntas.</p></li>
         <li><h3>Comunhão</h3><p>Ninguém caminha sozinha: um lugar para ser ouvida e acolhida.</p></li>
         <li><h3>Propósito</h3><p>Viver e servir com o chamado que Deus deu a cada uma.</p></li>
       </ul>
+
+      <div class="m-participe">
+        <div class="m-participe__quando">
+          <h3>Como participar</h3>
+          <p class="grande" data-texto="mulheres.quando">Comece por um culto</p>
+          <p data-texto="mulheres.quando-obs">Domingo, 10h30 e 18h30. Quarta, 19h30. Procure uma das Valiosas.</p>
+          <p data-mostrar="mulheres.lider" hidden><b>Liderança:</b> <span data-texto="mulheres.lider" data-rotulo="Líder"></span></p>
+        </div>
+        <div class="m-participe__acoes">
+          <a class="acao acao--sol" href="../entrar.html?servir=mulheres">Quero servir</a>
+          <a class="acao acao--linha" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Entrar no grupo da igreja</a>
+          <a class="acao acao--linha" href="https://www.instagram.com/valiosasibvs/" rel="noopener" target="_blank">@valiosasibvs</a>
+          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -120,37 +137,37 @@
       <p class="abertura-claro">Toque para assistir aqui mesmo.</p>
       <div class="insta-grade mv-grade">
         <article class="insta insta--video">
-          <button class="insta__midia insta__tocar mv-capa" type="button" data-ig="valiosasibvs/reel/DewnIMTxIpV" data-titulo="Eu tenho um chamado" aria-label="Assistir aqui: Eu tenho um chamado"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg><i class="video__play" aria-hidden="true"></i></button>
+          <button class="insta__midia insta__tocar" type="button" data-ig="valiosasibvs/reel/DewnIMTxIpV" data-titulo="Eu tenho um chamado" aria-label="Assistir aqui: Eu tenho um chamado"><span class="insta__capa" aria-hidden="true"><img src="../../assets/img/artes/valiosas-reel-eu-tenho-um-chamado.jpg" alt="" width="360" height="521" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><i class="video__play"></i></span><span class="insta__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Reel</span></button>
           <h3>Eu tenho um chamado</h3>
           <p>Para matar a saudade da conferência.</p>
           <a class="vinculo" href="https://www.instagram.com/valiosasibvs/reel/DewnIMTxIpV/" rel="noopener" target="_blank">Abrir no Instagram</a>
         </article>
         <article class="insta insta--video">
-          <button class="insta__midia insta__tocar mv-capa" type="button" data-ig="valiosasibvs/reel/Dcmb80Gh1Vh" data-titulo="Primeira sessão" aria-label="Assistir aqui: Primeira sessão"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg><i class="video__play" aria-hidden="true"></i></button>
+          <button class="insta__midia insta__tocar" type="button" data-ig="valiosasibvs/reel/Dcmb80Gh1Vh" data-titulo="Primeira sessão" aria-label="Assistir aqui: Primeira sessão"><span class="insta__capa" aria-hidden="true"><img src="../../assets/img/artes/valiosas-reel-primeira-sessao.jpg" alt="" width="360" height="521" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><i class="video__play"></i></span><span class="insta__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Reel</span></button>
           <h3>Primeira sessão</h3>
           <p>Como começou a conferência.</p>
           <a class="vinculo" href="https://www.instagram.com/valiosasibvs/reel/Dcmb80Gh1Vh/" rel="noopener" target="_blank">Abrir no Instagram</a>
         </article>
         <article class="insta insta--video">
-          <button class="insta__midia insta__tocar mv-capa" type="button" data-ig="valiosasibvs/reel/DdSSOiZhvef" data-titulo="Uma noite de Rede Valiosas" aria-label="Assistir aqui: Uma noite de Rede Valiosas"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg><i class="video__play" aria-hidden="true"></i></button>
+          <button class="insta__midia insta__tocar" type="button" data-ig="valiosasibvs/reel/DdSSOiZhvef" data-titulo="Uma noite de Rede Valiosas" aria-label="Assistir aqui: Uma noite de Rede Valiosas"><span class="insta__capa" aria-hidden="true"><img src="../../assets/img/artes/valiosas-reel-rede-valiosas.jpg" alt="" width="360" height="521" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><i class="video__play"></i></span><span class="insta__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Reel</span></button>
           <h3>Uma noite de Rede Valiosas</h3>
           <p>Um encontro das mulheres na igreja.</p>
           <a class="vinculo" href="https://www.instagram.com/valiosasibvs/reel/DdSSOiZhvef/" rel="noopener" target="_blank">Abrir no Instagram</a>
         </article>
         <article class="insta insta--video">
-          <button class="insta__midia insta__tocar mv-capa" type="button" data-ig="valiosasibvs/reel/Det4HfHRcYb" data-titulo="Lugar de Filha" aria-label="Assistir aqui: Lugar de Filha"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg><i class="video__play" aria-hidden="true"></i></button>
+          <button class="insta__midia insta__tocar" type="button" data-ig="valiosasibvs/reel/Det4HfHRcYb" data-titulo="Lugar de Filha" aria-label="Assistir aqui: Lugar de Filha"><span class="insta__capa" aria-hidden="true"><img src="../../assets/img/artes/valiosas-reel-lugar-de-filha.jpg" alt="" width="360" height="521" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><i class="video__play"></i></span><span class="insta__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Reel</span></button>
           <h3>Lugar de Filha</h3>
           <p>O convite para a 3ª edição.</p>
           <a class="vinculo" href="https://www.instagram.com/valiosasibvs/reel/Det4HfHRcYb/" rel="noopener" target="_blank">Abrir no Instagram</a>
         </article>
         <article class="insta insta--video">
-          <button class="insta__midia insta__tocar mv-capa" type="button" data-ig="valiosasibvs/reel/Dci4CQJRrZr" data-titulo="Katy Suan com a gente" aria-label="Assistir aqui: Katy Suan com a gente"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg><i class="video__play" aria-hidden="true"></i></button>
+          <button class="insta__midia insta__tocar" type="button" data-ig="valiosasibvs/reel/Dci4CQJRrZr" data-titulo="Katy Suan com a gente" aria-label="Assistir aqui: Katy Suan com a gente"><span class="insta__capa" aria-hidden="true"><img src="../../assets/img/artes/valiosas-reel-katy-suan.jpg" alt="" width="360" height="521" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><i class="video__play"></i></span><span class="insta__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Reel</span></button>
           <h3>Katy Suan com a gente</h3>
           <p>Um momento que ficou marcado.</p>
           <a class="vinculo" href="https://www.instagram.com/valiosasibvs/reel/Dci4CQJRrZr/" rel="noopener" target="_blank">Abrir no Instagram</a>
         </article>
         <article class="insta insta--video">
-          <button class="insta__midia insta__tocar mv-capa" type="button" data-ig="valiosasibvs/reel/DbZEA7hhbhn" data-titulo="Há um recomeço" aria-label="Assistir aqui: Há um recomeço"><svg class="mv-marca" viewBox="0 0 168 168" aria-hidden="true"><path fill="currentColor" d="M84 24l10 10-10 10-10-10zM26 58l27 13 27 70zM84 54l18 19-18 72-18-72zM142 58l-27 13-27 70z"/></svg><i class="video__play" aria-hidden="true"></i></button>
+          <button class="insta__midia insta__tocar" type="button" data-ig="valiosasibvs/reel/DbZEA7hhbhn" data-titulo="Há um recomeço" aria-label="Assistir aqui: Há um recomeço"><span class="insta__capa" aria-hidden="true"><img src="../../assets/img/artes/valiosas-reel-ha-recomeco.jpg" alt="" width="360" height="521" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><i class="video__play"></i></span><span class="insta__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Reel</span></button>
           <h3>Há um recomeço</h3>
           <p>Perdidos também encontram o caminho de volta.</p>
           <a class="vinculo" href="https://www.instagram.com/valiosasibvs/reel/DbZEA7hhbhn/" rel="noopener" target="_blank">Abrir no Instagram</a>
@@ -166,26 +183,6 @@
         <p>&ldquo;A beleza é enganosa, e a formosura é passageira, mas a mulher que teme ao Senhor será elogiada.&rdquo;</p>
         <cite>Provérbios 31:30</cite>
       </blockquote>
-    </div>
-  </section>
-
-  <section class="faixa faixa--pedra">
-    <div class="interno">
-      <!-- TROCAR: nome da líder e datas dos próximos encontros -->
-      <div class="m-participe">
-        <div class="m-participe__quando">
-          <h3>Venha fazer parte da nossa história</h3>
-          <p class="grande" data-texto="mulheres.quando">Comece por um culto</p>
-          <p data-texto="mulheres.quando-obs">Domingo, 10h30 e 18h30. Quarta, 19h30. Procure uma das Valiosas.</p>
-          <p data-mostrar="mulheres.lider" hidden><b>Liderança:</b> <span data-texto="mulheres.lider" data-rotulo="Líder"></span></p>
-        </div>
-        <div class="m-participe__acoes">
-          <a class="acao acao--sol" href="../entrar.html?servir=mulheres">Quero servir</a>
-          <a class="acao acao--linha" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Entrar no grupo da igreja</a>
-          <a class="acao acao--linha" href="https://www.instagram.com/valiosasibvs/" rel="noopener" target="_blank">@valiosasibvs</a>
-          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
-        </div>
-      </div>
     </div>
   </section>
 

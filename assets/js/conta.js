@@ -137,6 +137,21 @@
   }
   // a chave de acesso dura 1h: se venceu, troca pela de renovação e tenta mais uma vez
   var VENCEU = "Sua sessão venceu. Saia e entre de novo.";
+  // vários pedidos vencem juntos: só um troca a chave e os outros esperam por ele (a de
+  // renovação é de uso único; gastá-la várias vezes pode fazer o Supabase derrubar a sessão)
+  var renovando = null;
+  function renovar(vencida) {
+    var s = ler(SESSAO, null);
+    if (!s || !s.renova) return falha(VENCEU);
+    if (s.token !== vencida) return Promise.resolve();   // outro pedido já trocou
+    if (!renovando) renovando = chamar("token?grant_type=refresh_token", { refresh_token: s.renova }).then(function (j) {
+      renovando = null;
+      var atual = ler(SESSAO, null);   // pode ter saído da conta enquanto esperava
+      if (!atual) throw new Error(VENCEU);
+      atual.token = j.access_token; atual.renova = j.refresh_token; gravar(SESSAO, atual);
+    }, function () { renovando = null; throw new Error(VENCEU); });
+    return renovando;
+  }
   function pedir(metodo, caminho, dados, repetindo) {
     var s = ler(SESSAO, null);
     if (!real || !s || !s.token) return falha(VENCEU);
@@ -148,10 +163,7 @@
       .catch(function () { throw new Error("Sem conexão. Confira a internet e tente de novo."); })
       .then(function (r) {
         if (r.status === 401 && !repetindo && s.renova) {
-          return chamar("token?grant_type=refresh_token", { refresh_token: s.renova }).then(function (j) {
-            s.token = j.access_token; s.renova = j.refresh_token; gravar(SESSAO, s);
-            return pedir(metodo, caminho, dados, true);
-          }, function () { return falha(VENCEU); });
+          return renovar(s.token).then(function () { return pedir(metodo, caminho, dados, true); });
         }
         return r.text().then(function (t) {
           var j = null;
@@ -188,6 +200,8 @@
     // se falhar, sobra um arquivo sem uso; não atrapalha quem está publicando
     return cartaz("DELETE", endereco.slice(base.length)).catch(function () {});
   }
+  // chave de renovação que veio no link de senha nova: sem ela a sessão morreria em 1h
+  var renovaDoLink = null;
   // para onde o link do e-mail volta
   function volta() { return "?redirect_to=" + encodeURIComponent(location.origin + location.pathname); }
 
@@ -220,7 +234,7 @@
     },
     novaSenha: function (senha, token) {
       return chamar("user", { password: senha }, token, "PUT")
-        .then(function (j) { return abrirComPapel(sessaoDe({ user: j, access_token: token })); });
+        .then(function (j) { return abrirComPapel(sessaoDe({ user: j, access_token: token, refresh_token: renovaDoLink })); });
     }
   };
 
@@ -244,7 +258,9 @@
       var p = new URLSearchParams(location.hash.slice(1));
       if (p.get("error_code")) return { erro: "Esse link venceu ou já foi usado. Peça outro em \"Esqueci a senha\"." };
       if (real && p.get("type") === "signup" && p.get("access_token")) return { confirmado: p.get("access_token"), renova: p.get("refresh_token") };
-      return real && p.get("type") === "recovery" && p.get("access_token") ? { chave: p.get("access_token") } : null;
+      if (!real || p.get("type") !== "recovery" || !p.get("access_token")) return null;
+      renovaDoLink = p.get("refresh_token");
+      return { chave: p.get("access_token") };
     },
     // login antigo da demonstração (sem token) não vale depois de ligar o servidor
     usuario: function () { var s = ler(SESSAO, null); return real && s && !s.token ? null : s; },

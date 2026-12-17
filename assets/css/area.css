@@ -14,7 +14,7 @@ body[data-pagina="entrar"] main > section.acesso.acesso:not(#_):not(#_):not(#_) 
 
 /* tela média (notebook): mesma banda, com menos folga */
 @media (min-height: 761px) and (max-height: 880px) {
-  body[data-pagina="entrar"] main > section.faixa--titulo.faixa--titulo:not(#_):not(#_):not(#_) { padding-top: .75rem; }
+  body[data-pagina="entrar"] main > section.faixa--titulo.faixa--titulo:not(#_):not(#_):not(#_) { padding-top: 1.75rem; }
   body[data-pagina="entrar"] main > .faixa--titulo h1:not(#_):not(#_) { font-size: 2.4rem; margin-bottom: 0; }
 }
 /* tela baixa: título menor e sem a frase, para cada passo do cadastro caber sem rolar */
@@ -31,7 +31,7 @@ body[data-pagina="entrar"] main > section.acesso.acesso:not(#_):not(#_):not(#_) 
 
 /* Entrar e criar conta */
 .conta { width: 100%; max-width: 30rem; margin-inline: auto; }
-@media (min-width: 620px) { .conta { padding: 1.25rem 1.75rem 1.5rem; background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 24px; box-shadow: var(--lg-brilho), var(--lg-sombra); } }
+@media (min-width: 620px) { .conta { padding: 1.25rem 1.75rem 1.5rem; background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 24px; box-shadow: var(--lg-sombra); } }
 @media (min-width: 620px) and (max-height: 760px) { .conta { padding-block: .5rem .6rem; } .acesso .conta .forma .campo { margin-bottom: .4rem; } .acesso .conta__modos { margin-bottom: .45rem; } .acesso .passos__linha { margin: .25rem 0 .35rem; } }
 .conta__porque { font-weight: 600; font-size: .92rem; line-height: 1.35; margin: 0 0 .75rem; padding: .55rem .9rem; border: 1px solid var(--ambar); border-radius: 12px; }
 .conta__modos { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: .9rem; padding: 4px; border: 1px solid var(--areia); border-radius: 999px; }
@@ -173,7 +173,7 @@ main > .faixa.capa.capa::before, main > .faixa.capa.capa::after { clip-path: ins
 @media (prefers-reduced-motion: reduce) { .painel__menu, .painel__menu.fechando, .painel__menu * { animation: none !important; } .painel__perfil::after { transition: none; } }
 
 main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
-.painel__abas, .admin__abas { position: relative; z-index: 2; display: flex; gap: 4px; margin: -2rem 0 var(--e5); padding: 6px; border: 1px solid var(--lg-borda); border-radius: 999px; background: var(--lg-barra); box-shadow: var(--lg-brilho), var(--lg-sombra); -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8); }
+.painel__abas, .admin__abas { position: relative; z-index: 2; display: flex; gap: 4px; margin: -2rem 0 var(--e5); padding: 6px; border: 1px solid var(--lg-borda); border-radius: 999px; background: var(--lg-barra); box-shadow: var(--lg-sombra); }
 .painel__abas a, .admin__abas a { flex: 1; display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 50px; padding: 0 .6rem; border-radius: 999px; color: var(--grafite-2); text-decoration: none; font-weight: 600; transition: background-color .2s, color .2s; }
 .painel__abas a:hover, .admin__abas a:hover { color: var(--grafite); background: rgba(var(--ambar-rgb), .14); }
 .painel__abas a[aria-current="page"], .admin__abas a[aria-current="page"] { background: var(--ambar); color: #FFF; font-weight: 700; }
@@ -206,7 +206,7 @@ main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
   .painel .inicio .proximo .proximo__hora { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: .6rem; text-align: left; }
   .painel .proximo .proximo__acoes .acao:not([hidden]) { flex: 1 1 12rem; }
 }
-.cartao { margin: 0; padding: clamp(1.25rem, 2.4vw, 1.75rem); background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 24px; box-shadow: var(--lg-brilho), var(--lg-sombra); }
+.cartao { margin: 0; padding: clamp(1.25rem, 2.4vw, 1.75rem); background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 24px; box-shadow: var(--lg-sombra); }
 .painel .cartao h2:not(#_):not(#_) { margin: 0 0 var(--e2); font-size: 1.5rem; }
 .painel .cartao h3 { margin-top: 0; }
 .cartao p { margin: 0 0 var(--e3); }
@@ -221,7 +221,7 @@ main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
 .trecho p { margin: 0 0 var(--e2); font: 600 1.35rem/1.4 var(--serif); }
 /* atalhos como os canais do Contato: porta, nome e uma linha */
 .atalhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); }
-.atalhos a { display: flex; align-items: center; gap: var(--e3); min-height: 5.5rem; padding: var(--e3); text-decoration: none; color: var(--grafite); background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 20px; box-shadow: var(--lg-brilho); transition: border-color .2s; }
+.atalhos a { display: flex; align-items: center; gap: var(--e3); min-height: 5.5rem; padding: var(--e3); text-decoration: none; color: var(--grafite); background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 20px; transition: border-color .2s; }
 .atalhos a:hover, .atalhos a:focus-visible { border-color: var(--ambar); }
 .atalhos a:hover .porta-icone, .atalhos a:focus-visible .porta-icone { background: var(--ambar); }
 .atalhos a:hover svg, .atalhos a:focus-visible svg { color: #FFF; }
@@ -416,7 +416,7 @@ main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
 #servir-opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--e3); }
 .servir__op { position: relative; display: grid; }
 .servir__op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.servir__op > span { display: grid; align-content: start; gap: .3rem; padding: var(--e4); background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 20px; box-shadow: var(--lg-brilho); transition: background-color .2s, border-color .2s; }
+.servir__op > span { display: grid; align-content: start; gap: .3rem; padding: var(--e4); background: var(--lg-fundo); border: 1px solid var(--lg-borda); border-radius: 20px; transition: background-color .2s, border-color .2s; }
 .servir__op small { font-size: .8rem; font-weight: 600; color: var(--grafite-2); }
 .servir__op b { font: 600 1.55rem/1.15 var(--serif); }
 .servir__op span span { font-size: .9rem; line-height: 1.4; color: var(--grafite-2); }

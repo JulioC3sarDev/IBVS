@@ -141,7 +141,7 @@ window.Saude = (function () {
   }
 
   function arquivosDeDados() {
-    return Promise.all(["dados/novidades.json", "dados/videos.json"].map(function (c) {
+    return Promise.all(["dados/novidades.json", "dados/videos.json", "dados/aovivo.json"].map(function (c) {
       return texto(c).then(function (t) {
         try { return { caminho: c, dado: JSON.parse(t) }; } catch (e) { return { caminho: c }; }
       });

@@ -12,7 +12,7 @@
 <meta property="og:title" content="Oração · IBVS">
 <meta property="og:description" content="Envie seu pedido de oração para a equipe de intercessão da Igreja Batista Vale do Senhor.">
 <!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
-<meta property="og:image" content="../assets/img/compartilhar.jpg">
+<meta property="og:image" content="https://julioc3sardev.github.io/IBVS/assets/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="description" content="Envie seu pedido de oração para a equipe de intercessão da Igreja Batista Vale do Senhor.">
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -66,60 +66,82 @@
     </nav>
   </div>
 </header>
+<script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("ibvs-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
 
 <main id="conteudo">
 
   <section class="faixa faixa--noite faixa--titulo">
     <div class="interno">
       <h1 data-texto="oracao.t1">Pedido de oração</h1>
-      <p class="abertura-do-titulo" data-texto="oracao.t2">Quem recebe são os pastores e líderes da igreja. Nada do que você escrever é publicado em lugar nenhum.</p>
+      <p class="abertura-do-titulo" data-texto="oracao.t2">Quem recebe são os pastores da igreja. Nada do que você escrever é publicado em lugar nenhum.</p>
 
     </div>
   </section>
 
   <section class="faixa faixa--pedra">
-    <div class="interno oracao">
-      <aside class="oracao__lado">
-        <blockquote class="oracao__versiculo">
+    <div class="interno prece">
+      <div class="carta">
+        <form class="carta__folha" data-forma="oracao" novalidate>
+          <label class="carta__titulo" for="pedido">Pelo que você quer que a gente ore?</label>
+          <textarea id="pedido" name="pedido" required placeholder="Escreva do seu jeito. Pode ser uma frase só."></textarea>
+
+          <fieldset class="carta__temas">
+            <legend>É sobre <span>(se quiser)</span></legend>
+            <div>
+              <label class="carta__tema"><input type="radio" name="assunto" value="Saúde"><span>Saúde</span></label>
+              <label class="carta__tema"><input type="radio" name="assunto" value="Família"><span>Família</span></label>
+              <label class="carta__tema"><input type="radio" name="assunto" value="Trabalho ou estudos"><span>Trabalho ou estudos</span></label>
+              <label class="carta__tema"><input type="radio" name="assunto" value="Vida espiritual"><span>Vida espiritual</span></label>
+              <label class="carta__tema"><input type="radio" name="assunto" value="Gratidão"><span>Gratidão</span></label>
+              <label class="carta__tema"><input type="radio" name="assunto" value="Outro"><span>Outro</span></label>
+            </div>
+          </fieldset>
+
+          <div class="carta__assina">
+            <label><span>Seu nome</span>
+              <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como te chamamos" required></label>
+            <label><span>WhatsApp ou e-mail</span>
+              <input type="text" id="contato" name="contato" autocomplete="tel" placeholder="Se quiser resposta"></label>
+          </div>
+
+          <p class="recado" role="status"></p>
+
+          <div class="carta__pe">
+            <button class="acao acao--sol" type="submit">Enviar pedido</button>
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+              <span>Só os pastores e a administração do site leem. Se preferir, fale no <a class="vinculo" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">grupo da igreja no WhatsApp</a>.</span>
+            </p>
+          </div>
+        </form>
+
+        <div class="carta__feito" tabindex="-1" hidden>
+          <svg viewBox="0 0 240 130" aria-hidden="true">
+            <g class="carta__raios" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M120 34V10M76 48 61 29M164 48l15-19M51 83 28 73M189 83l23-10"/></g>
+            <path class="carta__sol" fill="currentColor" d="M62 116a58 58 0 0 1 116 0z"/>
+            <path d="M14 117h212" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h2>Recebemos o seu pedido.</h2>
+          <p>Vamos orar por você.</p>
+          <button class="acao acao--linha" type="button" data-outro-pedido>Fazer outro pedido</button>
+        </div>
+      </div>
+
+      <aside class="prece__lado">
+        <blockquote class="prece__versiculo">
           <p>&ldquo;Não andem ansiosos por coisa alguma, mas em tudo, por meio da oração e da súplica, com ação de graças, apresentem os seus pedidos a Deus.&rdquo;</p>
           <cite>Filipenses 4:6</cite>
         </blockquote>
-        <p class="oracao__junto" data-texto="oracao.t3">Prefere orar com a gente? Toda terça, às 14h, tem círculo de oração na igreja.</p>
+
+        <h2 class="prece__depois" data-texto="oracao.t4">Depois que você envia</h2>
+        <ol class="prece__passos">
+          <li><b data-texto="oracao.t5">Os pastores leem</b><span data-texto="oracao.t6">O pedido chega só aos pastores.</span></li>
+          <li><b data-texto="oracao.t7">A gente ora</b><span data-texto="oracao.t8">Seu pedido entra nas nossas orações.</span></li>
+          <li><b data-texto="oracao.t9">Se quiser, falamos com você</b><span data-texto="oracao.t10">Deixe um WhatsApp ou e-mail e alguém pode responder.</span></li>
+        </ol>
+
+        <p class="prece__junto" data-texto="oracao.t3">Prefere orar com a gente? Toda terça, às 14h, tem círculo de oração na igreja.</p>
       </aside>
-      <div class="oracao__form">
-          <form class="forma" data-forma="oracao" novalidate>
-            <p class="recado" role="status"></p>
-
-            <div class="campo campo--pedido">
-              <label for="pedido">Pelo que você quer que a gente ore?</label>
-              <textarea id="pedido" name="pedido" required></textarea>
-            </div>
-
-            <fieldset class="assuntos">
-              <legend>Sobre o quê</legend>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Saúde"><span>Saúde</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Família"><span>Família</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Trabalho ou estudos"><span>Trabalho ou estudos</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Vida espiritual"><span>Vida espiritual</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Gratidão"><span>Gratidão</span></label>
-              <label class="assuntos__op"><input type="radio" name="assunto" value="Outro"><span>Outro</span></label>
-            </fieldset>
-
-            <div class="oracao__duplo">
-              <div class="campo">
-                <label for="nome">Seu nome</label>
-                <input type="text" id="nome" name="nome" autocomplete="name" required>
-              </div>
-              <div class="campo">
-                <label for="contato">WhatsApp ou e-mail</label>
-                <input type="text" id="contato" name="contato" autocomplete="tel">
-              </div>
-            </div>
-
-          <p class="forma-aviso">Só os pastores, os líderes e a administração do site leem. Se preferir, fale no <a class="vinculo" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">grupo da igreja no WhatsApp</a>.</p>
-          <button class="acao acao--sol" type="submit">Enviar pedido</button>
-          </form>
-      </div>
     </div>
   </section>
 </main>

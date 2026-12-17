@@ -5,7 +5,7 @@
   "use strict";
 
   /* ---- Vinheta de abertura (só na home) ----
-     A animação dura 6s (variável --tempo no CSS) e some em seguida.
+     A logo se desenha e se abre para a home (~1,9s); toque ou tecla pula.
      Roda uma vez por sessão do navegador.
      Para rodar sempre, troque a linha do sessionStorage por: var jaViu = false; */
   var vinheta = document.getElementById("vinheta");
@@ -27,24 +27,24 @@
       var encerrar = function () {
         if (encerrada || !vinheta) return;
         encerrada = true;
-        // a home entra em cena por baixo da porta que se dissolve
+        document.removeEventListener("keydown", encerrar);
+        // a home entra em cena por baixo
         document.body.classList.add("vinheta-fim");
         vinheta.classList.add("vinheta--saindo");
         setTimeout(function () {
           if (vinheta) vinheta.remove();
           vinheta = null;
           document.body.classList.remove("vinheta-ativa");
-        }, 950);
+        }, 520);
       };
 
-      var pular = document.getElementById("pular-vinheta");
-      if (pular) pular.addEventListener("click", encerrar);
+      vinheta.addEventListener("click", encerrar);
+      document.addEventListener("keydown", encerrar);
 
-      // Quando a porta termina de crescer e cobre a tela, a vinheta some e
-      // deixa o site aparecer. O setTimeout é a rede de segurança.
-      var nome = vinheta.querySelector(".vinheta__nome");
-      if (nome) nome.addEventListener("animationend", function () { setTimeout(encerrar, 500); });
-      setTimeout(encerrar, 3200);
+      // termina logo depois de a logo encher; o setTimeout é a rede de segurança
+      var ultima = vinheta.querySelector(".v-inteira");
+      if (ultima) ultima.addEventListener("animationend", function () { setTimeout(encerrar, 120); });
+      setTimeout(encerrar, 2500);
     }
   }
 
@@ -70,7 +70,8 @@
   window.addEventListener("scroll", function () {
     if (!agendado) { agendado = true; requestAnimationFrame(atualizarRolagem); }
   }, { passive: true });
-  atualizarRolagem();
+  // no quadro seguinte: medir a página aqui obrigaria o navegador a calcular o layout duas vezes
+  requestAnimationFrame(atualizarRolagem);
 
   /* ---- Economia: animações que repetem para sempre ficam paradas quando a seção está fora da tela ---- */
   if ("IntersectionObserver" in window) {
@@ -78,6 +79,71 @@
       itens.forEach(function (i) { i.target.classList.toggle("pausada", !i.isIntersecting); });
     }, { rootMargin: "80px 0px" });
     Array.prototype.forEach.call(document.querySelectorAll("main > *"), function (el) { observaTela.observe(el); });
+  }
+
+  /* ---- Revelar ao rolar ----
+     Só o que começa abaixo da tela entra subindo, uma vez; o que chega junto entra em
+     cascata. Usa a Web Animations API: não deixa classe nem estilo no elemento, e se o
+     navegador não tiver os recursos, tudo simplesmente já aparece parado. */
+  if (!reduzido && "IntersectionObserver" in window && "animate" in Element.prototype && !document.body.hasAttribute("data-pagina")) {
+    var REVELA = [
+      "main > section:not(:first-child) h2", "main > section:not(:first-child) h2 + p",
+      ".quadro", ".destinos li", ".novidade", ".bento__item", ".casa-nomes", ".lista-arco > li", ".encontro",
+      ".mcard", ".video", ".insta-grade > *", ".portinhas > *", ".visita", ".rota", ".canais > *", ".oracao__form", ".oracao__lado",
+      ".faixa--jesus .interno", ".m-pilares li", ".m-cartas li", ".m-participe", ".m-outros__lista li", ".m-versiculo blockquote"
+    ].join(",");
+    var esperando = new Map(), jaVistos = new WeakSet();
+    var observaRevela = new IntersectionObserver(function (itens) {
+      var n = 0;
+      itens.forEach(function (i) {
+        if (!i.isIntersecting) return;
+        var anim = esperando.get(i.target);
+        observaRevela.unobserve(i.target);
+        esperando.delete(i.target);
+        if (!anim) return;
+        anim.effect.updateTiming({ delay: Math.min(n++, 6) * 80 });
+        anim.play();
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    var preparaRevela = function () {
+      // primeiro só mede, depois só anima: intercalar faz o navegador recalcular a página a cada elemento
+      var abaixo = [], dobra = window.innerHeight * .94;
+      Array.prototype.forEach.call(document.querySelectorAll(REVELA), function (el) {
+        if (jaVistos.has(el) || !el.getClientRects().length) return;
+        jaVistos.add(el);
+        if (el.classList.contains("video--entra") || el.closest("[data-todos]") || el.closest(".palco .painel--entra")) return;
+        if (el.getBoundingClientRect().top >= dobra) abaixo.push(el);
+      });
+      abaixo.forEach(function (el) {
+        var pai = el.parentElement.closest(REVELA);
+        if (pai && esperando.has(pai)) return;
+        var anim = el.animate(
+          [{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 800, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }
+        );
+        anim.pause();
+        anim.currentTime = 0;
+        esperando.set(el, anim);
+        observaRevela.observe(el);
+      });
+    };
+    var soltaRevela = function (dentroDe) {
+      esperando.forEach(function (anim, el) {
+        if (dentroDe && !el.contains(dentroDe)) return;
+        anim.cancel(); observaRevela.unobserve(el); esperando.delete(el);
+      });
+    };
+    requestAnimationFrame(preparaRevela);
+    // novidades, vídeos e agenda chegam depois (banco ou JSON); seções escondidas aparecem depois
+    var revelaAgendado = false;
+    new MutationObserver(function () {
+      if (revelaAgendado) return;
+      revelaAgendado = true;
+      requestAnimationFrame(function () { revelaAgendado = false; preparaRevela(); });
+    }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    // quem navega pelo teclado ou imprime nunca encontra conteúdo invisível
+    document.addEventListener("focusin", function (e) { soltaRevela(e.target); });
+    window.addEventListener("beforeprint", function () { soltaRevela(); });
   }
 
   /* ---- Menu no celular ---- */
@@ -182,7 +248,7 @@
     var marca = document.querySelector(".abas__marca");
     var palco = document.querySelector(".palco");
     var atual = null;       // id do painel visível
-    var trocando = false;
+    var trocando = false, tSai = 0, tEntra = 0;
     var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // a pílula laranja desliza até a aba escolhida
     var moverMarca = function () {
@@ -194,6 +260,17 @@
     // Troca de painel em três tempos: o atual some (.2s), a altura do palco
     // acompanha o novo conteúdo e o novo entra. Nunca há dois painéis ao mesmo tempo.
     var mostrar = function (id, foco, semAnimar) {
+      // clicou de novo no meio da troca: encerra a animação e vai direto para a aba pedida
+      if (trocando) {
+        clearTimeout(tSai); clearTimeout(tEntra);
+        trocando = false; semAnimar = true; atual = null;
+        palco.style.height = "";
+        Array.prototype.forEach.call(abas, function (aba) {
+          var p = document.getElementById(aba.getAttribute("aria-controls"));
+          p.classList.remove("painel--sai", "painel--entra");
+          p.hidden = p.id !== id;
+        });
+      }
       if (id === atual) return;
       var ordem = Array.prototype.map.call(abas, function (a) { return a.getAttribute("aria-controls"); });
       var dir = atual ? (ordem.indexOf(id) > ordem.indexOf(atual) ? 1 : -1) : 1;
@@ -220,7 +297,7 @@
       palco.style.height = palco.offsetHeight + "px";
       palco.style.setProperty("--dir", dir);
       velho.classList.add("painel--sai");
-      setTimeout(function () {
+      tSai = setTimeout(function () {
         velho.hidden = true;
         velho.classList.remove("painel--sai");
         novo.hidden = false;
@@ -229,7 +306,7 @@
         void palco.offsetHeight;
         palco.style.height = alvo + "px";
         atual = id;
-        setTimeout(function () {
+        tEntra = setTimeout(function () {
           novo.classList.remove("painel--entra");
           palco.style.height = "";
           trocando = false;
@@ -239,13 +316,12 @@
     Array.prototype.forEach.call(abas, function (aba, i) {
       aba.addEventListener("click", function () {
         var id = aba.getAttribute("aria-controls");
-        if (trocando) return;
         mostrar(id);
         history.replaceState(null, "", "#" + id);
       });
       aba.addEventListener("keydown", function (e) {
         var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (!d || trocando) return;
+        if (!d) return;
         e.preventDefault();
         var prox = abas[(i + d + abas.length) % abas.length];
         mostrar(prox.getAttribute("aria-controls"), true);
@@ -358,18 +434,25 @@
     var desenharAno = function () {
       if (!gradeAno) return;
       var anoAtual = hoje.getFullYear();
-      document.getElementById("ano-titulo").textContent = "Agenda de " + anoAtual;
-      var mesesCom = MESES.map(function (nome, m) {
-        var itens = eventos.filter(function (e) { return e.ano === anoAtual && e.mes === m; })
-                           .sort(function (a, b) { return a.dia - b.dia; });
-        if (!itens.length) return "";
-        var num = (m + 1 < 10 ? "0" : "") + (m + 1);
-        return '<section class="ano__mes' + (m === hoje.getMonth() ? " ano__mes--agora" : "") + '" style="--i:' + m + '">' +
-          '<span class="ano__num" aria-hidden="true">' + num + "</span><h3>" + nome + "</h3>" +
-          "<ul>" + itens.map(function (e) { return "<li><b>" + e.dia + "</b>" + limpo(e.texto) + "</li>"; }).join("") + "</ul></section>";
-      }).join("");
-      var vemAi = eventos.some(function (e) { return e.ano === anoAtual && (e.mes > hoje.getMonth() || (e.mes === hoje.getMonth() && e.dia >= hoje.getDate())); });
-      gradeAno.innerHTML = (vemAi ? "" : '<p class="ano__aviso">Por enquanto não há evento especial marcado daqui para o fim do ano. Os encontros da semana seguem nos mesmos horários.</p>') + mesesCom;
+      // o ano em curso e os seguintes que já tenham evento: em dezembro, janeiro aparece aqui
+      var anos = [anoAtual];
+      eventos.forEach(function (e) { if (e.ano > anoAtual && anos.indexOf(e.ano) < 0) anos.push(e.ano); });
+      anos.sort();
+      document.getElementById("ano-titulo").textContent = "Agenda de " + anos.join(" e ");
+      var i = 0, mesesCom = "";
+      anos.forEach(function (ano) {
+        mesesCom += MESES.map(function (nome, m) {
+          var itens = eventos.filter(function (e) { return e.ano === ano && e.mes === m; })
+                             .sort(function (a, b) { return a.dia - b.dia; });
+          if (!itens.length) return "";
+          var num = (m + 1 < 10 ? "0" : "") + (m + 1);
+          return '<section class="ano__mes' + (ano === anoAtual && m === hoje.getMonth() ? " ano__mes--agora" : "") + '" style="--i:' + (i++) + '">' +
+            '<span class="ano__num" aria-hidden="true">' + num + "</span><h3>" + nome + (ano === anoAtual ? "" : " de " + ano) + "</h3>" +
+            "<ul>" + itens.map(function (e) { return "<li><b>" + e.dia + "</b>" + limpo(e.texto) + "</li>"; }).join("") + "</ul></section>";
+        }).join("");
+      });
+      var vemAi = eventos.some(function (e) { return e.ano > anoAtual || (e.ano === anoAtual && (e.mes > hoje.getMonth() || (e.mes === hoje.getMonth() && e.dia >= hoje.getDate()))); });
+      gradeAno.innerHTML = (vemAi ? "" : '<p class="ano__aviso">Por enquanto não há evento especial marcado. Os encontros da semana seguem nos mesmos horários.</p>') + mesesCom;
     };
     desenharAno();
     document.addEventListener("ibvs:agenda", function () { lerDados(); desenharMes(1); desenharAno(); });
@@ -409,12 +492,10 @@
       var inicioHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
       var inicioDia = new Date(melhor.quando.getFullYear(), melhor.quando.getMonth(), melhor.quando.getDate());
       var dias = Math.round((inicioDia - inicioHoje) / 86400000);
-      var rotulo = dias === 0 ? "Hoje" : dias === 1 ? "Amanhã" : "Em " + dias + " dias";
       var nomeEl = melhor.linha.querySelector(".encontro__nome");
       var nome = nomeEl ? nomeEl.firstChild.textContent.trim() : "";
       var preencher = function (sel, texto) { var el = cartao.querySelector(sel); if (el && texto) el.textContent = texto; };
       var MESES_CURTOS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-      preencher("[data-p-quando]", rotulo);
       preencher("[data-p-nome]", nome);
       preencher("[data-p-dia]", NOMES[melhor.dia]);
       preencher("[data-p-hora]", melhor.hora);
@@ -424,20 +505,13 @@
       proximo = { quando: melhor.quando, conhecida: melhor.conhecida, dia: melhor.dia, nome: nome };
       melhor.linha.classList.add("encontro--proximo");
 
-      // contagem regressiva (só quando o horário já foi preenchido)
-      var contagem = cartao.querySelector("[data-p-contagem]");
-      var atualizarContagem = function () {
-        if (!contagem) return;
-        if (!melhor.conhecida) { contagem.innerHTML = rotulo + " &middot; horário a confirmar"; return; }
-        var falta = Math.max(0, melhor.quando - new Date());
-        var min = Math.floor(falta / 60000), h = Math.floor(min / 60), d = Math.floor(h / 24);
-        if (falta === 0) { contagem.innerHTML = "<b>Está acontecendo agora</b>"; return; }
-        if (d >= 1) contagem.innerHTML = "Começa em <b>" + d + (d === 1 ? " dia" : " dias") + "</b> e <b>" + (h % 24) + " h</b>";
-        else if (h >= 1) contagem.innerHTML = "Começa em <b>" + h + "&nbsp;h " + (min % 60) + "&nbsp;min</b>";
-        else contagem.innerHTML = "Começa em <b>" + min + "&nbsp;min</b>";
+      // sem contador (a pedido): o selo só muda quando o encontro começa
+      var atualizarSelo = function () {
+        var agora = melhor.conhecida && melhor.quando <= new Date();
+        preencher("[data-p-quando]", agora ? "Acontecendo agora" : "Próximo encontro");
       };
-      atualizarContagem();
-      if (melhor.conhecida) relogio = setInterval(atualizarContagem, 30000);
+      atualizarSelo();
+      if (melhor.conhecida) relogio = setInterval(atualizarSelo, 30000);
 
       // a semana numa linha: dias com encontro e o próximo
       var faixa = cartao.querySelector("[data-p-semana]");
@@ -524,9 +598,26 @@
       dizer("Enviando…", true);
       Site.enviar("mensagens", dados).then(function () {
         forma.reset();
+        var feito = oracao && forma.parentNode.querySelector(".carta__feito");
+        if (feito) {
+          dizer("", true); recado.className = "recado";
+          forma.hidden = true; feito.hidden = false;
+          feito.focus({ preventScroll: true });
+          feito.scrollIntoView({ block: "center" });
+          return;
+        }
         dizer(oracao ? "Recebemos o seu pedido. Vamos orar por você." : "Recebemos a sua mensagem. Obrigado por escrever.", true);
       }, function (erro) { dizer(erro.message + " Seu texto continua na tela."); })
         .then(function () { if (botao) botao.disabled = false; });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-outro-pedido]"), function (b) {
+    b.addEventListener("click", function () {
+      var carta = b.closest(".carta");
+      carta.querySelector(".carta__feito").hidden = true;
+      carta.querySelector("form").hidden = false;
+      carta.querySelector("textarea").focus();
     });
   });
 
@@ -546,18 +637,75 @@
       }, function () { avisa(semCopia); });
     });
   });
-  /* Vídeos do YouTube: o player só carrega ao tocar (poupa dados) */
+  /* Vídeos do YouTube: o player só carrega ao tocar (poupa dados) e cresce a partir do cartão até o
+     centro da tela. Ao fechar (X, Esc, toque fora ou o "voltar"), volta para o cartão. */
+  var janelaYt = null;
+  function caminhoYt(cartao, caixa) {
+    var de = cartao.getBoundingClientRect(), para = caixa.getBoundingClientRect();
+    return 'translate(' + (de.left - para.left) + 'px,' + (de.top - para.top) + 'px) scale(' + (de.width / para.width) + ',' + (de.height / para.height) + ')';
+  }
+  function podeAnimarYt() {
+    return !!document.body.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function teclaYt(e) {
+    if (!janelaYt) return;
+    if (e.key === 'Escape') { e.preventDefault(); fechaYt(); }
+  }
+  function fechaYt(peloVoltar) {
+    var y = janelaYt;
+    if (!y) return;
+    janelaYt = null;
+    document.removeEventListener('keydown', teclaYt);
+    if (peloVoltar !== true && history.state && history.state.video) history.back();
+    var acabar = function () {
+      y.janela.remove();
+      y.botao.style.visibility = '';
+      document.documentElement.classList.remove('reel-aberto');
+      y.botao.focus({ preventScroll: true });
+    };
+    y.quadro.remove();
+    if (!podeAnimarYt() || !y.botao.isConnected) { acabar(); return; }
+    y.janela.classList.add('yt--saindo');
+    y.caixa.animate([{ transform: 'none' }, { transform: caminhoYt(y.botao, y.caixa) }],
+      { duration: 380, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' }).onfinish = acabar;
+  }
+  function abreYt(b) {
+    if (janelaYt) return;
+    var titulo = b.getAttribute('data-titulo');
+    var j = document.createElement('div');
+    j.className = 'yt'; j.setAttribute('role', 'dialog'); j.setAttribute('aria-modal', 'true'); j.setAttribute('aria-label', titulo);
+    var fundo = document.createElement('div'); fundo.className = 'yt__fundo';
+    fundo.addEventListener('click', function () { fechaYt(); });
+    var caixa = document.createElement('div'); caixa.className = 'yt__caixa';
+    var capa = b.querySelector('img');
+    if (capa) caixa.style.backgroundImage = 'url("' + (capa.currentSrc || capa.src) + '")';
+    var fechar = document.createElement('button');
+    fechar.type = 'button'; fechar.className = 'reel__fechar yt__fechar'; fechar.setAttribute('aria-label', 'Fechar vídeo');
+    fechar.innerHTML = '<span aria-hidden="true"></span>';
+    fechar.addEventListener('click', function () { fechaYt(); });
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = titulo;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.className = 'yt__quadro';
+    f.addEventListener('load', function () { f.classList.add('yt__quadro--pronto'); });
+    caixa.appendChild(f);
+    j.appendChild(fundo); j.appendChild(caixa); j.appendChild(fechar);
+    document.body.appendChild(j);
+    janelaYt = { janela: j, caixa: caixa, quadro: f, botao: b };
+    document.documentElement.classList.add('reel-aberto');
+    document.addEventListener('keydown', teclaYt);
+    history.pushState({ video: true }, '');
+    if (podeAnimarYt()) {
+      caixa.animate([{ transform: caminhoYt(b, caixa) }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    }
+    b.style.visibility = 'hidden';
+    fechar.focus({ preventScroll: true });
+  }
+  window.addEventListener('popstate', function () { fechaYt(true); });
   function ligarVideo(b) {
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
-      f.title = b.getAttribute('data-titulo');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.className = 'video__quadro';
-      b.replaceWith(f);
-      f.focus();
-    });
+    b.addEventListener('click', function () { abreYt(b); });
   }
   document.querySelectorAll('.video__tocar').forEach(ligarVideo);
 
@@ -573,7 +721,10 @@
     b.setAttribute('aria-label', 'Assistir: ' + v.titulo);
     var img = document.createElement('img');
     img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
-    img.width = 480; img.height = 360; img.loading = 'lazy'; img.alt = '';
+    img.width = 480; img.height = 360; img.loading = 'lazy'; img.decoding = 'async';
+    // a miniatura surge num fundido quando chega, em vez de estalar
+    img.className = 'video__capa';
+    img.onload = img.onerror = function () { img.classList.add('video__capa--pronta'); }; img.alt = '';
     var play = document.createElement('span');
     play.className = 'video__play';
     play.setAttribute('aria-hidden', 'true');
@@ -601,10 +752,27 @@
         .then(function (itens) { return itens.length ? { itens: itens } : doArquivo(); })
         .catch(doArquivo);
     };
-    doBanco()
-      .then(function (d) {
+    // em Assista a lista sai dos arquivos do site, sem esperar o banco nem as miniaturas; o banco é conferido por trás
+    var todosDeUma = blocoVideos.hasAttribute('data-todos');
+    var mostrarGrade = function () { blocoVideos.classList.add('videos--pronta'); };
+    // na home as miniaturas escritas no HTML esperam a lista: o rodízio costuma trocá-las, e baixar as duas levas gasta dados
+    var reservas = todosDeUma ? [] : Array.prototype.map.call(blocoVideos.querySelectorAll('img[src]'), function (img) {
+      var src = img.getAttribute('src'); img.removeAttribute('src');
+      return function () { if (!img.getAttribute('src')) img.setAttribute('src', src); };
+    });
+    var soltarReservas = function () { reservas.forEach(function (f) { f(); }); };
+    if (reservas.length) setTimeout(soltarReservas, 4000);
+    if (todosDeUma) setTimeout(mostrarGrade, 8000);
+    // em Assista entram também os cultos ao vivo do canal (dados/aovivo.json: id, título, descrição, filtro, data)
+    var aoVivo = !todosDeUma ? Promise.resolve([]) : fetch(rVid + 'dados/aovivo.json')
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; });
+    var bancoDepois = todosDeUma ? doBanco() : null;
+    Promise.all([todosDeUma ? doArquivo().catch(function () { return bancoDepois; }) : doBanco(), aoVivo])
+      .then(function (partes) {
+        var d = partes[0];
         var lista = (d.itens || []).filter(function (v) { return v.id && v.titulo; });
-        if (lista.length < 3) return;
+        if (lista.length < 3) { soltarReservas(); mostrarGrade(); return; }
         if (blocoVideos.hasAttribute('data-rodizio')) {
           var n = parseInt(blocoVideos.getAttribute('data-rodizio'), 10) || 3;
           var ini = 0;
@@ -618,40 +786,99 @@
           escolhidos.forEach(function (v) { blocoVideos.appendChild(montarVideo(v)); });
           return;
         }
+        var comAoVivo = function (itens) {
+          var tem = {}, junta = itens.filter(function (v) { return v.id && v.titulo; });
+          junta.forEach(function (v) { tem[v.id] = true; });
+          partes[1].forEach(function (v) {
+            if (!tem[v[0]]) junta.push({ id: v[0], titulo: v[1], texto: v[2], tag: v[3], data: v[4] });
+          });
+          return junta;
+        };
+        var assinatura = function (l) {
+          return l.map(function (v) { return [v.id, v.titulo, v.texto, v.tag].join('|'); }).sort().join('\n');
+        };
+        lista = comAoVivo(lista);
         var filtros = document.querySelector('.filtros');
-        var mais = document.querySelector('[data-mais]');
-        var tag = 'Todas', limite = 9;
-        function desenhar(apartir) {
+        var POR_VEZ = 24, limite = POR_VEZ;
+        var mais = document.createElement('p');
+        mais.className = 'videos__mais';
+        mais.innerHTML = '<button type="button" class="acao acao--linha">Ver mais cultos</button>';
+        blocoVideos.parentNode.insertBefore(mais, blocoVideos.nextSibling);
+        var tag = 'Todas';
+        var semPonto = function (t) { return (t || '').replace(/\.\s*$/, ''); };
+        var maiuscula = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+        /* Ordem de lançamento no YouTube, do mais novo para o mais antigo. O YouTube não informa a data
+           sem chave de API, então ela fica aqui (até o minuto). Vídeo cadastrado depois, ainda sem data, vem primeiro. */
+        var lancado = {
+          'sXcTBNleJFc': '2025-05-20 22:00', '6AxgsadSyek': '2025-02-18 22:30', 'nMLjfGqogL0': '2025-01-10 13:19',
+          'Fwk4KccUd0Y': '2025-01-07 20:54', 'vvZzB0avITM': '2025-01-07 20:43', 'p0MnLr0j-Fw': '2024-12-18 20:08',
+          'dWbxgb2Q2eA': '2024-12-18 20:08', 'ekPfpogA75g': '2024-12-18 20:08', 'HeKiyAbZsyw': '2024-08-26 13:23',
+          'knmZgjMO-xE': '2024-08-26 13:15', '269Lu1vppuc': '2024-08-26 00:43', 'yMoQVHxl2lw': '2024-08-25 18:44',
+          'v6r6C7MMrv8': '2023-10-10 01:37', 'TuOsxZ2Zwe8': '2023-09-20 21:15', 'RnpPczUu9xA': '2023-09-05 01:31',
+          'S_RCIyL6RiA': '2023-06-08 20:28', 'JUZLA9wTyv8': '2022-08-18 21:00', 'SeqZv9G-zTA': '2022-08-18 21:00',
+          'BZ5hgmId3mE': '2022-08-18 21:00', 'z5phUms3emQ': '2022-08-18 21:00', 'IKOM81cNayM': '2021-03-22 16:10',
+          's-9DjurSrDc': '2020-12-31 23:05', 'PNMZJUIYX3g': '2020-05-14 17:32'
+        };
+        // empate (subidos no mesmo minuto): ordem do título e da descrição (sessão 1, 2, 3...)
+        function ordenar(vis) {
+          return vis.sort(function (x, y) {
+            var dx = lancado[x.id] || x.data || '9', dy = lancado[y.id] || y.data || '9';
+            if (dx !== dy) return dx < dy ? 1 : -1;
+            return (x.titulo + x.texto).localeCompare(y.titulo + y.texto, 'pt');
+          });
+        }
+        function desenhar(animar) {
           var vis = lista.filter(function (v) { return tag === 'Todas' || v.tag === tag; });
           blocoVideos.textContent = '';
-          vis.slice(0, limite).forEach(function (v, i) {
+          ordenar(vis);
+          juntar(vis, 0, animar);
+        }
+        function juntar(vis, de, animar) {
+          vis.slice(de, limite).forEach(function (v, i) {
             var el = montarVideo(v);
-            // só entram com animação os cartões novos (filtro: todos; "ver mais": os acrescentados)
-            if (apartir !== null && i >= (apartir || 0)) { el.classList.add('video--entra'); el.style.setProperty('--i', Math.min(i - (apartir || 0), 8)); }
+            if (animar) { el.classList.add('video--entra'); el.style.setProperty('--i', Math.min(i, 8)); }
             blocoVideos.appendChild(el);
           });
-          if (mais) mais.hidden = vis.length <= limite;
+          mais.hidden = vis.length <= limite;
         }
+        mais.firstChild.addEventListener('click', function () {
+          var de = limite;
+          limite += POR_VEZ;
+          juntar(ordenar(lista.filter(function (v) { return tag === 'Todas' || v.tag === tag; })), de, true);
+          var novo = blocoVideos.children[de] && blocoVideos.children[de].querySelector('button');
+          if (novo) novo.focus({ preventScroll: true });
+        });
         if (filtros) {
-          var tags = ['Todas'];
-          lista.forEach(function (v) { if (v.tag && tags.indexOf(v.tag) < 0) tags.push(v.tag); });
+          // "Cultos" não vira filtro: tudo ali é culto. Esses vídeos aparecem em Todas
+          var tags = ['Todas'], ordem = ['Celebração', 'Edificação', 'Oração', 'Estudos', 'Conferências', 'Mulheres', 'Homens', 'Jovens', 'Casais'];
+          lista.forEach(function (v) { if (v.tag && v.tag !== 'Cultos' && tags.indexOf(v.tag) < 0) tags.push(v.tag); });
+          var peso = function (t) { if (t === 'Todas') return -1; var i = ordem.indexOf(t); return i < 0 ? 99 : i; };
+          tags.sort(function (a, b) { return peso(a) - peso(b); });
+          filtros.textContent = '';
           tags.forEach(function (t) {
             var b = document.createElement('button');
             b.type = 'button'; b.className = 'filtro'; b.textContent = t;
             b.setAttribute('aria-pressed', t === tag ? 'true' : 'false');
             b.addEventListener('click', function () {
-              tag = t; limite = 9;
+              tag = t;
+              limite = POR_VEZ;
               filtros.querySelectorAll('.filtro').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-              desenhar();
+              desenhar(true);
             });
             filtros.appendChild(b);
           });
           filtros.hidden = false;
         }
-        if (mais) mais.addEventListener('click', function () { var ant = limite; limite += 9; desenhar(ant); });
-        desenhar(null);
+        desenhar(true);
+        mostrarGrade();
+        if (bancoDepois) bancoDepois.then(function (b) {
+          var nova = comAoVivo(b.itens || []);
+          if (assinatura(nova) === assinatura(lista)) return;
+          lista = nova;
+          desenhar(false);
+        }, function () {});
       })
-      .catch(function () {});
+      .catch(function () { soltarReservas(); mostrarGrade(); });
   }
 
   /* Reels do Instagram: abrem numa janela por cima da página (a página não muda de tamanho nem de posição).
@@ -796,7 +1023,10 @@
      acontece com intenção, para não gastar dados de quem não clicou. */
   (function () {
     var feitos = {};
-    var extras = { 'sobre.html': ['../assets/img/artes/banner-ibvs-1200.jpg', '../assets/img/artes/pastores-casal.jpg'] };
+    // o banner é o mesmo que o srcset do Sobre vai escolher nesta tela
+    var precisa = (window.innerWidth <= 760 ? 1066 : 1132) * (window.devicePixelRatio || 1);
+    var banner = [1200, 1800, 2600].filter(function (w) { return w >= precisa; })[0] || 3600;
+    var extras = { 'sobre.html': ['../assets/img/artes/banner-ibvs-' + banner + '.webp', '../assets/img/artes/pastores-casal.webp'] };
     function adianta(url, tipo) {
       if (feitos[url]) return; feitos[url] = 1;
       var l = document.createElement('link');
@@ -836,18 +1066,6 @@
     dataImersao.textContent = "Sábado, " + proximaImersao.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + ", 19h";
   }
 
-  /* ---------- Vidro líquido: a luz do cartão acompanha o mouse (só com mouse) ---------- */
-  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-    var VIDROS = ".quadro, .pastores li, .bento__item, .lista-arco > li, .destinos li, .mcard, .novidade, .m-cartas li, .m-participe, .m-outros__lista a, .proximo, .faixa--jesus .interno, .oracao__form, .casa-nomes, .visita, .rota";
-    document.addEventListener("pointermove", function (e) {
-      var v = e.target.closest && e.target.closest(VIDROS);
-      if (!v) return;
-      var r = v.getBoundingClientRect();
-      v.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      v.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
-  }
-
   /* ---------- Tema claro/escuro ---------- */
   var barraTopo = document.querySelector(".topo__interno");
   if (barraTopo) {
@@ -867,7 +1085,20 @@
     botaoTema.addEventListener("click", function () {
       var claro = document.documentElement.getAttribute("data-tema") !== "claro";
       try { localStorage.setItem("ibvs-tema", claro ? "claro" : "escuro"); } catch (e) {}
-      aplicarTema(claro);
+      if (!document.startViewTransition || reduzido) { aplicarTema(claro); return; }
+      // o tema novo abre em círculo a partir do botão
+      var r = botaoTema.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var raiz = document.documentElement;
+      raiz.classList.add("troca-tema");
+      var troca = document.startViewTransition(function () { aplicarTema(claro); });
+      troca.ready.then(function () {
+        raiz.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + raio + "px at " + x + "px " + y + "px)"] },
+          { duration: 650, easing: "cubic-bezier(.65, 0, .35, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }, function () {});
+      troca.finished.finally(function () { raiz.classList.remove("troca-tema"); });
     });
     var aplicarTema = function (claro) {
       if (claro) document.documentElement.setAttribute("data-tema", "claro");
@@ -881,6 +1112,6 @@
       aplicarTema(salvo === "claro");
     });
     barraTopo.insertBefore(botaoTema, barraTopo.querySelector(".menu-botao, .menu__botao, [aria-controls='menu']"));
-    pintarTema();
+    requestAnimationFrame(pintarTema);
   }
 })();

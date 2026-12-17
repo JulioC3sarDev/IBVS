@@ -12,7 +12,7 @@
 <meta property="og:title" content="Ação social · IBVS">
 <meta property="og:description" content="Ação social, ministério no bairro da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. O cuidado da igreja com o bairro.">
 <!-- TROCAR: quando o site tiver endereço, usar a URL completa da imagem -->
-<meta property="og:image" content="../../assets/img/compartilhar.jpg">
+<meta property="og:image" content="https://julioc3sardev.github.io/IBVS/assets/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="description" content="Ação social, ministério no bairro da Igreja Batista Vale do Senhor, em Dois Unidos, Recife. O cuidado da igreja com o bairro.">
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/ministerios.css">
 </head>
@@ -68,25 +68,50 @@
     </nav>
   </div>
 </header>
+<script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("ibvs-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
 
 <main id="conteudo">
 
-  <section class="faixa faixa--noite mhero ms-topo">
+  <section class="faixa faixa--noite mhero m-topo ms-topo">
     <div class="interno">
+      <p class="mhero__tipo" data-texto="acao-social.t15">Cuidado com o bairro</p>
       <h1 data-texto="acao-social.t1">Ação social</h1>
       <p class="mhero__frase" data-texto="acao-social.t2">O cuidado da igreja com quem mora por perto, em Dois Unidos.</p>
       <div class="acoes">
         <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Quero ajudar</a>
         <a class="acao acao--linha" href="#precisa">Preciso de ajuda</a>
       </div>
-      <figure class="ms-porta">
-        <blockquote>&ldquo;Em verdade lhes digo que tudo o que vocês fizeram a algum desses meus pequenos irmãos, a mim o fizeram.&rdquo;</blockquote>
-        <figcaption>Mateus 25:40</figcaption>
-      </figure>
+      <div class="m-porta" aria-hidden="true"><svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><path d="M60 102C29 80 14 62 14 43c0-14 11-25 25-25 9 0 17 5 21 13 4-8 12-13 21-13 14 0 25 11 25 25 0 19-15 37-46 59z"/></svg></div>
     </div>
   </section>
 
   <section class="faixa faixa--pedra faixa--reta">
+    <div class="interno">
+      <h2>O que é</h2>
+      <p class="abertura-claro">A Ação social é o cuidado da IBVS com o bairro: ouvir quem mora por perto e levar o amor de Jesus em atitudes práticas.</p>
+      <ul class="m-cartas m-cartas--3">
+        <li><h3 data-texto="acao-social.t9">Ouvir</h3><p data-texto="acao-social.t10">Conhecer o bairro e as necessidades de quem mora por perto.</p></li>
+        <li><h3 data-texto="acao-social.t11">Cuidar</h3><p data-texto="acao-social.t12">Levar o amor de Jesus em atitudes práticas, a quem está perto.</p></li>
+        <li><h3 data-texto="acao-social.t13">Acompanhar</h3><p data-texto="acao-social.t14">Caminhar com quem precisa, sem pressa e com carinho.</p></li>
+      </ul>
+
+      <div class="m-participe" id="precisa">
+        <div class="m-participe__quando">
+          <h3>Precisa de ajuda?</h3>
+          <p class="grande" data-texto="acao-social.quando">Fale com a gente</p>
+          <p data-texto="acao-social.quando-obs">Para você ou para um vizinho: venha a um culto (domingo, 10h30 e 18h30; quarta, 19h30) ou procure a gente no grupo.</p>
+          <p data-mostrar="acao-social.lider" hidden><b>Liderança:</b> <span data-texto="acao-social.lider" data-rotulo="Líder"></span></p>
+        </div>
+        <div class="m-participe__acoes">
+          <a class="acao acao--sol" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Falar pelo grupo</a>
+          <a class="acao acao--linha" href="../oracao.html">Pedir oração</a>
+          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra">
     <div class="interno">
       <h2 data-texto="acao-social.t3">Como ajudar</h2>
       <ul class="m-cartas m-cartas--2">
@@ -102,34 +127,13 @@
     </div>
   </section>
 
-  <section class="faixa faixa--pedra" id="precisa">
+  <section class="faixa faixa--noite m-versiculo">
     <div class="interno">
-      <!-- TROCAR: confirmar com a liderança como a igreja quer receber pedidos de ajuda, e quem coordena -->
-      <div class="m-participe">
-        <div class="m-participe__quando">
-          <h3>Precisa de ajuda?</h3>
-          <p class="grande" data-texto="acao-social.quando">Fale com a gente</p>
-          <p data-texto="acao-social.quando-obs">Para você ou para um vizinho: venha a um culto (domingo, 10h30 e 18h30; quarta, 19h30) ou procure a gente no grupo.</p>
-          <p data-mostrar="acao-social.lider" hidden><b>Liderança:</b> <span data-texto="acao-social.lider" data-rotulo="Líder"></span></p>
-        </div>
-        <div class="m-participe__acoes">
-          <a class="acao acao--sol" href="../entrar.html?servir=acao-social">Quero servir</a>
-          <a class="acao acao--linha" href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">Falar pelo grupo</a>
-          <a class="acao acao--linha" href="../oracao.html">Pedir oração</a>
-          <a class="acao acao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa faixa--pedra ms-passos">
-    <div class="interno">
-      <h2 data-texto="acao-social.t8">Do jeito que cuidamos</h2>
-      <ul class="m-cartas m-cartas--3">
-        <li><h3 data-texto="acao-social.t9">Ouvir</h3><p data-texto="acao-social.t10">Conhecer o bairro e as necessidades de quem mora por perto.</p></li>
-        <li><h3 data-texto="acao-social.t11">Cuidar</h3><p data-texto="acao-social.t12">Levar o amor de Jesus em atitudes práticas, a quem está perto.</p></li>
-        <li><h3 data-texto="acao-social.t13">Acompanhar</h3><p data-texto="acao-social.t14">Caminhar com quem precisa, sem pressa e com carinho.</p></li>
-      </ul>
+      <i class="icone icone--cruz" aria-hidden="true"></i>
+      <blockquote>
+        <p>&ldquo;Em verdade lhes digo que tudo o que vocês fizeram a algum desses meus pequenos irmãos, a mim o fizeram.&rdquo;</p>
+        <cite>Mateus 25:40</cite>
+      </blockquote>
     </div>
   </section>
 
