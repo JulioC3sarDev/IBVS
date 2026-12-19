@@ -46,11 +46,11 @@
    identidade da igreja — branco e laranja — e se distinguem pela arte do
    topo (flor, barras de som, coração). */
 .tema-mulheres, .tema-louvor, .tema-social {
-  --ambar: #F48333; --ambar-meio: #E06D1B; --ambar-claro: #FFB07A; --aurora: #FFE6D3; --brasa: #B8500A;
-  --ambar-rgb: 244,131,51; --claro-rgb: 255,176,122; --noite-rgb: 35,30,27;
+  --ambar: #D96E30; --ambar-meio: #B8541D; --ambar-claro: #E88245; --aurora: #FFE6D3; --brasa: #6F6359;
+  --ambar-rgb: 217,110,48; --claro-rgb: 232,130,69; --noite-rgb: 21,18,16;
   --noite: #FDF7F1; --noite-2: #FFFFFF; --pedra: #FFFFFF; --pedra-2: #FBF9F7; --pessego: #F7F4F0;
-  --grafite: #231E1B; --grafite-2: #6B625C; --tinta-sol: #231E1B; --marfim: #231E1B;
-  --fumaca: rgba(35,30,27,.14); --areia: rgba(35,30,27,.13);
+  --grafite: #1B1714; --grafite-2: #6B625C; --tinta-sol: #1B1714; --marfim: #1B1714;
+  --fumaca: rgba(21,18,16,.14); --areia: rgba(21,18,16,.13);
 }
 
 /* ---------- 2. Topo da página do ministério ---------- */
@@ -120,7 +120,7 @@
 @media (max-width: 920px) {
   .topo__voltar { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-right: auto; padding-left: .75rem; border-left: 1px solid var(--areia); font: 700 .92rem/1 var(--display); color: var(--grafite); text-decoration: none; white-space: nowrap; }
   .topo__voltar .voltar__seta { color: var(--brasa); }
-  .topo .topo__voltar ~ .tema-botao { margin-left: 0; }
+  
   .topo .selo:has(+ .topo__voltar) > span[aria-hidden="true"] { display: none; }
 }
 .voltar__seta {
@@ -410,7 +410,7 @@ body:not(.tema-lumi):not(.tema-imersao) .mhero h1 { font-size: clamp(4rem, 1.2re
    Uma foto grande à esquerda e duas à direita; no celular, uma embaixo da outra.
    ========================================================================== */
 .m-fotos { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--e3, 1rem); margin-top: var(--e6, 4rem); }
-.m-fotos figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--cartao, #302A26); aspect-ratio: 4 / 3; }
+.m-fotos figure { margin: 0; overflow: hidden; border-radius: 16px; background: var(--cartao, #26211D); aspect-ratio: 4 / 3; }
 .m-fotos .m-fotos__grande { grid-row: 1 / span 2; aspect-ratio: auto; min-height: 20rem; }
 .m-fotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .m-fotos + .m-participe { margin-top: var(--e6, 4rem); }
@@ -455,13 +455,20 @@ body.tema-mulheres .acao--linha:hover { background: var(--ambar); border-color: 
 .tema-mulheres .mhero .mhero__frase { max-width: 26ch; }
 
 /* Topo no molde de Imersão, Arca e Lumi: etiqueta, nome, frase, botões e a arte no arco à direita */
-.m-porta { box-sizing: border-box; width: min(72%, 18rem); margin: var(--e5) auto 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 20px 20px; background: var(--ambar); color: #231E1B; display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(var(--ambar-rgb), .22); }
+.m-porta { box-sizing: border-box; width: min(72%, 18rem); margin: var(--e5) auto 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 20px 20px; background: var(--ambar); color: #1B1714; display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(var(--ambar-rgb), .22); }
 .m-porta svg { display: block; width: 46%; height: auto; }
 .mv-marca { width: 100%; height: auto; }
-.m-porta.mv-porta { background: #FFC3D2; color: #520C20; box-shadow: 0 0 0 8px rgba(255,195,210,.28); }
-.m-porta.mv-porta svg { width: 56%; }
-body.tema-mulheres .mhero.mhero .interno > .mhero__tipo { margin-bottom: var(--e5); }
-body.tema-mulheres .mhero.mhero.mhero .interno > .mhero__frase { margin-top: var(--e5); margin-bottom: var(--e5); }
+.m-porta.mv-porta {
+  position: relative; color: #F7B7C6; border: 1.5px solid transparent; box-shadow: 0 30px 60px -28px rgba(0,0,0,.7), 0 0 80px -20px rgba(247,183,198,.28);
+  background:
+    radial-gradient(90% 60% at 50% 38%, rgba(247,183,198,.2), rgba(247,183,198,0) 70%),
+    linear-gradient(170deg, #4A1628, #2A0913 70%) padding-box,
+    conic-gradient(from var(--vidro-luz, 135deg) at 50% 50%, rgba(247,183,198,.85) 0deg, rgba(247,183,198,.28) 90deg, rgba(247,183,198,.14) 180deg, rgba(247,183,198,.28) 270deg, rgba(247,183,198,.85) 360deg) border-box;
+}
+.m-porta.mv-porta::before { content: ""; position: absolute; inset: 14px; border-radius: 999px 999px 10px 10px; border: 1px solid rgba(247,183,198,.26); pointer-events: none; }
+.m-porta.mv-porta svg { width: 46%; position: relative; filter: drop-shadow(0 0 22px rgba(247,183,198,.45)); }
+body.tema-mulheres .mhero.mhero .interno > .mhero__tipo { margin-bottom: var(--e4); }
+body.tema-mulheres .mhero.mhero.mhero .interno > .mhero__frase { margin-top: calc(-1 * var(--e2)); margin-bottom: var(--e4); }
 body.tema-mulheres .mhero h1.mv-nome { font: 400 clamp(4.6rem, 1.5rem + 15vw, 10rem)/1.15 var(--cursiva); letter-spacing: 0; color: var(--ambar); }
 @media (min-width: 900px) {
   .m-topo .interno { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: var(--e6); align-content: center; }
@@ -502,10 +509,10 @@ body.tema-mulheres main > .faixa.faixa { --ambar-claro: #7A1733; --noite: #FBE3E
 /* ---------- escuro (o padrão) ---------- */
 :where(html:not([data-tema="claro"])) body.tema-mulheres, :where(html:not([data-tema="claro"])) body.tema-louvor, :where(html:not([data-tema="claro"])) body.tema-social { color-scheme: dark; }
 :where(html:not([data-tema="claro"])) body.tema-louvor, :where(html:not([data-tema="claro"])) body.tema-social {
-  --noite: #231E1B; --noite-2: #2B2521; --pedra: #231E1B; --pedra-2: #302A26; --pessego: #231E1B; --cartao: #302A26;
-  --grafite: #F5F0EB; --grafite-2: #BFB5AC; --marfim: #F5F0EB; --brasa: #FFB88A; --aurora: #3A2E26;
+  --noite: #1B1714; --noite-2: #26211D; --pedra: #1B1714; --pedra-2: #26211D; --pessego: #1B1714; --cartao: #26211D;
+  --grafite: #F6EFE6; --grafite-2: #B5A89D; --marfim: #F6EFE6; --brasa: #CFC3B8; --aurora: #3A2E26;
   --fumaca: rgba(255,255,255,.16); --areia: rgba(255,255,255,.18);
-  background: #231E1B; color: #F5F0EB;
+  background: #1B1714; color: #F6EFE6;
 }
 :where(html:not([data-tema="claro"])) body.tema-mulheres {
   --noite: #2E0A17; --noite-2: #3A0F1F; --pedra: #220811; --pedra-2: #35101D; --pessego: #2E0A17; --cartao: #35101D;
@@ -516,8 +523,8 @@ body.tema-mulheres main > .faixa.faixa { --ambar-claro: #7A1733; --noite: #FBE3E
 }
 :where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa { background: var(--pedra); color: var(--grafite); }
 :where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa.m-versiculo, :where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa.m-versiculo, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa.m-versiculo { background: var(--noite-2); }
-:where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa.mhero, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa.mhero { background: #231E1B; }
-:where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa.mhero { background: var(--pedra); }
+:where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa.mhero, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa.mhero { background: #1B1714; }
+:where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa.mhero { background: radial-gradient(52% 78% at 74% 46%, rgba(247,183,198,.16), rgba(247,183,198,0) 70%), radial-gradient(40% 60% at 6% 0%, rgba(122,23,51,.4), rgba(122,23,51,0) 70%), var(--pedra); }
 :where(html:not([data-tema="claro"])) body.tema-mulheres .acao--linha { color: #FCEDF0; border-color: rgba(247,183,198,.5); }
 :where(html:not([data-tema="claro"])) body.tema-mulheres .acao--linha:hover { color: #3D0A18; }
 :where(html:not([data-tema="claro"])) body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .tema-lumi) .topo.topo { background: var(--noite-2); border-color: var(--areia); }
@@ -529,11 +536,28 @@ body.tema-mulheres main > .faixa.faixa { --ambar-claro: #7A1733; --noite: #FBE3E
 }
 
 /* a 11p do style.css redefine --noite e --marfim dentro de .faixa--noite; no escuro eles voltam aqui */
-:where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa { --noite: #231E1B; --noite-2: #2B2521; --marfim: #F5F0EB; --ambar-claro: #FFB88A; --fumaca: rgba(255,255,255,.16); }
+:where(html:not([data-tema="claro"])) body.tema-louvor main > .faixa.faixa, :where(html:not([data-tema="claro"])) body.tema-social main > .faixa.faixa { --noite: #1B1714; --noite-2: #26211D; --marfim: #F6EFE6; --ambar-claro: #E3A67C; --fumaca: rgba(255,255,255,.16); }
 :where(html:not([data-tema="claro"])) body.tema-mulheres main > .faixa.faixa { --noite: #2E0A17; --noite-2: #3A0F1F; --marfim: #FCEDF0; --ambar-claro: #F6B8C6; --fumaca: rgba(247,183,198,.22); }
 .m-horas b { color: var(--brasa); }
 body.tema-mulheres .m-versiculo cite { color: var(--brasa); }
-body.tema-mulheres .mhero.mhero .mhero__frase.mhero__frase { max-width: 30ch; margin-top: var(--e3); margin-bottom: var(--e5); font: 400 clamp(1.1rem, 1rem + .5vw, 1.3rem)/1.55 var(--display); letter-spacing: 0; color: var(--grafite-2); text-wrap: balance; }
+body.tema-mulheres .mhero.mhero .mhero__frase.mhero__frase { max-width: 26ch; margin-top: var(--e3); margin-bottom: var(--e5); font: 400 clamp(1.3rem, 1.1rem + .8vw, 1.75rem)/1.45 var(--serif); letter-spacing: 0; color: rgba(252,237,240,.88); text-wrap: balance; }
+
+/* Louvor e Ação social: o acabamento das Valiosas (arco de vidro com borda de luz, frase em serifa, títulos com destaque), no laranja da igreja */
+body.tema-louvor main > .faixa.faixa.mhero, body.tema-social main > .faixa.faixa.mhero {
+  background: radial-gradient(52% 78% at 74% 46%, rgba(var(--claro-rgb), .14), rgba(var(--claro-rgb), 0) 70%), radial-gradient(40% 60% at 6% 0%, rgba(var(--ambar-rgb), .22), rgba(var(--ambar-rgb), 0) 70%), #1B1714;
+}
+body.tema-louvor .m-porta, body.tema-social .m-porta {
+  position: relative; color: #E88245; border: 1.5px solid transparent; box-shadow: 0 30px 60px -28px rgba(0,0,0,.7), 0 0 80px -20px rgba(var(--claro-rgb), .3);
+  background:
+    radial-gradient(90% 60% at 50% 38%, rgba(var(--claro-rgb), .2), rgba(var(--claro-rgb), 0) 70%),
+    linear-gradient(170deg, #33241B, #1D1612 70%) padding-box,
+    conic-gradient(from var(--vidro-luz, 135deg) at 50% 50%, rgba(var(--claro-rgb), .85) 0deg, rgba(var(--claro-rgb), .28) 90deg, rgba(var(--claro-rgb), .14) 180deg, rgba(var(--claro-rgb), .28) 270deg, rgba(var(--claro-rgb), .85) 360deg) border-box;
+}
+body.tema-louvor .m-porta::before, body.tema-social .m-porta::before { content: ""; position: absolute; inset: 14px; border-radius: 999px 999px 10px 10px; border: 1px solid rgba(var(--claro-rgb), .26); pointer-events: none; }
+body.tema-louvor .m-porta svg, body.tema-social .m-porta svg { position: relative; filter: drop-shadow(0 0 22px rgba(var(--claro-rgb), .45)); }
+body.tema-louvor .mhero.mhero .mhero__frase.mhero__frase, body.tema-social .mhero.mhero .mhero__frase.mhero__frase { margin-bottom: var(--e5); font: 400 clamp(1.3rem, 1.1rem + .8vw, 1.75rem)/1.45 var(--serif); letter-spacing: 0; color: rgba(246,239,230,.88); text-wrap: balance; }
+body.tema-louvor main h2:not(#_), body.tema-social main h2:not(#_), body.tema-louvor .m-cartas h3, body.tema-social .m-cartas h3 { color: var(--ambar-claro); }
+body.tema-louvor .m-versiculo h2, body.tema-social .m-versiculo h2, body.tema-louvor .m-outros h2, body.tema-social .m-outros h2 { color: var(--marfim); }
 
 /* ritmo das três: seções seguidas não somam os dois respiros, e "Como participar" vira caixa (solto, parecia sobra) */
 .tema-louvor .mhero .mhero__frase, .tema-social .mhero .mhero__frase { margin-top: var(--e3); }
@@ -652,8 +676,12 @@ body:is(.tema-mulheres, .tema-louvor, .tema-social, .tema-arca, .tema-imersao, .
 /* Ação social: painel opaco, o sol aparece inteiro atrás do canto (o desfoque virava mancha) */
 @media (min-width: 900px) { .tema-social .mhero.mhero h1 { font-size: clamp(3.4rem, 1.2rem + 7vw, 6.5rem); white-space: nowrap; } }
 
-/* Imersão: o "O que é" não encosta no topo da faixa */
-body.tema-imersao main > .faixa.faixa.faixa--pedra + .faixa.faixa--pedra:not(.m-outros) { padding-top: var(--e6); }
+/* Imersão: espaço enxuto entre o topo, o cartão do encontro e o "O que é" */
+body.tema-imersao main > .faixa.faixa.faixa--pedra + .faixa.faixa--pedra:not(.m-outros) { padding-top: var(--e4); }
+body.tema-imersao main > .faixa.faixa--reta:not(#_) { padding-top: 0; padding-bottom: 0; }
+body.tema-imersao main > .faixa.faixa--reta .m-participe.m-participe { margin-top: var(--e2); }
+body.tema-imersao main > .faixa.faixa.faixa--pedra:not(.faixa--reta):not(.m-outros):not(:last-child) { padding-bottom: var(--e3); }
+body.tema-imersao main > .faixa.faixa.faixa--clara:not(:first-child):not(#_) { margin-top: 0; padding-top: var(--e4); }
 
 /* "Conheça os outros": a última linha preenche a largura, sem cartão sozinho num canto */
 .m-outros__lista.m-outros__lista { display: flex; flex-wrap: wrap; }
@@ -666,3 +694,5 @@ body.tema-imersao main > .faixa.faixa.faixa--pedra + .faixa.faixa--pedra:not(.m-
   .tema-arca .insta-grade h3, .tema-imersao .insta-grade h3 { font-size: 1.05rem; }
   .tema-arca .insta-grade p, .tema-imersao .insta-grade p { font-size: .9rem; }
 }
+
+/* Tema claro, revisão por agentes: região de um agente só. */

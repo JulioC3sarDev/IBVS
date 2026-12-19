@@ -26,7 +26,7 @@
 .lumi-ceu {
   position: relative; overflow: hidden; isolation: isolate;
   min-height: clamp(30rem, 74vh, 40rem);
-  padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(10rem, 15vw, 13rem);
+  padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(6.5rem, 10.5vw, 9.5rem);
   background: linear-gradient(180deg, #9FD2FF 0%, #C9E4FF 42%, #EADFFF 78%, #FFF0DA 100%);
   color: var(--l-tinta);
 }
@@ -54,13 +54,30 @@
   animation: lumi-pisca 3.2s ease-in-out infinite var(--a);
 }
 
-.lumi-morros { position: absolute; left: 0; bottom: -1px; width: 100%; max-width: none; height: clamp(160px, 24vw, 280px); }
+.lumi-morros { position: absolute; left: 0; bottom: -1px; width: 100%; max-width: none; height: var(--morro-h); }
 
 .lumi-ovelha {
-  position: absolute; right: clamp(6%, 16vw, 22%); bottom: clamp(2.6rem, 7.6vw, 6.6rem);
-  width: clamp(120px, 17vw, 220px); height: auto; aspect-ratio: 200 / 196; max-width: none;
+  position: absolute; right: var(--ov-r); bottom: var(--pe);
+  width: var(--ov-w); height: auto; aspect-ratio: 200 / 196; max-width: none;
   transform-origin: 50% 100%; animation: lumi-pulo 2.8s ease-in-out infinite;
 }
+/* Jesus, o bom pastor, ao lado da ovelhinha: bonequinho de cabeça grande, balança devagar e os brilhos piscam */
+/* os dois pisam na faixa de grama dos morros (--pe) e ficam encostados: a ovelha na frente, o pastor atrás */
+.lumi-ceu { --ov-r: clamp(6%, 16vw, 22%); --ov-w: clamp(112px, 15vw, 196px); --morro-h: clamp(120px, 17vw, 200px); --pe: calc(var(--morro-h) * .26); }
+.lumi-jesus {
+  position: absolute; right: calc(var(--ov-r) + var(--ov-w) * .8); bottom: var(--pe);
+  width: clamp(118px, 16vw, 206px); height: auto; aspect-ratio: 200 / 240; max-width: none;
+}
+/* o balanço roda dentro do SVG, não no elemento: animar o elemento vira uma textura girada pela placa de vídeo e o desenho fica borrado */
+.lumi-jesus__corpo { transform-origin: 100px 238px; animation: lumi-jesus-balanca 4.4s ease-in-out infinite; }
+.lumi-jesus__brilho { transform-box: fill-box; transform-origin: center; animation: lumi-jesus-brilha 2.4s ease-in-out infinite; }
+.lumi-jesus__brilho--b { animation-delay: -.8s; }
+.lumi-jesus__brilho--c { animation-delay: -1.5s; }
+.lumi-jesus__brilho--d { animation-delay: -.3s; }
+@keyframes lumi-jesus-balanca { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes lumi-jesus-brilha { 0%, 100% { transform: scale(.7) rotate(0); opacity: .7; } 50% { transform: scale(1.12) rotate(14deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lumi-jesus__corpo, .lumi-jesus__brilho { animation: none; } }
+
 .lumi-flor {
   position: absolute; left: var(--x); bottom: clamp(.6rem, 2.4vw, 2.2rem);
   width: calc(var(--t) * .66); height: var(--t); max-width: none;
@@ -206,6 +223,53 @@
 
 @keyframes lumi-gira    { to { transform: rotate(360deg); } }
 @keyframes lumi-deriva  { from { translate: -3vw 0; } to { translate: 5vw 8px; } }
+/* Bater de asas. A asa não gira por cima da cabeça: ela "vira" no ombro, de pé para o alto (scaleY 1)
+   até pendurada para baixo (scaleY -1), passando por uma linha fina no meio da batida, como um desenho
+   animado visto de lado. Assim ela nunca atravessa a cabeça.
+   Duas peças articuladas: o braço vira no ombro e a mão (as penas) dobra para trás, arrastando no ar.
+   Corpo, cabeça e cauda respondem; a asa de trás faz o mesmo, menor e um instante depois.
+   Ciclo de .8s, primeiro e último quadro iguais. */
+.lumi-pomba { overflow: visible; }
+.lumi-pomba__corpo { transform-origin: 72px 56px; animation: lumi-corpo .8s ease-in-out infinite; }
+.lumi-pomba__cauda { transform-origin: 38px 56px; animation: lumi-cauda .8s ease-in-out -.68s infinite; }
+.lumi-pomba__asa { transform-origin: 62px 50px; animation: lumi-asa .8s infinite; }
+.lumi-pomba__mao { transform-origin: 64px 26px; animation: lumi-mao .8s ease-in-out infinite; }
+.lumi-pomba__asa--longe { animation-name: lumi-asa-longe; animation-delay: -.74s; }
+.lumi-pomba__asa--longe .lumi-pomba__mao { animation-delay: -.74s; }
+@keyframes lumi-asa {
+  0%   { transform: rotate(-24deg) scaleY(1);     animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  8%   { transform: rotate(-30deg) scaleY(1.04);  animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+  26%  { transform: rotate(-22deg) scaleY(.1);    animation-timing-function: cubic-bezier(.3, .2, .45, 1); }
+  46%  { transform: rotate(-14deg) scaleY(-1);    animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  56%  { transform: rotate(-18deg) scaleY(-.94);  animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  76%  { transform: rotate(-28deg) scaleY(-.1);   animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  100% { transform: rotate(-24deg) scaleY(1); }
+}
+@keyframes lumi-asa-longe {
+  0%   { transform: rotate(-22deg) scaleY(.9);    animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26%  { transform: rotate(-16deg) scaleY(.1);    animation-timing-function: cubic-bezier(.3, .2, .45, 1); }
+  46%  { transform: rotate(-10deg) scaleY(-.8);   animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  56%  { transform: rotate(-14deg) scaleY(-.76);  animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  76%  { transform: rotate(-20deg) scaleY(-.1);   animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  100% { transform: rotate(-22deg) scaleY(.9); }
+}
+@keyframes lumi-mao {
+  0%   { transform: rotate(-6deg) scaleY(1); }
+  14%  { transform: rotate(-20deg) scaleY(1); }
+  28%  { transform: rotate(-34deg) scaleY(1); }
+  46%  { transform: rotate(-10deg) scaleY(1); }
+  56%  { transform: rotate(-3deg) scaleY(.96); }
+  74%  { transform: rotate(-26deg) scaleY(.78); }
+  90%  { transform: rotate(-14deg) scaleY(.92); }
+  100% { transform: rotate(-6deg) scaleY(1); }
+}
+@keyframes lumi-corpo {
+  0%, 100% { transform: translateY(2px) rotate(-2deg) scale(1.02, .97); }
+  46%      { transform: translateY(-3.5px) rotate(3deg) scale(.99, 1.03); }
+  56%      { transform: translateY(-3px) rotate(3deg) scale(1, 1); }
+}
+@keyframes lumi-cauda { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .lumi-pomba__corpo, .lumi-pomba__cauda, .lumi-pomba__asa, .lumi-pomba__mao { animation: none; } }
 @keyframes lumi-voa     { from { transform: translateX(-20vw); } to { transform: translateX(120vw); } }
 @keyframes lumi-bob     { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
 @keyframes lumi-pisca   { 0%, 100% { scale: .7; opacity: .6; } 50% { scale: 1.15; opacity: 1; } }
@@ -215,7 +279,8 @@
 @keyframes lumi-pulo    { 0%, 100% { transform: translateY(0) scaleY(1); } 38% { transform: translateY(-22px) scaleY(1.04); } 55% { transform: translateY(0) scaleY(.94); } 70% { transform: translateY(0) scaleY(1); } }
 
 @media (max-width: 640px) {
-  .lumi-ceu { min-height: 0; }
+  .lumi-ceu { min-height: 0; padding-bottom: 13.5rem; }
+  .lumi-jesus { width: 104px; right: calc(6% + var(--ov-w) * .8); }
   .lumi-sol { right: -6%; top: 4.5rem; width: 130px; opacity: .95; }
   .lumi-ovelha { right: 6%; }
   .lumi-nuvem--3 { display: none; }

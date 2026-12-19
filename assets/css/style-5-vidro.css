@@ -1,0 +1,220 @@
+/* ==========================================================================
+   11bm. Fotos do banner preenchendo o topo em telas largas (a pedido)
+   Em monitores largos a foto ocupava só 1150px e deixava mais da metade do topo
+   vazia. A partir de 1500px ela cresce com a tela (até 1900px) e o esmaecimento
+   à esquerda fica mais longo, para o título continuar sobre fundo escuro.
+   Para desfazer, apagar este bloco.
+   ========================================================================== */
+@media (min-width: 1500px) {
+  .alvorada__grade .alvorada__foto {
+    right: calc(50% - 50vw); width: 100vw;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .14) 0, rgba(0, 0, 0, .14) 30%, rgba(0, 0, 0, .34) 52%, rgba(0, 0, 0, .72) 72%, #000 92%), linear-gradient(180deg, #000 0, #000 30%, rgba(0, 0, 0, .93) 40%, rgba(0, 0, 0, .78) 50%, rgba(0, 0, 0, .58) 60%, rgba(0, 0, 0, .38) 70%, rgba(0, 0, 0, .2) 80%, rgba(0, 0, 0, .07) 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, .14) 0, rgba(0, 0, 0, .14) 30%, rgba(0, 0, 0, .34) 52%, rgba(0, 0, 0, .72) 72%, #000 92%), linear-gradient(180deg, #000 0, #000 30%, rgba(0, 0, 0, .93) 40%, rgba(0, 0, 0, .78) 50%, rgba(0, 0, 0, .58) 60%, rgba(0, 0, 0, .38) 70%, rgba(0, 0, 0, .2) 80%, rgba(0, 0, 0, .07) 90%, transparent 100%);
+  }
+  .alvorada__foto img { object-position: 60% 24%; }
+}
+
+/* ==========================================================================
+   11bn. Borda de luz do vidro (a pedido: usar a técnica do OpenGlass UI)
+   Referência: moelueker.com/liquid-glass (biblioteca open-glass-ui, licença MIT). Não entra
+   nenhum código nem dependência dela: o site é CSS puro, então só se adaptou a ideia, escrita
+   aqui do zero. A ideia: a borda do vidro não é um fio uniforme, é um anel (máscara recortada)
+   com um gradiente cônico virado para o lado da luz (canto de cima, à esquerda): a borda
+   brilha de onde vem a luz e quase some do lado oposto. Por dentro, só um brilho leve
+   (a luz que entra pela borda) no lugar dos fios de luz somados de antes.
+   Vale para a barra, o menu do celular, o cartão do próximo encontro, o botão da última
+   mensagem e as abas. Ficam de fora os cartões de conteúdo (fosco, como pede a HIG).
+   Controles: --vidro-luz (direção da luz), --vidro-aro (espessura do anel).
+   Com "mais contraste" o anel some. Para desfazer, apagar este bloco.
+   ========================================================================== */
+:root { --vidro-luz: 335deg; --vidro-aro: 1.25px; }
+:root body .topo.topo.topo:not(#_)::before { box-shadow: var(--vidro-sombra-1), inset 0 0 16px rgba(255, 255, 255, .05); border-color: transparent; }
+:root body .alvorada .proximo.proximo.proximo:not(#_) { box-shadow: var(--vidro-sombra-1), inset 0 0 16px rgba(255, 255, 255, .05); border-color: transparent; }
+:root body .alvorada .alvorada__video:not(#_), :root body .abas.abas:not(#_) { box-shadow: inset 0 0 10px rgba(255, 255, 255, .04); border-color: transparent; }
+.topo.topo::after,
+.alvorada .proximo::after,
+.alvorada .alvorada__video::after,
+.abas::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--vidro-aro);
+  pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--vidro-luz) at 50% 50%,
+    rgba(255, 255, 255, .62) 0deg, rgba(255, 255, 255, .16) 70deg, rgba(255, 255, 255, .05) 150deg,
+    rgba(255, 255, 255, .05) 215deg, rgba(255, 255, 255, .2) 290deg, rgba(255, 255, 255, .62) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.topo.topo::after { inset: -1px; }
+.alvorada .alvorada__video { position: relative; }
+@media (max-width: 920px) {
+  :root body .topo .menu.menu.menu:not(#_) { box-shadow: var(--vidro-sombra-1), inset 0 0 16px rgba(255, 255, 255, .05); }
+}
+@media (prefers-contrast: more) {
+  .topo.topo::after, .alvorada .proximo::after, .alvorada .alvorada__video::after, .abas::after { display: none; }
+}
+
+/* ==========================================================================
+   11bg. Foto atrás da navbar nas páginas internas
+   O vidro da navbar só aparece com algo atrás dele. Na home é o banner; aqui a banda de
+   título ganha a mesma foto, no lado direito, esmaecendo para o título (esquerda) e para
+   a folha de baixo. A borda transparente do cabeçalho leva a foto até o alto, por trás da barra.
+   O tamanho e a posição da foto só dependem da largura da tela, não da altura da faixa:
+   assim ela fica no mesmo lugar em todas as páginas e em todas as abas da Agenda.
+   Fora: páginas de ministério (têm tema próprio). Para desfazer, apagar este bloco.
+   ========================================================================== */
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main > .faixa--titulo:first-child:not(#_):not(#_):not(#_) {
+  background-color: #1B1714;
+  background-image:
+    linear-gradient(90deg, #1B1714 0, #1B1714 30%, rgba(27, 23, 20, 0) 78%),
+    linear-gradient(180deg, rgba(27, 23, 20, 0) 6rem, #1B1714 22rem),
+    linear-gradient(rgba(27, 23, 20, .55), rgba(27, 23, 20, .55)),
+    url("../img/artes/banner-home-2000.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% auto;
+  background-position: 0 0, 0 0, 0 0, 100% calc(-.13 * 100vw);
+  background-origin: border-box;
+}
+@media (max-width: 899px) {
+  :where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main > .faixa--titulo:first-child:not(#_):not(#_):not(#_) {
+    background-image:
+      linear-gradient(180deg, rgba(27, 23, 20, 0) 4rem, #1B1714 16rem),
+      linear-gradient(rgba(27, 23, 20, .6), rgba(27, 23, 20, .6)),
+      url("../img/artes/banner-home-1200.jpg");
+    background-size: 100% 100%, 100% 100%, auto 560px;
+    background-position: 0 0, 0 0, 62% 0;
+  }
+}
+
+/* ==========================================================================
+   11bo. Cartões de conteúdo com vidro de verdade (a pedido: "aprimore os cards de liquid glass")
+   Antes: só um brilho em diagonal. Agora cada cartão ganha o anel de luz da 11bn (gradiente
+   cônico virado para o canto de cima, à esquerda), um brilho especular no alto, luz que
+   entra pela borda e uma sombra em duas camadas. Sem desfoque (não há o que desfocar atrás
+   deles) e sem pseudo-elementos: o anel é a própria borda de 1px, pintada com `border-box`
+   por baixo de um preenchimento `padding-box`. Fora: páginas de ministério (tema próprio) e
+   o cartão do próximo encontro (já tem anel e desfoque na 11bn).
+   Com "mais contraste" o anel some. Para desfazer, apagar este bloco.
+   ========================================================================== */
+:root {
+  --vidro-anel: conic-gradient(from var(--vidro-luz) at 50% 50%, rgba(255, 232, 212, .26) 0deg, rgba(255, 232, 212, .08) 70deg, rgba(255, 232, 212, .035) 150deg, rgba(255, 232, 212, .035) 215deg, rgba(255, 232, 212, .09) 290deg, rgba(255, 232, 212, .26) 360deg);
+  --vidro-brilho-cartao: linear-gradient(155deg, rgba(255, 232, 212, .06) 0, rgba(255, 232, 212, .018) 30%, rgba(255, 232, 212, 0) 52%);
+  --vidro-anel-sol: conic-gradient(from var(--vidro-luz) at 50% 50%, rgba(var(--ambar-rgb), .85) 0deg, rgba(var(--ambar-rgb), .3) 90deg, rgba(var(--ambar-rgb), .16) 180deg, rgba(var(--ambar-rgb), .3) 270deg, rgba(var(--ambar-rgb), .85) 360deg);
+  --vidro-topo: linear-gradient(180deg, rgba(255, 232, 212, .03) 0, rgba(255, 232, 212, .008) 38px, rgba(255, 232, 212, 0) 90px);
+}
+:root body:not([class*="tema-"]) :is(.quadro:not(.quadro--sol), .casa-nomes, .bento__item, .lista-arco > li, .destinos li, .mcard:not(:hover):not(:focus-visible), .novidade, .oracao__form, .visita, .rota, .carta, .prece__lado, .duvidas .duvida):not(#_) {
+  border-color: transparent;
+  background-image: var(--vidro-topo), var(--vidro-brilho-cartao), linear-gradient(var(--cartao, #26211D), var(--cartao, #26211D)), var(--vidro-anel);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 34px -18px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 232, 212, .035);
+}
+:root body:not([class*="tema-"]) .bento__item.bento__item.bento__item:not(#_):is(:hover, :focus-visible) {
+  background-image: var(--vidro-topo), var(--vidro-brilho-cartao), linear-gradient(var(--cartao, #26211D), var(--cartao, #26211D)), var(--vidro-anel-sol);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 40px -18px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 232, 212, .05);
+}
+@media (prefers-contrast: more) {
+  :root body:not([class*="tema-"]) :is(.quadro:not(.quadro--sol), .casa-nomes, .bento__item, .lista-arco > li, .destinos li, .mcard:not(:hover):not(:focus-visible), .novidade, .oracao__form, .visita, .rota, .carta, .prece__lado, .duvidas .duvida):not(#_) { background-image: none; border-color: var(--areia); }
+}
+
+/* ==========================================================================
+   11bp. Abas da navbar centradas (a pedido: "as abas estão muito para a direita")
+   Sem a aba Sobre o menu ficou mais curto e, com o logo à esquerda e o menu à direita
+   (space-between), as abas encostavam no botão. Agora o menu ocupa o espaço entre o logo
+   e a borda, e as abas ficam no centro desse espaço, com o botão e as redes na ponta direita.
+   Só no computador (o menu do celular é outro). Para desfazer, apagar este bloco.
+   ========================================================================== */
+@media (min-width: 921px) {
+  :root body .topo .menu.menu:not(#_) { flex: 1 1 auto; min-width: 0; }
+  :root body .topo .menu.menu ul:not(#_) { width: 100%; }
+  :root body .topo .menu.menu ul > li:first-child:not(#_) { margin-left: auto; }
+  :root body .topo .menu.menu ul > li:has(> .menu__cta):not(#_) { margin-left: auto; }
+}
+
+/* ==========================================================================
+   11bq. Abertura da home: frase mais legível e cartão mais perto dos botões (a pedido)
+   A frase "Uma família chamada igreja" estava em cinza e sumia sobre a foto. Fica mais clara.
+   O cartão do próximo encontro ficava a uns 120px dos botões: a folga caiu para 72px.
+   Para desfazer, apagar este bloco e voltar o padding-bottom de .alvorada__texto para 7.5rem.
+   ========================================================================== */
+:root body .alvorada .alvorada__texto .alvorada__lugar:not(#_) { color: #DDD2C7; }
+
+/* ==========================================================================
+   11br2. Foto do banner: a mão levantada (Unsplash, AMONWAT DUMKRUT) fica à direita do título
+   A foto nova é escura e a mão ficava atrás do título. Mais brilho e a foto ampliada a partir
+   da esquerda, para a mão ir para a direita. Só no computador largo (>=1500px).
+   Para desfazer, apagar este bloco.
+   ========================================================================== */
+@media (min-width: 1500px) {
+  :root body .alvorada .alvorada__foto img:not(#_) {
+    filter: saturate(.95) brightness(1.15) contrast(1.05);
+    object-position: 62% 46%; transform: scale(1.15); transform-origin: 0 40%;
+  }
+}
+
+/* ==========================================================================
+   11bs2. Banner no celular: a mão sai de trás do título (a pedido: "melhore o mobile")
+   No celular a foto é cortada pela altura e a mão ficava no meio da tela, atrás do título.
+   A foto desliza para a esquerda (a mão fica no lado direito), o lado esquerdo escurece em
+   rampa e a foto fica um pouco mais discreta. Só abaixo de 900px. Para desfazer, apagar este bloco.
+   ========================================================================== */
+@media (max-width: 899px) {
+  :root body .alvorada__grade .alvorada__foto:not(#_) {
+    opacity: .72;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, .55) 45%, #000 80%), linear-gradient(180deg, #000 14%, rgba(0, 0, 0, .8) 34%, rgba(0, 0, 0, .52) 54%, rgba(0, 0, 0, .26) 74%, rgba(0, 0, 0, .08) 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, .55) 45%, #000 80%), linear-gradient(180deg, #000 14%, rgba(0, 0, 0, .8) 34%, rgba(0, 0, 0, .52) 54%, rgba(0, 0, 0, .26) 74%, rgba(0, 0, 0, .08) 90%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  :root body .alvorada .alvorada__foto img:not(#_) { object-position: 30% 30%; filter: saturate(.95) brightness(1.1) contrast(1.05); }
+}
+
+/* ==========================================================================
+   11bs3. Botões da abertura lado a lado no celular (a pedido)
+   "Planeje sua visita" e "Assistir última mensagem" dividem a linha em partes iguais, com o
+   texto quebrando em duas linhas se precisar. Também encurta o vão até o cartão do próximo encontro. Só abaixo de 621px. Para desfazer, apagar este bloco.
+   ========================================================================== */
+@media (max-width: 620px) {
+  :root body .alvorada .alvorada__acoes:not(#_) { flex-wrap: nowrap; gap: var(--e1); margin-top: var(--e4); }
+  :root body .alvorada .alvorada__texto:not(#_) { padding-bottom: 2.5rem; }
+  :root body .alvorada .alvorada__acoes > .acao:not(#_),
+  :root body .alvorada .alvorada__acoes > .alvorada__video:not(#_) {
+    flex: 1 1 0; min-width: 0; width: auto; min-height: 54px; padding: .4rem .6rem;
+    justify-content: center; text-align: center; white-space: normal; line-height: 1.2; font-size: .9rem;
+  }
+}
+
+/* ==========================================================================
+   11bu. Cartões de Ministérios com a identidade de cada ministério (a pedido)
+   Imersão (rosa, amarelo e tinta), Arca (verde), Lumi (roxo) e Valiosas (rosa claro e vinho, da página do ministério) têm paleta própria; 
+   Louvor e Ação social usam o laranja da igreja.
+   Cada cartão guarda as cores do seu ministério em variáveis locais: o anel de luz e o rótulo
+   usam a cor da identidade, o fundo recebe só um véu bem leve dela. Sem fonte nova (peso).
+   Para desfazer, apagar este bloco.
+   ========================================================================== */
+.bento__item--imersao { --m-cor: 255, 77, 166;  --m-clara: #FF8FC6; --m-fundo: 46, 20, 36; }
+.bento__item--arca    { --m-cor: 60, 195, 138;  --m-clara: #8CE6BE; --m-fundo: 13, 54, 38; }
+.bento__item--lumi    { --m-cor: 164, 123, 255; --m-clara: #CDB6FF; --m-fundo: 35, 20, 77; }
+.bento__item--mulheres { --m-cor: 246, 184, 198; --m-clara: #F6B8C6; --m-fundo: 77, 14, 32; }
+.bento__item--louvor, .bento__item--social { --m-cor: 217, 110, 48; --m-clara: #F0A06A; --m-fundo: 70, 36, 16; }
+:root body:not([class*="tema-"]) .bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):not(#_) {
+  --m-anel: conic-gradient(from var(--vidro-luz) at 50% 50%, rgba(var(--m-cor), .62) 0deg, rgba(var(--m-cor), .2) 90deg, rgba(var(--m-cor), .1) 180deg, rgba(var(--m-cor), .2) 270deg, rgba(var(--m-cor), .62) 360deg);
+  --m-anel-forte: conic-gradient(from var(--vidro-luz) at 50% 50%, rgba(var(--m-cor), .95) 0deg, rgba(var(--m-cor), .4) 90deg, rgba(var(--m-cor), .24) 180deg, rgba(var(--m-cor), .4) 270deg, rgba(var(--m-cor), .95) 360deg);
+  --m-veu: radial-gradient(120% 90% at 0% 0%, rgba(var(--m-cor), .13), rgba(var(--m-cor), 0) 62%);
+  background-image: var(--vidro-topo), var(--m-veu), linear-gradient(rgba(var(--m-fundo), .55), rgba(var(--m-fundo), .55)), linear-gradient(var(--cartao, #26211D), var(--cartao, #26211D)), var(--m-anel);
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+}
+:root body:not([class*="tema-"]) .bento__item.bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):not(#_):is(:hover, :focus-visible) {
+  background-image: var(--vidro-topo), var(--m-veu), linear-gradient(rgba(var(--m-fundo), .55), rgba(var(--m-fundo), .55)), linear-gradient(var(--cartao, #26211D), var(--cartao, #26211D)), var(--m-anel-forte);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 40px -18px rgba(var(--m-cor), .28), inset 0 1px 0 rgba(255, 232, 212, .05);
+}
+:root body:not([class*="tema-"]) .bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):focus-visible { outline-color: rgb(var(--m-cor)); }
+.bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social) .bento__para { color: var(--m-clara); }
+@media (prefers-contrast: more) {
+  :root body:not([class*="tema-"]) .bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):not(#_) { background-image: none; border-color: rgba(var(--m-cor), .6); }
+}
+
+/* Página Ministérios: cada cartão com o tom do seu ministério (fundo e etiqueta). Louvor e Ação social: laranja da igreja. */
+.mcartoes .mcard.mcard--imersao:not(#_) { --cartao: #36202D; --m1: #FF8CC6; }
+.mcartoes .mcard.mcard--arca:not(#_)    { --cartao: #1E3127; --m1: #6FE0AE; }
+.mcartoes .mcard.mcard--lumi:not(#_)    { --cartao: #2B2260; --m1: #C3AEFF; }
+.mcartoes .mcard.mcard--mulheres:not(#_){ --cartao: #40202A; --m1: #F7B7C6; }
+.mcartoes .mcard.mcard--louvor:not(#_), .mcartoes .mcard.mcard--social:not(#_) { --cartao: #3B2417; --m1: #F0A06A; }
+.mcartoes .mcard.mcard:not(#_) .mcard__para { color: var(--m1); }

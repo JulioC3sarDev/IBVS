@@ -4,51 +4,6 @@
 (function () {
   "use strict";
 
-  /* ---- Vinheta de abertura (só na home) ----
-     A logo se desenha e se abre para a home (~1,9s); toque ou tecla pula.
-     Roda uma vez por sessão do navegador.
-     Para rodar sempre, troque a linha do sessionStorage por: var jaViu = false; */
-  var vinheta = document.getElementById("vinheta");
-  if (vinheta) {
-    var jaViu = false;
-    try { jaViu = sessionStorage.getItem("ibvs-vinheta") === "1"; } catch (e) {}
-
-    var semMovimento = window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (jaViu || semMovimento) {
-      vinheta.remove();
-      vinheta = null;
-    } else {
-      document.body.classList.add("vinheta-ativa");
-      try { sessionStorage.setItem("ibvs-vinheta", "1"); } catch (e) {}
-
-      var encerrada = false;
-      var encerrar = function () {
-        if (encerrada || !vinheta) return;
-        encerrada = true;
-        document.removeEventListener("keydown", encerrar);
-        // a home entra em cena por baixo
-        document.body.classList.add("vinheta-fim");
-        vinheta.classList.add("vinheta--saindo");
-        setTimeout(function () {
-          if (vinheta) vinheta.remove();
-          vinheta = null;
-          document.body.classList.remove("vinheta-ativa");
-        }, 520);
-      };
-
-      vinheta.addEventListener("click", encerrar);
-      document.addEventListener("keydown", encerrar);
-
-      // termina logo depois de a logo encher; o setTimeout é a rede de segurança
-      var ultima = vinheta.querySelector(".v-inteira");
-      if (ultima) ultima.addEventListener("animationend", function () { setTimeout(encerrar, 120); });
-      setTimeout(encerrar, 2500);
-    }
-  }
-
-
   /* ---- Movimento: barra de leitura, cabeçalho, inclinação ---- */
   document.documentElement.classList.add("js");
   var reduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -101,7 +56,7 @@
         observaRevela.unobserve(i.target);
         esperando.delete(i.target);
         if (!anim) return;
-        anim.effect.updateTiming({ delay: Math.min(n++, 6) * 80 });
+        anim.effect.updateTiming({ delay: Math.min(n++, 4) * 30 });
         anim.play();
       });
     }, { rootMargin: "0px 0px -6% 0px" });
@@ -118,8 +73,8 @@
         var pai = el.parentElement.closest(REVELA);
         if (pai && esperando.has(pai)) return;
         var anim = el.animate(
-          [{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }],
-          { duration: 800, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }
+          [{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }
         );
         anim.pause();
         anim.currentTime = 0;
@@ -287,7 +242,8 @@
         var p = document.getElementById(aba.getAttribute("aria-controls"));
         if (p !== novo && p !== velho) p.hidden = true;
       });
-      if (!velho || semAnimar || reduz || !palco) {
+      /* troca na hora, sem espera (a pedido): o painel antigo some e o novo aparece no mesmo instante */
+      if (true || !velho || semAnimar || reduz || !palco) {
         if (velho) velho.hidden = true;
         novo.hidden = false;
         atual = id;
@@ -712,7 +668,7 @@
   /* Monta um cartão de vídeo a partir de um item de dados/videos.json */
   function montarVideo(v) {
     var art = document.createElement('article');
-    art.className = 'video';
+    art.className = 'video'; if (v.tag) art.setAttribute('data-tag', v.tag);
     var b = document.createElement('button');
     b.className = 'video__tocar';
     b.type = 'button';
@@ -939,6 +895,40 @@
     b.addEventListener('click', function () { abreReel(b); });
   });
 
+  /* Reels novos: dados/reels.json é mantido pelo GitHub Actions (scripts/atualizar_reels.py).
+     Para cada grade com data-reels="perfil", os Reels que a página ainda não tem entram no alto,
+     com o molde de um cartão de vídeo que já existe nela (no máximo 4 novos). Sem JSON, sem
+     cartão de molde ou sem rede, a página fica como está escrita no HTML. */
+  document.querySelectorAll('.insta-grade[data-reels]').forEach(function (grade) {
+    var molde = grade.querySelector('.insta--video');
+    var img0 = molde && molde.querySelector('.insta__capa img');
+    if (!molde || !img0 || !window.fetch) return;
+    var prefixo = (img0.getAttribute('src') || '').split('assets/')[0];
+    fetch(prefixo + 'dados/reels.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      var perfil = grade.getAttribute('data-reels');
+      var lista = ((d && d.perfis) || {})[perfil] || [];
+      var tem = {};
+      grade.querySelectorAll('[data-ig]').forEach(function (b) { tem[(b.getAttribute('data-ig') || '').split('/').pop()] = 1; });
+      var novos = lista.filter(function (r) { return r && r.codigo && r.capa && !tem[r.codigo]; }).slice(0, 4);
+      novos.reverse().forEach(function (r) {
+        var c = molde.cloneNode(true), b = c.querySelector('.insta__tocar');
+        b.setAttribute('data-ig', perfil + '/reel/' + r.codigo);
+        b.setAttribute('data-titulo', r.titulo);
+        b.setAttribute('aria-label', 'Assistir aqui: ' + r.titulo);
+        var im = b.querySelector('.insta__capa img');
+        im.src = prefixo + r.capa; im.alt = ''; im.removeAttribute('srcset');
+        c.querySelector('h3').textContent = r.titulo;
+        var ps = c.querySelectorAll('p');
+        for (var i = 0; i < ps.length; i++) { if (i === 0 && r.texto) ps[i].textContent = r.texto; else ps[i].remove(); }
+        var v = c.querySelector('.vinculo');
+        if (v) v.href = 'https://www.instagram.com/' + perfil + '/reel/' + r.codigo + '/';
+        c.classList.remove('revela');
+        b.addEventListener('click', function () { abreReel(b); });
+        grade.insertBefore(c, grade.firstChild);
+      });
+    }).catch(function () {});
+  });
+
   /* Novidades: primeiro os avisos publicados em paginas/admin.html (tabela avisos),
      depois dados/novidades.json (atualizado todo dia pelo GitHub Actions).
      Cada item vale até o campo "ate" (AAAA-MM-DD) ou, sem ele, por 60 dias a partir
@@ -1019,14 +1009,10 @@
   }
 
   /* Adianta o que a próxima página vai pedir: ao apontar, focar ou tocar num link do
-     menu, o navegador já busca a página (e, no Sobre, as duas fotos grandes). Só
+     menu, o navegador já busca a página. Só
      acontece com intenção, para não gastar dados de quem não clicou. */
   (function () {
     var feitos = {};
-    // o banner é o mesmo que o srcset do Sobre vai escolher nesta tela
-    var precisa = (window.innerWidth <= 760 ? 1066 : 1132) * (window.devicePixelRatio || 1);
-    var banner = [1200, 1800, 2600].filter(function (w) { return w >= precisa; })[0] || 3600;
-    var extras = { 'sobre.html': ['../assets/img/artes/banner-ibvs-' + banner + '.webp', '../assets/img/artes/pastores-casal.webp'] };
     function adianta(url, tipo) {
       if (feitos[url]) return; feitos[url] = 1;
       var l = document.createElement('link');
@@ -1043,7 +1029,6 @@
         var c = document.createElement('link'); c.rel = 'preconnect'; c.href = o; if (o.indexOf('www') > -1) c.crossOrigin = '';
         document.head.appendChild(c);
       });
-      (extras[nome] || []).forEach(function (img) { adianta(new URL(img, a.href).href, 'image'); });
     }
     ['pointerover', 'focusin', 'touchstart'].forEach(function (ev) {
       document.addEventListener(ev, alvo, { passive: true });
@@ -1065,53 +1050,76 @@
     if (hojeImersao - proximaImersao > 3 * 3600e3) proximaImersao = terceiroSabado(hojeImersao.getFullYear(), hojeImersao.getMonth() + 1);
     dataImersao.textContent = "Sábado, " + proximaImersao.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + ", 19h";
   }
+})();
 
-  /* ---------- Tema claro/escuro ---------- */
-  var barraTopo = document.querySelector(".topo__interno");
-  if (barraTopo) {
-    var botaoTema = document.createElement("button");
-    botaoTema.type = "button";
-    botaoTema.className = "tema-botao";
-    botaoTema.innerHTML = '<svg class="t-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="t-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
-    var pintarTema = function () {
-      var claro = document.documentElement.getAttribute("data-tema") === "claro";
-      var rotulo = claro ? "Mudar para o tema escuro" : "Mudar para o tema claro";
-      botaoTema.setAttribute("aria-label", rotulo);
-      botaoTema.title = rotulo;
-      var meta = document.querySelector('meta[name="theme-color"]');
-      var rgb = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
-      if (meta && rgb) meta.setAttribute("content", "#" + rgb.slice(0, 3).map(function (n) { return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase());
-    };
-    botaoTema.addEventListener("click", function () {
-      var claro = document.documentElement.getAttribute("data-tema") !== "claro";
-      try { localStorage.setItem("ibvs-tema", claro ? "claro" : "escuro"); } catch (e) {}
-      if (!document.startViewTransition || reduzido) { aplicarTema(claro); return; }
-      // o tema novo abre em círculo a partir do botão
-      var r = botaoTema.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      var raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      var raiz = document.documentElement;
-      raiz.classList.add("troca-tema");
-      var troca = document.startViewTransition(function () { aplicarTema(claro); });
-      troca.ready.then(function () {
-        raiz.animate(
-          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + raio + "px at " + x + "px " + y + "px)"] },
-          { duration: 650, easing: "cubic-bezier(.65, 0, .35, 1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      }, function () {});
-      troca.finished.finally(function () { raiz.classList.remove("troca-tema"); });
-    });
-    var aplicarTema = function (claro) {
-      if (claro) document.documentElement.setAttribute("data-tema", "claro");
-      else document.documentElement.removeAttribute("data-tema");
-      pintarTema();
-    };
-    // página trazida pelo "voltar" não roda o script do <head>: o tema salvo é reposto aqui
-    window.addEventListener("pageshow", function (e) {
-      if (!e.persisted) return;
-      var salvo; try { salvo = localStorage.getItem("ibvs-tema"); } catch (erro) {}
-      aplicarTema(salvo === "claro");
-    });
-    barraTopo.insertBefore(botaoTema, barraTopo.querySelector(".menu-botao, .menu__botao, [aria-controls='menu']"));
-    requestAnimationFrame(pintarTema);
-  }
+/* Banner da home: as fotos se alternam em fundido a cada 6 s. Só a primeira vem com a
+   página; as outras carregam depois (e não carregam com a economia de dados ligada).
+   Parado com prefers-reduced-motion e com a aba escondida. */
+(function () {
+  (function () {
+  var foto = document.querySelector(".alvorada__foto");
+  if (!foto) return;
+  var imgs = [].slice.call(foto.querySelectorAll("img"));
+  if (imgs.length < 2) return;
+  var conexao = navigator.connection;
+  if (conexao && conexao.saveData) return;
+  var reduzido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduzido) return;
+  var atual = 0, tempo = null;
+  var pronta = function (im) { return im.complete && im.naturalWidth > 0; };
+  var carrega = function () {
+    imgs.forEach(function (im) { var s = im.getAttribute("data-src"); if (s) { im.src = s; im.removeAttribute("data-src"); } });
+    iniciar();
+  };
+  var passa = function () {
+    for (var k = 1; k < imgs.length; k++) {
+      var j = (atual + k) % imgs.length;
+      if (!pronta(imgs[j])) continue;
+      var velha = imgs[atual];
+      velha.classList.remove("ativa"); velha.classList.add("saindo");
+      imgs[j].classList.add("ativa");
+      setTimeout(function () { velha.classList.remove("saindo"); }, 1500);
+      atual = j;
+      return;
+    }
+  };
+  var iniciar = function () { if (!tempo) tempo = setInterval(function () { if (!document.hidden) passa(); }, 6000); };
+  if (document.readyState === "complete") setTimeout(carrega, 800);
+  else window.addEventListener("load", function () { setTimeout(carrega, 800); });
+
+  })();
+  /* "Assistir última mensagem": leva ao culto ao vivo mais recente do canal (dados/aovivo.json, o mais novo vem primeiro).
+     O link do HTML já aponta para o último conhecido; aqui só se confere com a lista. */
+  (function () {
+    var a = document.querySelector('[data-ultima]');
+    if (!a) return;
+    fetch('dados/aovivo.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+      var novo = null;
+      (l || []).forEach(function (x) { if (x && x[0] && (!novo || String(x[4] || '') > String(novo[4] || ''))) novo = x; });
+      if (novo) a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(novo[0]);
+    }).catch(function () {});
+  })();
+  /* Capa do vídeo em destaque (a grande): o YouTube só dá 480x360 no hqdefault, que estoura quando esticado.
+     Troca por uma versão maior (maxresdefault 1280x720, ou sddefault 640x480) se ela existir; senão fica a atual. */
+  (function () {
+    var bloco = document.querySelector('.videos[data-rodizio]');
+    if (!bloco) return;
+    function maior(img, id, tamanhos) {
+      if (!tamanhos.length) return;
+      var t = new Image();
+      t.onload = function () { if (t.naturalWidth > 480) img.src = t.src; else maior(img, id, tamanhos.slice(1)); };
+      t.onerror = function () { maior(img, id, tamanhos.slice(1)); };
+      t.src = 'https://i.ytimg.com/vi/' + id + '/' + tamanhos[0] + '.jpg';
+    }
+    function melhora() {
+      var b = bloco.querySelector('.video:first-child .video__tocar[data-yt]');
+      if (!b || b.hasAttribute('data-capa-grande')) return;
+      var img = b.querySelector('img'), id = b.getAttribute('data-yt');
+      if (!img || !id) return;
+      b.setAttribute('data-capa-grande', '');
+      maior(img, id, ['maxresdefault', 'sddefault']);
+    }
+    melhora();
+    new MutationObserver(melhora).observe(bloco, { childList: true });
+  })();
 })();

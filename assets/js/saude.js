@@ -6,7 +6,7 @@ window.Saude = (function () {
 
   // páginas abertas de verdade no teste; as de conta ficam de fora (mudam de endereço sozinhas)
   var ABERTAS = ["index.html"].concat(
-    ["sobre", "ministerios", "agenda", "assista", "oracao", "contribua", "contato"].map(function (n) { return "paginas/" + n + ".html"; }),
+    ["ministerios", "agenda", "assista", "oracao", "contribua", "contato"].map(function (n) { return "paginas/" + n + ".html"; }),
     ["imersao", "arca", "lumi", "mulheres", "louvor", "acao-social"].map(function (n) { return "paginas/ministerios/" + n + ".html"; }));
   var PAGINAS = ABERTAS.concat(["404.html", "paginas/entrar.html", "paginas/membro.html", "paginas/admin.html"]);
   var RAIZ = new URL("../", location.href).href;   // admin.html fica em paginas/

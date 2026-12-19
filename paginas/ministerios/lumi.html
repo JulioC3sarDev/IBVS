@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#BEE3FF">
-<script>try{if(localStorage.getItem("ibvs-tema")==="claro")document.documentElement.setAttribute("data-tema","claro")}catch(e){}</script>
 <meta property="og:site_name" content="IBVS, Igreja Batista Vale do Senhor">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
@@ -23,6 +22,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style-2-acabamento.css">
+<link rel="stylesheet" href="../../assets/css/style-3-refinos.css">
+<link rel="stylesheet" href="../../assets/css/style-4-escuro.css">
+<link rel="stylesheet" href="../../assets/css/style-5-vidro.css">
 <link rel="stylesheet" href="../../assets/css/ministerios.css">
 <link rel="stylesheet" href="../../assets/css/lumi.css">
 </head>
@@ -54,17 +57,6 @@
     <path d="M100 120v4M100 124q-6 7-13 2M100 124q6 7 13 2" fill="none" stroke="#2A1A5E" stroke-width="3" stroke-linecap="round"/>
     <circle cx="100" cy="150" r="7.5" fill="#FFD23F" stroke="#2A1A5E" stroke-width="3"/><path d="M100 146v8M96 150h8" stroke="#2A1A5E" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
   </symbol>
-  <symbol id="l-pomba" viewBox="0 0 150 80">
-    <g fill="#fff" stroke="#2A1A5E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M40 54L6 44l6 18 26 2z"/>
-      <ellipse cx="72" cy="52" rx="35" ry="20"/>
-      <path d="M58 46C58 20 82 8 106 6 102 26 92 44 76 58z"/>
-      <circle cx="106" cy="38" r="14"/>
-    </g>
-    <path d="M118 35l13 5-13 5z" fill="#FFB703" stroke="#2A1A5E" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="109" cy="36" r="2.4" fill="#2A1A5E"/>
-    <path d="M130 42q10-5 17 1-8 7-17-1z" fill="#5CC48A" stroke="#2A1A5E" stroke-width="2"/>
-  </symbol>
 </svg>
 
 <header class="topo">
@@ -93,7 +85,6 @@
           <li><a href="../oracao.html">Oração</a></li>
           <li><a href="../contribua.html">Contribua</a></li>
           <li><a href="../contato.html">Contato</a></li>
-          <li><a href="../sobre.html">Sobre</a></li>
           <li><a class="menu__cta" href="../entrar.html">Entrar</a></li>
           <li class="menu__social">
             <a class="menu__rede" href="https://www.instagram.com/ibvsoficial" rel="noopener" aria-label="Instagram da IBVS" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
@@ -127,7 +118,36 @@
       <svg class="lumi-nuvem lumi-nuvem--1"><use href="#l-nuvem"></use></svg>
       <svg class="lumi-nuvem lumi-nuvem--2"><use href="#l-nuvem"></use></svg>
       <svg class="lumi-nuvem lumi-nuvem--3"><use href="#l-nuvem"></use></svg>
-      <svg class="lumi-pomba"><use href="#l-pomba"></use></svg>
+      <svg class="lumi-pomba" viewBox="0 0 150 80" aria-hidden="true">
+        <g class="lumi-pomba__corpo" fill="#fff" stroke="#2A1A5E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+          <path class="lumi-pomba__cauda" d="M40 54L6 44l6 18 26 2z"/>
+          <g transform="translate(62 50) scale(.96) translate(-62 -50)">
+            <g class="lumi-pomba__asa lumi-pomba__asa--longe" fill="#E4D9FF">
+              <g class="lumi-pomba__mao">
+                <path d="M78 28C90 22 98 6 96 -18A11.1 11.1 0 0 0 80 -4A9.6 9.6 0 0 0 68 10A8.1 8.1 0 0 0 56 20A6.7 6.7 0 0 0 46 28Z"/>
+                <path d="M80 -4C79 6 76 14 72 20M68 10C67 16 65 21 62 25" fill="none" stroke-width="2.4"/>
+              </g>
+              <path d="M70 52C76 44 82 34 80 24C74 16 56 16 46 24A8 8 0 0 0 46 38A8.3 8.3 0 0 0 56 50Z"/>
+              <ellipse cx="62" cy="24" rx="9" ry="5" stroke="none"/>
+            </g>
+          </g>
+          <ellipse cx="72" cy="52" rx="35" ry="20"/>
+          <g transform="translate(62 50) scale(.96) translate(-62 -50)">
+            <g class="lumi-pomba__asa lumi-pomba__asa--perto" fill="#fff">
+              <g class="lumi-pomba__mao">
+                <path d="M78 28C90 22 98 6 96 -18A11.1 11.1 0 0 0 80 -4A9.6 9.6 0 0 0 68 10A8.1 8.1 0 0 0 56 20A6.7 6.7 0 0 0 46 28Z"/>
+                <path d="M80 -4C79 6 76 14 72 20M68 10C67 16 65 21 62 25" fill="none" stroke-width="2.4"/>
+              </g>
+              <path d="M70 52C76 44 82 34 80 24C74 16 56 16 46 24A8 8 0 0 0 46 38A8.3 8.3 0 0 0 56 50Z"/>
+              <ellipse cx="62" cy="24" rx="9" ry="5" stroke="none"/>
+            </g>
+          </g>
+          <circle cx="106" cy="38" r="14"/>
+          <path d="M118 35l13 5-13 5z" fill="#FFB703" stroke-width="2.5"/>
+          <circle cx="109" cy="36" r="2.4" fill="#2A1A5E" stroke="none"/>
+          <path d="M130 42q10-5 17 1-8 7-17-1z" fill="#5CC48A" stroke-width="2"/>
+        </g>
+      </svg>
       <svg class="lumi-estrela" style="--x:46%;--y:14%;--t:30px;--a:-0s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela" style="--x:58%;--y:34%;--t:20px;--a:-1.2s"><use href="#l-estrela"></use></svg>
       <svg class="lumi-estrela lumi-estrela--sai" style="--x:38%;--y:46%;--t:16px;--a:-2.1s"><use href="#l-estrela"></use></svg>
@@ -137,6 +157,37 @@
         <path fill="#8EDCA9" d="M0 160C240 100 480 110 720 150S1160 200 1440 130V240H0z"/>
         <path fill="#5CC48A" d="M0 200C300 160 620 170 900 200S1300 220 1440 190V240H0z"/>
         <path fill="#FFF7E6" d="M0 232C240 214 520 214 760 226S1220 240 1440 220V240H0z"/>
+      </svg>
+      <svg class="lumi-jesus" viewBox="0 0 200 240" aria-hidden="true">
+        <g class="lumi-jesus__corpo"><g transform="translate(-31.8 -15.3) scale(.39)" stroke-linejoin="round" stroke-linecap="round">
+          <g fill="#FFD23F" stroke="#6D2B25" stroke-width="7"><path class="lumi-jesus__brilho" d="M120 372Q124.8 397.2 150 402Q124.8 406.8 120 432Q115.2 406.8 90 402Q115.2 397.2 120 372Z"/><path class="lumi-jesus__brilho lumi-jesus__brilho--b" d="M106 353Q108.4 365.6 121 368Q108.4 370.4 106 383Q103.6 370.4 91 368Q103.6 365.6 106 353Z"/><path class="lumi-jesus__brilho lumi-jesus__brilho--c" d="M556 368Q560.8 393.2 586 398Q560.8 402.8 556 428Q551.2 402.8 526 398Q551.2 393.2 556 368Z"/><path class="lumi-jesus__brilho lumi-jesus__brilho--d" d="M576 351Q578.4 363.6 591 366Q578.4 368.4 576 381Q573.6 368.4 561 366Q573.6 363.6 576 351Z"/></g>
+          <g fill="#FFE0CC" stroke="#6D2B25" stroke-width="8"><path d="M302 590V628H338V590Z"/><path d="M384 590V628H420V590Z"/></g>
+          <g fill="#B05A45" stroke="#6D2B25" stroke-width="8"><ellipse cx="318" cy="637" rx="42" ry="15"/><ellipse cx="402" cy="637" rx="42" ry="15"/></g>
+          <path d="M275 398C262 450 262 540 270 592C330 606 400 606 450 592C458 540 456 450 430 398Z" fill="#fff" stroke="#6D2B25" stroke-width="8"/>
+          <path d="M405 398L452 412C400 470 340 530 296 574C285 560 276 540 270 520C330 482 375 440 405 398Z" fill="#F0301F" stroke="#6D2B25" stroke-width="8"/>
+          <g fill="none"><path d="M296 420C264 432 244 448 230 464" stroke="#6D2B25" stroke-width="56"/><path d="M296 420C264 432 244 448 230 464" stroke="#fff" stroke-width="42"/>
+          <path d="M424 424C450 444 458 474 456 498" stroke="#6D2B25" stroke-width="50"/><path d="M424 424C450 444 458 474 456 498" stroke="#fff" stroke-width="36"/></g>
+          <g fill="#FFE0CC" stroke="#6D2B25" stroke-width="8"><circle cx="224" cy="466" r="24"/><circle cx="456" cy="506" r="20"/></g>
+          <path d="M345 72C240 72 168 150 150 280C142 340 150 385 185 405C215 420 245 416 262 400L430 400C448 416 478 418 505 402C535 380 542 330 535 270C520 150 450 72 345 72Z" fill="#B5694F" stroke="#6D2B25" stroke-width="8"/>
+
+          <g fill="none"><path d="M226 648V420C226 372 164 372 164 424" stroke="#6D2B25" stroke-width="38"/><path d="M226 648V420C226 372 164 372 164 424" stroke="#EBA66F" stroke-width="24"/></g>
+          <g fill="none"><path d="M296 420C264 432 244 448 230 464" stroke="#6D2B25" stroke-width="56"/><path d="M296 420C264 432 244 448 230 464" stroke="#fff" stroke-width="42"/></g>
+          <circle cx="224" cy="466" r="24" fill="#FFE0CC" stroke="#6D2B25" stroke-width="8"/>
+          <ellipse cx="345" cy="290" rx="122" ry="125" fill="#FFE0CC"/>
+          <path d="M222 268C222 350 262 402 345 404C428 402 468 350 468 268C466 300 446 324 410 330Q380 334 345 322Q310 334 280 330C244 324 224 300 222 268Z" fill="#8D4C3C" stroke="#6D2B25" stroke-width="8"/>
+          <ellipse cx="345" cy="358" rx="40" ry="24" fill="#FFE8D8" stroke="#6D2B25" stroke-width="7"/>
+          <path d="M328 356Q345 372 362 356" fill="none" stroke="#6D2B25" stroke-width="5.5"/>
+          <g fill="#F59FAA" opacity=".9"><ellipse cx="276" cy="326" rx="25" ry="14"/><ellipse cx="414" cy="324" rx="25" ry="14"/></g>
+          <g fill="#4A2220"><ellipse cx="296" cy="298" rx="15" ry="19"/><ellipse cx="396" cy="298" rx="15" ry="19"/></g>
+          <g fill="#fff"><circle cx="301" cy="291" r="5.5"/><circle cx="401" cy="291" r="5.5"/><circle cx="291" cy="307" r="2.6"/><circle cx="391" cy="307" r="2.6"/></g>
+          <g fill="none" stroke="#8E4B30" stroke-width="5.5"><path d="M276 268Q296 255 316 266"/><path d="M376 266Q396 255 416 268"/></g>
+          <ellipse cx="346" cy="311" rx="7" ry="4.5" fill="#F0A590"/>
+          <path d="M156 288C168 150 245 72 345 72C445 72 522 150 534 288L470 306C464 262 426 214 372 182Q345 196 318 182C264 214 226 262 222 306Z" fill="#B5694F" stroke="#6D2B25" stroke-width="8"/>
+          <g fill="#FFE0CC" stroke="#6D2B25" stroke-width="8"><ellipse cx="205" cy="308" rx="22" ry="32"/><ellipse cx="485" cy="312" rx="22" ry="32"/></g>
+          <g fill="none" stroke="#E8A98F" stroke-width="5"><path d="M200 296Q192 308 202 322"/><path d="M490 300Q498 312 488 326"/></g>
+                    <g fill="none" stroke="#8E4B30" stroke-width="4.5" opacity=".7"><path d="M252 108C216 158 200 220 206 272"/><path d="M288 94C246 140 228 200 230 256"/><path d="M330 112C300 140 272 170 262 206"/><path d="M360 112C390 140 418 170 428 206"/><path d="M438 106C480 152 496 216 490 266"/><path d="M402 92C450 130 470 190 468 248"/><path d="M170 340C172 370 184 392 205 402"/><path d="M520 340C518 370 506 392 485 402"/></g>
+          <g fill="#fff"><ellipse cx="394" cy="205" rx="4.5" ry="8" transform="rotate(-18 394 205)"/><circle cx="403" cy="224" r="3.5"/><ellipse cx="470" cy="148" rx="5" ry="9" transform="rotate(-30 470 148)"/></g>
+        </g></g>
       </svg>
       <svg class="lumi-ovelha"><use href="#l-ovelha"></use></svg>
       <svg class="lumi-flor" style="--x:6%;--t:44px;color:#FF7FAE"><use href="#l-flor"></use></svg>

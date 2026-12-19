@@ -1,0 +1,809 @@
+/* ==========================================================================
+   11bn. Abertura da home: a porta
+   A foto de quem recebe fica dentro do arco, com o sol nascendo atrás. O
+   próximo encontro é a única ação da primeira tela.
+   ========================================================================== */
+.alvorada::before { display: none; }
+.alvorada__grade { display: grid; gap: 0 clamp(2rem, 5vw, 4.5rem); grid-template-areas: "texto" "proximo"; justify-items: center; }
+.alvorada__texto { grid-area: texto; }
+.alvorada h1 .linha { display: block; }
+/* a porta: dois arcos em volta da foto, raios atrás, e o pé apoiado no cartão do próximo culto */
+.porta { grid-area: porta; position: relative; isolation: isolate; align-self: end; width: min(66%, 18rem); margin: 3.25rem 0 0; }
+.porta::before{ content: ""; position: absolute; bottom: 0; border: 2px solid var(--ambar); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+.porta::before { top: -.85rem; left: -.85rem; right: -.85rem; }
+
+.porta::after {
+  content: ""; position: absolute; z-index: -2; left: -45%; top: -38%; width: 190%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(var(--ambar-rgb), .14) 0 4deg, transparent 4deg 15deg);
+  -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) { .porta::after { animation: gira-raios 140s linear infinite; } }
+@keyframes gira-raios { to { rotate: 1turn; } }
+.porta img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 999px 999px 0 0; }
+/* home: o caminho até o amanhecer é o fundo da abertura, atrás do texto e apoiado no cartão.
+   É filho absoluto da grade, então a área dele é a linha do texto. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* o desenho sobe por trás do cabeçalho: com overflow hidden ele era cortado na borda de baixo da navbar */
+@supports (overflow: clip) { main > .alvorada.alvorada:has(.paisagem) { overflow-x: clip; overflow-y: visible; } }
+.alvorada__texto { padding-bottom: 17rem; }
+.alvorada .proximo { grid-area: proximo; position: relative; z-index: 1; margin: 0; width: 100%; justify-self: stretch; }
+@media (min-width: 900px) {
+  .alvorada__grade { justify-items: start; }
+  
+  
+  .alvorada__texto { text-align: left; padding: 6.25rem 0 6.75rem; } /* o texto fica no meio, entre o cabeçalho e o cartão */
+  .alvorada .alvorada__texto h1 { margin-inline: 0; }
+  .alvorada .alvorada__texto .alvorada__lugar { margin-inline: 0; }
+  /* a folga dos lados mantém os dois arcos sobre o cartão, longe do canto arredondado */
+  .porta { width: min(22rem, 30vw); justify-self: end; margin: 2.5rem 3.75rem 0 0; }
+  main > .alvorada.alvorada { padding-top: var(--e4); }
+  .alvorada .alvorada__texto h1 { font-size: clamp(2.5rem, 5vw - .6rem, 4.125rem); line-height: 1.1; max-width: none; }
+  .alvorada .alvorada__texto .alvorada__lugar { font-size: clamp(1.1rem, 1.15vw, 1.25rem); margin-top: var(--e4); }
+  /* o texto de destaque ganha âncora: um fio laranja ao lado da frase e menos vazio até o cartão */
+  .alvorada .alvorada__texto { padding: 8.5rem 0 4.5rem; } /* mais ar em volta do título: a área estava espremida entre o cabeçalho e o cartão */
+  .alvorada .alvorada__texto .alvorada__lugar { padding-left: var(--e3); border-left: 3px solid var(--ambar); font-weight: 600; }
+}
+
+/* ==========================================================================
+   11bo. Contribua ("Para onde vai"), aviso dos formulários e agenda do ano
+   ========================================================================== */
+.destinos { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; gap: var(--e4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.destinos li { margin: 0; }
+.destinos h3 { margin: 0 0 var(--e2); font: 600 1.4rem/1.2 var(--serif); color: var(--grafite); }
+.destinos p { margin: 0; color: var(--grafite-2); }
+@media (max-width: 760px) { .destinos { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .quadros { row-gap: var(--e5); } }
+
+/* aviso dos formulários e nota da agenda do ano */
+.forma-aviso { margin: 0 0 var(--e3); max-width: 34rem; font-size: .95rem; line-height: 1.5; color: var(--grafite-2); }
+/* mensagem do Contato: campos em caixa, nome e e-mail lado a lado quando cabe, envio no pé */
+.campos-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 var(--e3); }
+
+
+ .rota__horarios a.vinculo { display: inline; min-height: 0; padding-block: .7rem; } /* área de toque sem abrir buraco entre as linhas */
+
+.ano__aviso { grid-column: 1 / -1; margin: 0; color: var(--grafite-2); }
+
+/* ==========================================================================
+   11bp. Tema escuro (o padrão). O botão do cabeçalho põe data-tema="claro" no
+   <html> e estas regras deixam de valer. Páginas de ministério (body.tema-*)
+   têm as próprias cores, em ministerios.css.
+   ========================================================================== */
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) { background: #1B1714; color-scheme: dark; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) { background: #1B1714; color: #F6EFE6; --cartao: #26211D; --grafite: #F6EFE6; --grafite-2: #B5A89D; --areia: rgba(255, 255, 255, .16); --brasa: #CFC3B8; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) { background: #1B1714; }
+
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .topo.topo { background: rgba(38, 33, 29, .9); border-color: rgba(255, 255, 255, .14); --grafite: #F6EFE6; --grafite-2: #B5A89D; --areia: rgba(255, 255, 255, .16); --brasa: #CFC3B8; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) :is(.alvorada, .proximo, .rodape) { --grafite: #F6EFE6; --grafite-2: #B5A89D; --areia: rgba(255, 255, 255, .16); --brasa: #CFC3B8; --cartao: #26211D; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .alvorada { background: #1B1714; color: #F6EFE6; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .proximo { background: #26211D; border-color: rgba(255, 255, 255, .16); box-shadow: none; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .encontro--proximo,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--pedra .encontro--proximo { background: rgba(var(--ambar-rgb), .14); border-color: var(--ambar); }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .rodape { background: #1B1714; --noite: #1B1714; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) .acao--escura,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) :is(.alvorada, .proximo) .acao--escura,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main .acao--linha,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .acao--escura { background: transparent; color: #F6EFE6; border-color: rgba(251, 238, 226, .5); }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main > .faixa.faixa:not(.alvorada):not(.faixa--banner) .acao--escura:hover,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) :is(.alvorada, .proximo) .acao--escura:hover,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) main .acao--linha:hover,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .acao--escura:hover { background: #F6EFE6; color: #1B1714; border-color: #F6EFE6; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .forma[data-forma="contato"] .campo :is(input, textarea),
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .oracao__form .campo input[type="text"],
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .forma-caixa .campo :is(input:not([type="checkbox"]), select),
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) :is(.area-cartao select, .area-cartao textarea) { background: rgba(255, 255, 255, .06); color: #F6EFE6; border-color: rgba(255, 255, 255, .22); }
+
+
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) :is(.persona, .recado--erro) { background: #26211D; color: #F6EFE6; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) :is(.aviso-demo, .area-cartao--destaque) { background: rgba(var(--ambar-rgb), .14); color: #F6EFE6; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .abas { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .28); }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .abas__aba,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .ano__mes h3,
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .mes__passa { color: #F6EFE6; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .abas__aba[aria-selected="true"] { color: #FFFFFF; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .ano__mes { background: var(--cartao); border-color: var(--areia); }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .ano__mes .vazio { color: #B5A89D; }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--agenda .ano__mes--agora { border-color: var(--ambar); }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .faixa--jesus .interno { background: #26211D; border: 1px solid var(--areia); border-radius: 24px; padding: clamp(1.75rem, 5vw, 4rem); overflow: hidden; width: calc(100% - 2 * var(--goteira)); max-width: calc(var(--limite) - 2 * var(--goteira)); }
+:where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .jesus__biblia .b-sombra { fill: #000; opacity: .25; }
+:where(html:not([data-tema="claro"])) .chegar__mapa::before { background: #26211D; color: rgba(251, 238, 226, .7); }
+@media (max-width: 920px) {
+  :where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .topo .menu { background: #26211D; border-color: rgba(255, 255, 255, .16); box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6); }
+  :where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .topo .menu a:not(.menu__cta) { color: #F6EFE6; }
+  :where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .topo .menu a[aria-current="page"] { color: #F6EFE6; background: rgba(255, 235, 218, .11); }
+  :where(html:not([data-tema="claro"])) body:not([class*="tema-"]) .topo .menu .menu__rede { color: #F6EFE6; border-color: rgba(255, 255, 255, .28); }
+}
+
+/* ==========================================================================
+   11br. Superfícies foscas (a pedido; substitui o vidro líquido)
+   Cartão sólido um tom acima do fundo, sem brilho, borda de luz, reflexo nem
+   desfoque. No escuro o tom é uma luz quente bem fraca, então acompanha o fundo
+   de cada ministério; o cabeçalho é opaco (passa conteúdo atrás dele).
+   Os nomes --lg-* ficaram da versão em vidro.
+   ========================================================================== */
+:root {
+  --lg-fundo: rgba(255, 235, 218, .045);
+  --lg-botao: rgba(255, 235, 218, .08);
+  --lg-borda: transparent;
+  --lg-sombra: 0 0 transparent;
+  --lg-barra: #231E1A;
+}
+
+/* as superfícies */
+:root body:not(.tema-lumi) :is(.quadro:not(.quadro--sol), .casa-nomes, .bento__item, .lista-arco > li, .destinos li, .mcard:not(:hover):not(:focus-visible), .novidade, .m-cartas li, .m-participe, .m-outros__lista a, .alvorada .proximo, .faixa--jesus .interno, .oracao__form, .casa-abre ul.casa-nomes, .visita, .rota, .carta, .prece__lado, .duvidas .duvida):not(#_) {
+  background: var(--lg-fundo);
+  border: 1px solid var(--lg-borda); border-radius: 22px;
+  box-shadow: var(--lg-sombra);
+}
+
+/* botões secundários: preenchidos, um tom acima do cartão */
+:root body:not(.tema-lumi) main > :not(.mhero) .acao--linha:not(#_):not(:hover) { background-color: var(--lg-botao); box-shadow: none; }
+
+/* cabeçalho: o fundo fica num pseudo-elemento, atrás do menu do celular (filho dele) */
+:root body .topo.topo.topo:not(#_) { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; isolation: isolate; }
+.topo.topo::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+  background: var(--lg-barra); border: 1px solid var(--lg-borda);
+  box-shadow: 0 10px 28px -20px rgba(0, 0, 0, .55);
+}
+@media (max-width: 920px) {
+  :root body .topo .menu.menu.menu:not(#_) {
+    background: var(--lg-barra); border: 1px solid var(--lg-borda); box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .6);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   11bs. Fundo contínuo, sem divisa entre as seções
+   Uma cor só por página, lisa.
+   As seções são transparentes: nada de folha, fio ou sombra na emenda.
+   Lumi e Imersão ficam de fora: as faixas coloridas são o desenho delas.
+   ========================================================================== */
+
+:root body:not(.tema-lumi):not(.tema-imersao) main > section.faixa.faixa.faixa:not(#_),
+:root body:not(.tema-lumi):not(.tema-imersao) main > section.alvorada:not(#_) {
+  background: transparent; box-shadow: none; border-radius: 0;
+}
+:root body:not(.tema-lumi):not(.tema-imersao) main > section.faixa:not(:first-child):not(#_) { margin-top: 0; border-top: 0; }
+:root body:not(.tema-lumi):not(.tema-imersao) main > .faixa:not(.faixa--titulo):not(.faixa--banner):not(.mhero):not(:last-child):not(#_) { padding-bottom: var(--respiro); }
+/* sem divisa, os respiros de baixo e de cima somavam um vão enorme: cada lado dá só metade */
+:root { --meio-vao: clamp(1.375rem, 2.4vw, 2rem); }
+:root body:not(.tema-lumi):not(.tema-imersao) main > section:not(:first-child):not(.faixa--banner):not(#_):not(#_) { padding-top: var(--meio-vao); }
+:root body:not(.tema-lumi):not(.tema-imersao) main > section:not(:last-child):not(.faixa--banner):not(#_):not(#_) { padding-bottom: var(--meio-vao); }
+:root body:not(.tema-lumi):not(.tema-imersao) main > section.faixa--titulo:not(#_):not(#_) { border-bottom: 0; }
+
+/* a cor da página, agora que as seções não pintam mais a própria */
+
+/* o cabeçalho e o menu tomam a cor de cada página */
+:root:not([data-tema="claro"]) body.tema-mulheres { --lg-barra: #341821; }
+:root:not([data-tema="claro"]) body.tema-arca { --lg-barra: #0F3326; }
+:root:not([data-tema="claro"]) body.tema-imersao { --lg-barra: #242220; }
+:root:not([data-tema="claro"]) body.tema-lumi { --lg-barra: #2C1F5C; }
+
+/* ==========================================================================
+   11bt. Acertos da varredura completa
+   ========================================================================== */
+/* versículo da home: o mesmo painel com margem nos dois temas */
+body:not([class*="tema-"]) .faixa--jesus .interno { border-radius: 24px; padding: clamp(1.75rem, 5vw, 4rem); width: calc(100% - 2 * var(--goteira)); max-width: calc(var(--limite) - 2 * var(--goteira)); }
+@media (min-width: 761px) and (max-width: 900px) { .faixa--jesus .interno { grid-template-columns: minmax(0, 1fr) 12rem; gap: var(--e4); } }
+
+/* oração: o formulário ocupa o cartão inteiro e, no celular, vem antes do versículo */
+@media (max-width: 899px) { .oracao .oracao__form { order: -1; } }
+
+/* caixa de marcar: não herda a altura dos campos de texto */
+.campo.campo--marcar input { width: 1.15rem; height: 1.15rem; min-height: 0; flex: none; margin-top: .25rem; }
+
+/* três vídeos em tablet ficam lado a lado, sem um sozinho embaixo */
+@media (min-width: 680px) and (max-width: 999px) { .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.pula-para.pula-para { background: #1B1714; color: #FFFFFF; }
+
+/* celular pequeno: endereço e e-mail sem quebrar no meio */
+@media (max-width: 360px) {
+  .rota .chegar__endereco { font-size: 1.55rem; }
+  .canal__texto > span { font-size: .82rem; }
+}
+
+/* Contato sem formulário: os canais ocupam a largura, em duas colunas quando cabe */
+.quadros.quadros--contato.quadros--contato { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .quadros--contato .canais.canais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--e5); }
+  .quadros--contato .canais li:nth-child(2) { border-top: 0; }
+}
+
+/* sem JavaScript o botão do menu não funciona: no celular os links aparecem abertos */
+@media (scripting: none) and (max-width: 920px) {
+  .abre-menu { display: none; }
+  .topo.topo { position: relative; top: 0; margin-bottom: 0; }
+  body:has(.topo) main > section:first-child:first-child { border-top-width: 0 !important; }
+  .topo .topo__interno { flex-wrap: wrap; }
+  :root body .topo .menu.menu.menu:not(#_) { position: static; visibility: visible; opacity: 1; transform: none; pointer-events: auto; max-height: none; width: 100%; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .topo .menu ul { flex-direction: row; flex-wrap: wrap; padding: 0 0 var(--e2); }
+  .topo .menu li { opacity: 1; transform: none; }
+  .topo .menu.menu a { font-size: 1rem; padding: .7rem .8rem; }
+}
+
+/* título só para leitor de tela continua invisível mesmo nos temas que enfeitam o h2 */
+h2.so-leitor.so-leitor.so-leitor { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; }
+h2.so-leitor.so-leitor::after { display: none; }
+
+/* "Entrar" na gaveta do menu: centrado, como um botão */
+@media (max-width: 920px) { .menu .menu__cta.menu__cta { display: flex; justify-content: center; align-items: center; min-height: 48px; margin: .5rem 0 0; font-size: 1rem; } }
+
+/* aviso escrito pela igreja: o recado aparece inteiro, não só duas linhas */
+body .novidades .novidade--aviso > p:not(.novidade__tag):not(.novidade__meta) { display: block; -webkit-line-clamp: none; overflow: visible; white-space: pre-line; }
+
+/* Texto longo escrito pelo administrador (história, declaração de fé): respeita as linhas. */
+.texto-livre { white-space: pre-line; max-width: 68ch; }
+.m-fotos[hidden], .m-fotos figure[hidden], [data-mostrar][hidden] { display: none; }
+
+/* Direção "creme e terracota" (19/12/2026, a partir de pesquisa de referências): fundo
+   creme #FBF6EE, tinta umbra #3B332D e um destaque só, o laranja-cobre #C96A33, mais
+   fechado que o #F48333 do escuro (branco sobre ele: 3,9:1, contra 2,6:1). O laranja
+   vivo continua no tema escuro e nas artes oficiais. */
+
+/* Papel quente (refeito em 19/12/2026): a página é um creme bem suave e os blocos são
+   brancos, então os cartões se destacam sem precisar de sombra pesada. Texto em
+   marrom-grafite, laranja só em botões, sol e detalhes. */
+
+ 
+
+.videos__mais { display: flex; justify-content: center; max-width: none; margin: var(--e5) 0 0; }
+.videos__mais[hidden] { display: none; }
+
+/* player dos vídeos: cresce a partir do cartão (main.js, abreYt) */
+.yt { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; }
+.yt__fundo { position: absolute; inset: 0; background: rgba(8, 6, 5, .88); transition: opacity .35s ease; }
+.yt__caixa { position: relative; width: min(100% - 1rem, 72rem, (100vh - 8.5rem) * 16 / 9); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000 center / cover no-repeat; transform-origin: 0 0; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.yt__quadro { display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .3s ease; }
+.yt__quadro--pronto { opacity: 1; }
+.yt .yt__fechar { position: absolute; top: max(.75rem, env(safe-area-inset-top)); right: .75rem; }
+.yt--saindo { pointer-events: none; }
+.yt--saindo .yt__fundo, .yt--saindo .yt__fechar { opacity: 0; transition: opacity .35s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .yt__fundo, .yt__fechar { animation: reel-fundo .35s ease-out; }
+}
+
+/* o cabeçalho já nasce pronto, antes do main.js: lugar do botão de tema reservado e aba atual marcada */
+@media (min-width: 921px) and (scripting: enabled) {
+  
+  .topo .menu.menu ul:not(:has(.menu__trilho)) a[aria-current="page"]:not(.menu__cta) { background: rgba(var(--ambar-rgb), .18); border-radius: 999px; }
+}
+
+/* Assista sem "brotar": lugar dos cartões desenhado enquanto a lista chega, e miniaturas em fundido */
+.video__capa { opacity: 0; }
+.video__capa.video__capa--pronta { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .video__tocar img.video__capa { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1); }
+}
+@media (scripting: enabled) {
+  .videos--todos:not(.videos--pronta) .video { pointer-events: none; }
+  .videos--todos:not(.videos--pronta) .video__tocar { border-color: transparent; background: rgba(128, 118, 110, .16); }
+  .videos--todos:not(.videos--pronta) .video__tocar > * , .videos--todos:not(.videos--pronta) .video__tocar::after { visibility: hidden; }
+  .videos--todos:not(.videos--pronta) .video :is(h3, p) { color: transparent; background: rgba(128, 118, 110, .16); border-radius: 8px; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .videos--todos:not(.videos--pronta) .video { animation: video-espera 1.4s ease-in-out infinite alternate; }
+}
+@keyframes video-espera { to { opacity: .5; } }
+@media (scripting: none) { .filtros { display: none; } }
+
+/* ==========================================================================
+   Oração: a carta (oracao.html)
+   ========================================================================== */
+.prece { display: grid; gap: var(--e4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .prece { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+
+/* dois painéis da mesma altura: escrever à esquerda, o que acontece à direita */
+.carta, .prece__lado { --folha: #FFFFFF; --campo: rgba(27, 23, 20, .045); box-sizing: border-box; min-width: 0; background: var(--folha); border: 1px solid var(--areia); border-radius: 28px; }
+:where(html:not([data-tema="claro"])) :is(.carta, .prece__lado) { --folha: #2E2824; --campo: rgba(255, 239, 226, .06); }
+.carta { display: grid; }
+.carta__folha { display: flex; flex-direction: column; padding: clamp(1.5rem, 3.5vw, 2.5rem); }
+.carta__folha[hidden], .carta__feito[hidden] { display: none; }
+.carta .carta__titulo { display: block; font: 600 clamp(1.4rem, 1.2rem + .8vw, 1.8rem)/1.25 var(--serif); color: var(--grafite); text-wrap: balance; }
+.carta :is(textarea, .carta__assina input) {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0; margin: 0;
+  border: 1px solid transparent; border-radius: 16px; outline: 0; box-shadow: none;
+  background: var(--campo); color: var(--grafite); caret-color: var(--ambar);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.carta .carta__folha textarea { flex: 1 1 auto; min-height: 10.5rem; margin-top: var(--e4); padding: 1rem 1.15rem; resize: none; font: 400 1.05rem/1.6 var(--display); }
+.carta :is(textarea, .carta__assina input):focus { border-color: var(--ambar); box-shadow: 0 0 0 4px rgba(var(--ambar-rgb), .14); }
+.carta textarea::placeholder, .carta input::placeholder { color: var(--grafite-2); opacity: 1; }
+
+.carta__temas { min-width: 0; margin: var(--e4) 0 0; padding: 0; border: 0; }
+.carta__temas legend { padding: 0; margin-bottom: var(--e1); font: 600 .9rem var(--display); color: var(--grafite); }
+.carta__temas legend span { font-weight: 400; color: var(--grafite-2); }
+.carta__temas > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e1); }
+@media (min-width: 620px) { .carta__temas > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.carta__tema { position: relative; display: grid; cursor: pointer; }
+.carta__tema input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.carta__tema span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .25rem .5rem; border: 1px solid transparent; border-radius: 999px; background: var(--campo); font: 500 .9rem/1.2 var(--display); text-align: center; color: var(--grafite-2); transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+.carta__tema:hover span { color: var(--grafite); border-color: var(--areia); }
+.carta__tema input:checked + span { background: rgba(var(--ambar-rgb), .14); border-color: var(--ambar); color: var(--brasa); }
+.carta__tema input:focus-visible + span { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+.carta__assina { display: grid; gap: var(--e3); margin-top: var(--e4); }
+@media (min-width: 620px) { .carta__assina { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.carta__assina label { display: grid; gap: var(--e1); min-width: 0; font: 600 .9rem var(--display); color: var(--grafite); }
+.carta .carta__assina input { min-height: 52px; padding: 0 1.15rem; font: 400 1rem var(--display); }
+.carta__assina input:-webkit-autofill { -webkit-text-fill-color: var(--grafite); -webkit-box-shadow: 0 0 0 40px var(--folha) inset; }
+.carta .recado.is-visivel { margin: var(--e4) 0 0; }
+
+.carta__pe { display: grid; gap: var(--e3); margin-top: var(--e4); }
+.carta__pe .acao { width: 100%; justify-content: center; margin: 0; }
+.carta .carta__pe p { max-width: 48ch; margin: 0 auto; font-size: .84rem; line-height: 1.5; text-align: center; text-wrap: balance; color: var(--grafite-2); }
+.carta__pe svg { display: inline-block; width: 1rem; height: 1rem; margin: -.2rem .3rem 0 0; vertical-align: middle; color: var(--ambar); }
+.carta__pe a.vinculo { display: inline; min-height: 0; padding-block: .7rem; }
+
+.carta__feito { display: grid; justify-items: center; align-content: center; gap: var(--e3); min-height: 27rem; padding: var(--e5) var(--e4); text-align: center; outline: 0; }
+.carta__feito svg { width: min(15rem, 70%); color: var(--ambar); overflow: hidden; }
+body:not([class*="tema-"]) main > .faixa:not(.faixa--titulo):not(.alvorada) .carta__feito h2 { margin: var(--e2) 0 0; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem); color: var(--grafite); }
+.carta__feito p { margin: 0 0 var(--e3); color: var(--grafite-2); font-size: 1.1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .carta__feito:not([hidden]) .carta__sol { animation: carta-sol 1.1s cubic-bezier(.22, 1, .36, 1) .1s backwards; }
+  .carta__feito:not([hidden]) .carta__raios { animation: carta-raios .8s ease-out .75s backwards; }
+  .carta__feito:not([hidden]) :is(h2, p, .acao) { animation: carta-texto .7s ease-out .55s backwards; }
+}
+@keyframes carta-sol { from { transform: translateY(60px); } }
+@keyframes carta-raios { from { opacity: 0; } }
+@keyframes carta-texto { from { opacity: 0; translate: 0 .5rem; } }
+
+.prece__lado { display: flex; flex-direction: column; padding: clamp(1.5rem, 3.5vw, 2.5rem); }
+.prece__versiculo { margin: 0; }
+.prece .prece__versiculo p { max-width: none; margin: 0; font: 500 clamp(1.25rem, 1.1rem + .5vw, 1.5rem)/1.45 var(--serif); color: var(--grafite); text-wrap: pretty; }
+.prece__versiculo cite { display: block; margin-top: var(--e2); font: 600 .9rem var(--display); font-style: normal; color: var(--brasa); }
+body:not([class*="tema-"]) main > .faixa:not(.faixa--titulo):not(.alvorada) .prece__lado h2.prece__depois { max-width: none; margin: var(--e5) 0 var(--e4); padding: 0; border: 0; font: 600 .95rem/1.3 var(--display); letter-spacing: 0; color: var(--grafite-2); }
+.prece__passos { list-style: none; margin: 0 0 var(--e5); padding: 0; counter-reset: passo; display: grid; gap: var(--e4); }
+.prece__passos li { counter-increment: passo; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: var(--e3); align-content: start; }
+.prece__passos li::before { content: counter(passo); grid-row: span 2; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgba(var(--ambar-rgb), .14); font: 600 .95rem var(--display); color: var(--brasa); }
+.prece__passos b { font: 600 1rem/1.3 var(--display); color: var(--grafite); }
+.prece__passos span { margin-top: .2rem; font-size: .92rem; line-height: 1.45; color: var(--grafite-2); }
+.prece .prece__junto { margin: auto 0 0; padding: var(--e3) var(--e4); border-radius: 18px; background: rgba(var(--ambar-rgb), .1); font-size: .95rem; line-height: 1.5; color: var(--grafite); max-width: none; }
+
+/* menu do celular: as páginas em grade de duas colunas, cada uma com o seu ícone */
+@media (max-width: 920px) {
+  .topo .menu.menu ul { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .625rem; }
+  .topo .menu li:has(> .menu__cta), .topo .menu li.menu__social { grid-column: 1 / -1; }
+  .topo .menu.menu li a:not(.menu__cta):not(.menu__rede) {
+    flex-direction: column; align-items: flex-start; justify-content: space-between; gap: .55rem;
+    height: 100%; min-height: 4.75rem; padding: .8rem .9rem .7rem; border-radius: 16px;
+    font-size: 1rem; line-height: 1.2; background: color-mix(in srgb, currentColor 6%, transparent);
+    border: 1px solid transparent;
+  }
+  .topo .menu.menu li a:not(.menu__cta):not(.menu__rede)[aria-current="page"] { background: rgba(var(--ambar-rgb), .16); border-color: rgba(var(--ambar-rgb), .45); border-radius: 16px; }
+  .topo .menu.menu li a:not(.menu__cta):not(.menu__rede)::before {
+    content: ""; flex: none; width: 24px; height: 24px; border-radius: 0; background: var(--ambar);
+    -webkit-mask: var(--menu-i) center / contain no-repeat; mask: var(--menu-i) center / contain no-repeat;
+  }
+  .menu a[href$="index.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2011l8-7%208%207v9H4z%27/%3E%3Cpath%20d%3D%27M10%2020v-5a2%202%200%200%201%204%200v5%27/%3E%3C/svg%3E"); }
+  .menu a[href$="ministerios.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%278%27%20r%3D%273.2%27/%3E%3Cpath%20d%3D%27M3.5%2019a5.5%205.5%200%200%201%2011%200%27/%3E%3Cpath%20d%3D%27M16%205.3a3.2%203.2%200%200%201%200%205.6M17.5%2014a5.5%205.5%200%200%201%203%205%27/%3E%3C/svg%3E"); }
+  .menu a[href$="agenda.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%275.5%27%20width%3D%2716%27%20height%3D%2715%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27M4%2010.5h16M8.5%203v4M15.5%203v4%27/%3E%3C/svg%3E"); }
+  .menu a[href$="assista.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275.5%27%20width%3D%2718%27%20height%3D%2713%27%20rx%3D%274%27/%3E%3Cpath%20d%3D%27M10.5%209.5v5l4.3-2.5z%27/%3E%3C/svg%3E"); }
+  .menu a[href$="oracao.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2019.5S4%2015%204%209.6A4.1%204.1%200%200%201%2012%208a4.1%204.1%200%200%201%208%201.6c0%205.4-8%209.9-8%209.9z%27/%3E%3C/svg%3E"); }
+  .menu a[href$="contribua.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2020v-8M12%2012C12%208%209.5%206%205.5%206c0%204%202.5%206%206.5%206zM12%2014c0-3.5%202.2-5.3%206.5-5.3%200%203.5-2.2%205.3-6.5%205.3zM7%2020h10%27/%3E%3C/svg%3E"); }
+  .menu a[href$="contato.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s-7-5.8-7-11.2a7%207%200%200%201%2014%200C19%2015.2%2012%2021%2012%2021z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.8%27%20r%3D%272.5%27/%3E%3C/svg%3E"); }
+  .menu a[href$="sobre.html"]:not(.menu__cta) { --menu-i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278.5%27/%3E%3Cpath%20d%3D%27M12%2011v5.5M12%207.6v.1%27/%3E%3C/svg%3E"); }
+  .topo .menu.menu .menu__cta.menu__cta { margin: .25rem 0 0; }
+  .topo .menu.menu .menu__social { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0; padding: 0; border: 0; }
+  .topo .menu.menu .menu__rede { justify-content: center; min-width: 0; min-height: 46px; padding-inline: .4rem; gap: .4rem; font-size: .95rem; }
+}
+@media (max-width: 920px) and (scripting: none) { .topo .menu.menu ul { display: flex; } }
+
+/* o menu nasce do botão: o painel cresce a partir do canto dele, os blocos vêm em diagonal e, ao fechar, tudo recolhe de uma vez */
+@media (max-width: 920px) and (prefers-reduced-motion: no-preference) {
+  .topo .menu.menu {
+    transform-origin: calc(100% - 2rem) -2rem; transform: scale(.35);
+    transition: opacity .16s ease, transform .22s cubic-bezier(.5, 0, .75, .4), visibility 0s linear .22s;
+  }
+  .topo .menu.menu.aberto {
+    transform: none;
+    transition: opacity .18s ease, transform .42s cubic-bezier(.22, 1.12, .36, 1), visibility 0s;
+  }
+  .topo .menu.menu li { opacity: 0; transform: translate(8px, -8px) scale(.92); transition: opacity .12s ease, transform .2s ease; }
+  .topo .menu.menu.aberto li {
+    opacity: 1; transform: none;
+    transition: opacity .25s ease, transform .42s cubic-bezier(.22, 1.2, .36, 1);
+    transition-delay: calc(var(--d, 0) * 42ms + 60ms);
+  }
+  .topo .menu li:nth-child(1) { --d: 1; }
+  .topo .menu li:nth-child(2) { --d: 0; }
+  .topo .menu li:nth-child(3) { --d: 2; }
+  .topo .menu li:nth-child(4) { --d: 1; }
+  .topo .menu li:nth-child(5) { --d: 3; }
+  .topo .menu li:nth-child(6) { --d: 2; }
+  .topo .menu li:nth-child(7) { --d: 4; }
+  .topo .menu li:nth-child(8) { --d: 3; }
+  .topo .menu li:nth-child(9) { --d: 4.6; }
+  .topo .menu li:nth-child(10) { --d: 5.4; }
+}
+@media (max-width: 920px) and (scripting: none) { .topo .menu.menu li { opacity: 1; transform: none; } }
+
+/* home no celular: o título ocupa a tela e o desenho encurta */
+@media (max-width: 620px) {
+  .alvorada .alvorada__texto { padding-top: var(--e2); padding-bottom: 5.5rem; }
+  .alvorada .alvorada__texto h1 { font-size: clamp(2.1rem, 10.6vw, 3.2rem); line-height: 1.06; letter-spacing: -.015em; margin-bottom: var(--e2); }
+  .alvorada .alvorada__texto h1 .linha { text-wrap: balance; }
+  .alvorada .alvorada__texto .alvorada__lugar { font-size: 1.1rem; }
+  /* o cartão cabe inteiro na primeira tela: os dois botões lado a lado */
+  .alvorada .proximo .proximo__acoes.proximo__acoes { flex-direction: row; gap: var(--e1); }
+  .alvorada .proximo .proximo__acoes .acao.acao { flex: 1 1 0; width: auto; min-width: 0; min-height: 48px; padding: .4rem .5rem; font-size: .88rem; line-height: 1.2; white-space: normal; }
+}
+
+/* ==========================================================================
+   A semana na igreja: linhas alinhadas com o título
+   As linhas começavam 33px para dentro do título e deslizavam ao apontar
+   (padding-left), o que desalinhava as colunas. Agora ficam rentes ao título,
+   com colunas fixas, e o destaque é só de cor. O próximo encontro ganha um
+   fio laranja na lateral.
+   ========================================================================== */
+.agenda-semana { gap: 0; }
+.agenda-semana .encontro { grid-template-columns: 8.5rem 1fr auto; padding: 1.25rem var(--e3); transition: background-color .25s ease; }
+@media (hover: hover) { .agenda-semana .encontro:hover { padding-left: var(--e3); background: rgba(var(--ambar-rgb), .07); } }
+.agenda-semana .encontro--proximo { border-bottom-color: transparent; border-radius: 12px; box-shadow: inset 3px 0 0 var(--ambar); }
+.agenda-semana .encontro__nome small { margin-top: .15rem; }
+@media (max-width: 640px) { .agenda-semana .encontro { grid-template-columns: 1fr auto; padding-inline: var(--e2); } }
+/* o realce ao apontar é um bloco de cantos redondos, sem o fio da linha colado embaixo */
+.agenda-semana .encontro { border-radius: 12px; }
+@media (hover: hover) { .agenda-semana .encontro:hover { border-bottom-color: transparent; } }
+
+/* ==========================================================================
+   11ba. Menos laranja (a pedido: "esse laranja saturado em tudo que é lugar")
+   O laranja-cobre fica em poucos lugares: botão principal, "Entrar", sol, data
+   do próximo encontro, logo e foco de teclado. Textos de apoio (--brasa) viraram
+   neutro quente, sublinhados seguem a cor do texto, a aba atual do menu é cinza
+   e o cartão de ministério não enche mais de laranja ao apontar.
+   ========================================================================== */
+body:not([class*="tema-"]) .mcartoes .mcard.mcard:hover:not(#_),
+body:not([class*="tema-"]) .mcartoes .mcard.mcard:focus-visible:not(#_) { background: var(--cartao); border-color: var(--grafite-2); }
+.mcartoes .mcard.mcard:hover:not(#_) h3, .mcartoes .mcard.mcard:focus-visible:not(#_) h3,
+.mcartoes .mcard.mcard:hover:not(#_) .mcard__ver, .mcartoes .mcard.mcard:focus-visible:not(#_) .mcard__ver,
+.mcartoes .mcard.mcard:hover:not(#_) .mcard__ver .seta, .mcartoes .mcard.mcard:focus-visible:not(#_) .mcard__ver .seta { color: var(--grafite); }
+.mcartoes .mcard.mcard:hover:not(#_) .mcard__para, .mcartoes .mcard.mcard:hover:not(#_) .mcard__texto,
+.mcartoes .mcard.mcard:focus-visible:not(#_) .mcard__para, .mcartoes .mcard.mcard:focus-visible:not(#_) .mcard__texto { color: var(--grafite-2) !important; font-weight: 400; }
+@media (hover: none) { .mcartoes .mcard.mcard:not(#_) { border-top: 1px solid var(--areia); } }
+
+/* ==========================================================================
+   11bb. Sem o sol nas bandas de título (a pedido). O sol fica só na home; nas
+   páginas internas a banda é título, frase e o fio laranja sob o h1.
+   ========================================================================== */
+main > .faixa--titulo.faixa--titulo:not(#_)::before,
+main > .faixa--titulo.faixa--titulo:not(#_)::after { display: none; }
+
+
+/* ==========================================================================
+   11bd. Banner de fotos na abertura da home, no lugar do sol e da montanha
+   (a pedido, a partir da página de teste teste/home.html). As fotos ocupam o
+   lado direito, esmaecem para a esquerda (onde está o título) e para baixo (onde
+   está o cartão do próximo encontro). Rodízio em fundido no main.js. A foto
+   aparece por trás do cabeçalho, como a paisagem aparecia.
+   ========================================================================== */
+.alvorada__grade .alvorada__foto {
+  position: absolute; z-index: -1; grid-column: 1 / -1; grid-row: 1 / 2; pointer-events: none;
+  right: calc(50% - 50vw); width: min(76vw, 1150px); top: -14rem; bottom: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46%), linear-gradient(180deg, #000 0, #000 30%, rgba(0, 0, 0, .93) 40%, rgba(0, 0, 0, .78) 50%, rgba(0, 0, 0, .58) 60%, rgba(0, 0, 0, .38) 70%, rgba(0, 0, 0, .2) 80%, rgba(0, 0, 0, .07) 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 46%), linear-gradient(180deg, #000 0, #000 30%, rgba(0, 0, 0, .93) 40%, rgba(0, 0, 0, .78) 50%, rgba(0, 0, 0, .58) 60%, rgba(0, 0, 0, .38) 70%, rgba(0, 0, 0, .2) 80%, rgba(0, 0, 0, .07) 90%, transparent 100%);
+  mask-composite: intersect;
+}
+.alvorada__foto img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 26%;
+  opacity: 0; visibility: hidden; z-index: 0; filter: saturate(.82) brightness(.7) contrast(1.05);
+  transition: opacity 1.4s ease, visibility 0s linear 1.4s;
+}
+/* a que sai fica inteira por baixo enquanto a nova aparece por cima: nunca há vão */
+.alvorada__foto img.saindo { opacity: 1; visibility: visible; z-index: 1; transition: none; }
+.alvorada__foto img.ativa { opacity: 1; visibility: visible; z-index: 2; transition: opacity 1.4s ease; }
+@supports (overflow: clip) { main > .alvorada.alvorada:has(.alvorada__foto) { overflow-x: clip; overflow-y: visible; } }
+@media (max-width: 899px) {
+  .alvorada__grade .alvorada__foto {
+    width: 100vw; opacity: .78;
+    -webkit-mask-image: linear-gradient(180deg, #000 14%, rgba(0, 0, 0, .8) 34%, rgba(0, 0, 0, .52) 54%, rgba(0, 0, 0, .26) 74%, rgba(0, 0, 0, .08) 90%, transparent 100%); mask-image: linear-gradient(180deg, #000 14%, rgba(0, 0, 0, .8) 34%, rgba(0, 0, 0, .52) 54%, rgba(0, 0, 0, .26) 74%, rgba(0, 0, 0, .08) 90%, transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .alvorada__foto img { transition: none; } }
+
+/* ==========================================================================
+   11be. Inspirações do código enviado pelo dono (19/12/2026), só o layout:
+   (1) "Ministérios" na home em grade assimétrica (bento); (2) vídeos com um
+   destaque grande e dois menores ao lado; (3) granulação sutil no fundo.
+   Os textos e dados vêm do site (nada do código enviado foi copiado: ele tinha
+   nomes, CNPJ e endereço inventados).
+   ========================================================================== */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--e3); margin-top: var(--e5); }
+.bento__item {
+  position: relative; display: flex; flex-direction: column; gap: .35rem; min-height: 13rem; padding: var(--e4);
+  border: 1px solid var(--areia); border-radius: 22px; background: var(--cartao); color: inherit; text-decoration: none; overflow: hidden;
+  transition: border-color .25s ease, background-color .25s ease, transform .35s var(--suave);
+}
+.bento__item:hover, .bento__item:focus-visible { border-color: rgba(var(--ambar-rgb), .55); transform: translateY(-3px); }
+.bento__item:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
+.bento__item:nth-child(-n+2) { grid-column: span 3; min-height: 16rem; }
+.bento__item:nth-child(n+3):nth-child(-n+5) { grid-column: span 2; }
+.bento__item:nth-child(6) { grid-column: 1 / -1; min-height: 9rem; }
+.bento__para { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--grafite-2); }
+.bento__item h3 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); letter-spacing: -.01em; }
+.bento__texto { margin: 0; max-width: 34rem; color: var(--grafite-2); line-height: 1.45; }
+.bento__quando { margin: .25rem 0 0; font-size: .9rem; font-weight: 600; color: var(--ambar-claro); }
+.bento__ver { margin-top: auto; padding-top: var(--e3); display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; }
+@media (max-width: 760px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento__item, .bento__item:nth-child(-n+2), .bento__item:nth-child(n+3):nth-child(-n+5), .bento__item:nth-child(6) { grid-column: 1; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bento__item { transition: none; } .bento__item:hover { transform: none; } }
+
+
+/* granulação editorial muito sutil (3%): tira a cara chapada das superfícies. Para tirar, apagar este bloco */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .012;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   11bf. Navbar em vidro escuro (a pedido, a partir de uma referência)
+   Cápsula translúcida com desfoque, fio de luz na borda e no topo, sombra
+   funda; a página atual é uma pastilha clara e o "Entrar" tem brilho laranja.
+   Vale só para a barra: o resto do site segue com as superfícies foscas.
+   Para desfazer, apagar este bloco.
+   ========================================================================== */
+:root body .topo.topo.topo:not(#_)::before {
+  background: color-mix(in srgb, var(--lg-barra) 66%, transparent);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+}
+:root body .topo.topo.topo.topo--rolou:not(#_)::before {
+  background: color-mix(in srgb, var(--lg-barra) 82%, transparent);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+@media (min-width: 921px) {
+  .topo .menu .menu__trilho { background: rgba(255, 255, 255, .1); box-shadow: none; }
+  .topo .menu a[aria-current="page"]:not(.menu__cta) { color: #F6EFE6; }
+  .topo .menu .menu__cta.menu__cta { border-radius: 999px; box-shadow: 0 6px 22px -6px rgba(var(--ambar-rgb), .6); }
+  .topo .menu .menu__cta.menu__cta:hover { box-shadow: 0 8px 26px -4px rgba(var(--ambar-rgb), .75); }
+}
+
+/* ==========================================================================
+   11bh. Abertura da home e navbar, a partir de uma referência (a pedido)
+   Etiqueta com ponto laranja acima do título, "a porta" em itálico, dois
+   botões (visita e vídeo) e a logo da navbar num disco. Sem contagem
+   regressiva e sem local inventado no cartão do encontro. Para desfazer,
+   apagar este bloco e o que o index.html tem de .alvorada__etiqueta e
+   .alvorada__acoes.
+   ========================================================================== */
+.alvorada .alvorada__etiqueta {
+  display: flex; align-items: center; gap: .65rem; margin: 0 0 var(--e3);
+  font: 600 .78rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--grafite-2);
+}
+.alvorada .alvorada__etiqueta span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ambar); flex: none; }
+.alvorada h1 em { font-style: italic; }
+.alvorada .alvorada__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e4); margin-top: var(--e5); }
+.alvorada .alvorada__acoes .acao { box-shadow: 0 10px 28px -10px rgba(var(--ambar-rgb), .7); }
+.alvorada .alvorada__video { display: inline-flex; align-items: center; gap: .85rem; min-height: 54.4px; font: 600 1rem/1.2 var(--display); color: var(--grafite); text-decoration: none; }
+.alvorada .alvorada__video span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: var(--marfim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); transition: background-color .25s ease, color .25s ease, transform .25s var(--mola, ease); }
+.alvorada .alvorada__video span svg { width: 1rem; height: 1rem; margin-left: .1rem; }
+.alvorada .alvorada__video:hover span, .alvorada .alvorada__video:focus-visible span { background: var(--ambar); color: #fff; transform: scale(1.06); }
+@media (max-width: 899px) { .alvorada .alvorada__texto { text-align: left; } .alvorada .alvorada__etiqueta { font-size: .7rem; letter-spacing: .16em; } }
+
+/* navbar: logo num disco e o nome da igreja em caixa-alta espaçada */
+.topo .selo .marca--selo { box-sizing: content-box; width: 26px; flex: 0 0 26px; padding: 9px 8px; border-radius: 50%; border: 1px solid rgba(var(--ambar-rgb), .45); background: rgba(var(--ambar-rgb), .1); }
+.topo .selo > span[aria-hidden="true"] > span { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+
+/* ==========================================================================
+   11bi. "Se for sua primeira vez": quatro perguntas, quatro cartões iguais
+   Tinham herdado a grade dos Ministérios (larguras diferentes, brilho de
+   cobre, hover de link). Não são links: grade 2x2 (1 coluna no celular),
+   mesma altura, número laranja e sem efeito ao apontar.
+   ========================================================================== */
+.duvidas { display: grid; gap: var(--e3); margin-top: var(--e5); }
+@media (min-width: 700px) { .duvidas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.duvidas .duvida {
+  position: relative; display: flex; flex-direction: column; gap: .5rem;
+  padding: var(--e4);
+  background: var(--lg-fundo); border: 1px solid var(--areia); border-radius: 22px;
+}
+.duvidas .duvida h3 { margin: 0; font-size: clamp(1.2rem, 1rem + .8vw, 1.5rem); line-height: 1.25; text-wrap: balance; }
+.duvidas .duvida p { margin: 0; color: var(--grafite-2); line-height: 1.55; }
+
+/* ==========================================================================
+   11bj. Mensagens da home: um destaque grande e três cartões embaixo
+   (a partir de uma referência). A etiqueta de cada vídeo é o assunto dele
+   (data-tag); o rodízio do main.js mostra 4 por visita. Sem duração, série
+   nem data: o site não tem esses dados. Para desfazer, apagar este bloco.
+   ========================================================================== */
+.assista__topo { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; }
+.assista__etiqueta { margin: 0 0 .6rem; font: 600 .78rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--ambar-claro, var(--ambar)); }
+.assista__topo h2 { margin: 0; }
+.assista__todas { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font: 600 .95rem/1 var(--display); color: var(--grafite-2); text-decoration: none; }
+.assista__todas:hover, .assista__todas:focus-visible { color: var(--grafite); }
+
+.videos[data-rodizio] { display: grid; grid-template-columns: 1fr; gap: var(--e3); margin-top: var(--e5); }
+@media (min-width: 900px) { .videos[data-rodizio] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.videos[data-rodizio] .video {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--lg-fundo); border: 1px solid var(--areia); border-radius: 22px;
+}
+.videos[data-rodizio] .video__tocar { border: 0; border-radius: 0; box-shadow: none; transform: none; aspect-ratio: 16 / 9; }
+.videos[data-rodizio] .video__tocar::after { background: linear-gradient(180deg, rgba(27, 23, 20, 0) 40%, rgba(27, 23, 20, .75)); }
+.videos[data-rodizio] .video__tocar img { transition: transform .6s cubic-bezier(.2, .9, .3, 1); }
+.videos[data-rodizio] .video:hover .video__tocar img { transform: scale(1.04); }
+/* o assunto: texto laranja nos pequenos, etiqueta sobre a imagem no grande */
+.videos[data-rodizio] .video[data-tag]::before {
+  content: attr(data-tag); order: 1; padding: var(--e3) var(--e3) 0;
+  font: 600 .75rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ambar-claro, var(--ambar));
+}
+.videos[data-rodizio] .video h3 { order: 2; margin: .45rem 0 0; padding: 0 var(--e3); font-size: 1.15rem; line-height: 1.3; text-wrap: balance; }
+.videos[data-rodizio] .video p { order: 3; margin: .4rem 0 0; padding: 0 var(--e3) var(--e3); font-size: .9rem; line-height: 1.5; color: var(--grafite-2); }
+/* play pequeno no canto */
+.videos[data-rodizio] .video__play { left: auto; top: auto; right: var(--e2); bottom: var(--e2); translate: none; scale: .62; transform-origin: 100% 100%; box-shadow: none; }
+.videos[data-rodizio] .video__tocar:hover .video__play { scale: .7; }
+
+/* o destaque: imagem inteira, texto por cima, play grande à esquerda */
+.videos[data-rodizio] .video:first-child { grid-column: 1 / -1; min-height: 22rem; justify-content: flex-end; }
+.videos[data-rodizio] .video:first-child .video__tocar { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.videos[data-rodizio] .video:first-child .video__tocar::after { background: linear-gradient(180deg, rgba(27, 23, 20, .2) 0, rgba(27, 23, 20, .1) 35%, rgba(27, 23, 20, .88)); }
+.videos[data-rodizio] .video:first-child .video__play { left: clamp(1.25rem, 3vw, 2.5rem); right: auto; top: 50%; bottom: auto; translate: 0 -50%; scale: 1; transform-origin: 50% 50%; }
+.videos[data-rodizio] .video:first-child .video__tocar:hover .video__play { scale: 1.1; }
+.videos[data-rodizio] .video:first-child[data-tag]::before {
+  position: absolute; left: clamp(1.25rem, 3vw, 2.5rem); top: clamp(1.25rem, 3vw, 2.5rem); z-index: 1; padding: .6rem .9rem;
+  background: rgba(27, 23, 20, .6); border: 1px solid var(--areia); border-radius: 999px; letter-spacing: .06em;
+}
+.videos[data-rodizio] .video:first-child :is(h3, p) { position: relative; z-index: 1; pointer-events: none; padding-inline: clamp(1.25rem, 3vw, 2.5rem); color: #F6EFE6; }
+.videos[data-rodizio] .video:first-child h3 { margin: 0; font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); line-height: 1.15; max-width: 28ch; }
+.videos[data-rodizio] .video:first-child p { margin: .5rem 0 0; padding-bottom: clamp(1.25rem, 3vw, 2.5rem); font-size: 1rem; color: rgba(246, 239, 230, .78); }
+@media (max-width: 899px) { .videos[data-rodizio] .video:first-child { min-height: 18rem; } }
+@media (prefers-reduced-motion: reduce) { .videos[data-rodizio] .video__tocar img { transition: none; } }
+
+/* ==========================================================================
+   11bk. Liquid Glass na camada funcional (a pedido; liquid-glass.md da HIG)
+   Vidro só no que flutua e se toca: barra, menu aberto no celular, cartão do
+   próximo encontro (sobre as fotos), abas da Agenda, filtros do Assista, play
+   dos vídeos e botões de fechar. Conteúdo (cartões de texto, listas) segue
+   fosco. Realce especular no alto, borda de luz, desfoque com saturação.
+   Com "reduzir transparência" ou mais contraste, volta a fundo sólido.
+   Para desfazer, apagar este bloco.
+   ========================================================================== */
+:root {
+  --vidro-borda: rgba(255, 255, 255, .16);
+  --vidro-luz: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .04), inset 0 0 22px rgba(255, 255, 255, .035);
+  --vidro-sombra: 0 14px 38px -10px rgba(0, 0, 0, .55);
+  --vidro-filtro: blur(22px) saturate(1.8) brightness(1.05);
+}
+/* barra: mais vidro, com reflexo no alto */
+:root body .topo.topo.topo:not(#_)::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 46%),
+    color-mix(in srgb, var(--lg-barra) 46%, transparent);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--vidro-sombra), var(--vidro-luz);
+  -webkit-backdrop-filter: var(--vidro-filtro); backdrop-filter: var(--vidro-filtro);
+}
+:root body .topo.topo.topo.topo--rolou:not(#_)::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 46%),
+    color-mix(in srgb, var(--lg-barra) 62%, transparent);
+  box-shadow: 0 18px 44px -10px rgba(0, 0, 0, .65), var(--vidro-luz);
+}
+/* menu aberto no celular */
+@media (max-width: 920px) {
+  :root body .topo .menu.menu.menu:not(#_) {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 40%),
+      color-mix(in srgb, var(--lg-barra) 58%, transparent);
+    border: 1px solid var(--vidro-borda);
+    box-shadow: var(--vidro-sombra), var(--vidro-luz);
+    -webkit-backdrop-filter: var(--vidro-filtro); backdrop-filter: var(--vidro-filtro);
+  }
+}
+/* próximo encontro: flutua sobre as fotos da abertura */
+:root body .alvorada .proximo.proximo.proximo:not(#_) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, 0) 50%),
+    rgba(28, 24, 21, .42);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--vidro-sombra), var(--vidro-luz);
+  -webkit-backdrop-filter: var(--vidro-filtro); backdrop-filter: var(--vidro-filtro);
+}
+/* controles: abas, filtros, botão de vídeo da abertura e fechar (o play dos cartões segue laranja) */
+:root body .abas.abas:not(#_), :root body .alvorada .alvorada__video:not(#_) {
+  -webkit-backdrop-filter: var(--vidro-filtro); backdrop-filter: var(--vidro-filtro);
+}
+:root body .abas.abas:not(#_) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 60%), rgba(255, 235, 218, .06);
+  border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-luz);
+}
+:root body .alvorada .alvorada__video:not(#_) {
+  padding: .4rem 1.6rem; border-radius: 999px; justify-content: center; font-weight: 600; letter-spacing: .005em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04) 70%), rgba(255, 235, 218, .08);
+  border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-luz);
+}
+.reel__fechar, .yt__fechar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .06)), rgba(28, 24, 21, .38);
+  border: 1px solid rgba(255, 255, 255, .28); color: #fff;
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.7); backdrop-filter: blur(14px) saturate(1.7);
+}
+.reel__fechar, .yt__fechar { color: #fff; }
+.reel__fechar:hover, .yt__fechar:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .1)), rgba(28, 24, 21, .45); }
+@media (prefers-reduced-transparency: reduce) {
+  /* o vidro fica mais fosco, mas continua vidro (sem isso a barra nunca apareceria em quem desliga os efeitos do Windows) */
+  :root { --vidro-filtro: blur(26px) saturate(1.5); }
+  :root body .topo.topo.topo:not(#_)::before { background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 46%), color-mix(in srgb, var(--lg-barra) 80%, transparent); }
+  :root body .alvorada .proximo.proximo.proximo:not(#_) { background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 50%), rgba(28, 24, 21, .72); }
+}
+@media (prefers-contrast: more) {
+  :root body .topo.topo.topo:not(#_)::before, :root body .topo .menu.menu.menu:not(#_), :root body .alvorada .proximo.proximo.proximo:not(#_),
+  :root body .abas.abas:not(#_), :root body .alvorada .alvorada__video:not(#_), .reel__fechar, .yt__fechar {
+    background: #26211D; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgba(255, 255, 255, .3);
+  }
+}
+/* ==========================================================================
+   11bl. Liquid Glass, segunda passada (a pedido: "aprimore o liquid glass do site todo")
+   Três níveis, do mais ao menos vidro:
+   1. Barra, menu aberto e cartão do próximo encontro (flutuam sobre fotos): desfoque forte, brilho
+      especular no alto, borda de luz mais viva no canto superior esquerdo e uma sombra de cor atrás.
+   2. Controles (botões secundários, abas, filtros, chips): desfoque médio e a mesma borda de luz.
+   3. Cartões de conteúdo: sem desfoque (não há o que desfocar atrás deles), só o acabamento do
+      vidro: brilho suave no alto e fio de luz, como pede a HIG (vidro funcional, conteúdo fosco).
+   Com "mais contraste" tudo vira fundo sólido. Para desfazer, apagar este bloco.
+   ========================================================================== */
+:root {
+  --vidro-rim: inset 1.5px 1.5px 0 -.5px rgba(255, 255, 255, .34), inset -1px -1px 0 -.5px rgba(255, 255, 255, .1),
+               inset 0 0 18px rgba(255, 255, 255, .045), inset 0 -12px 20px -14px rgba(0, 0, 0, .35);
+  --vidro-rim-fraco: inset 1px 1px 0 -.5px rgba(255, 255, 255, .2), inset -1px -1px 0 -.5px rgba(255, 255, 255, .06);
+  --vidro-brilho: linear-gradient(155deg, rgba(255, 255, 255, .16) 0, rgba(255, 255, 255, .04) 30%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .03) 100%);
+  --vidro-sombra-1: 0 18px 44px -14px rgba(0, 0, 0, .6), 0 2px 10px rgba(0, 0, 0, .25);
+}
+/* 1. flutuantes */
+:root body .topo.topo.topo:not(#_)::before {
+  background: var(--vidro-brilho), color-mix(in srgb, var(--lg-barra) 44%, transparent);
+  box-shadow: var(--vidro-sombra-1), var(--vidro-rim);
+  -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.08); backdrop-filter: blur(24px) saturate(1.9) brightness(1.08);
+}
+:root body .topo.topo.topo.topo--rolou:not(#_)::before { background: var(--vidro-brilho), color-mix(in srgb, var(--lg-barra) 60%, transparent); }
+:root body .alvorada .proximo.proximo.proximo:not(#_) {
+  background: var(--vidro-brilho), rgba(28, 24, 21, .4);
+  box-shadow: var(--vidro-sombra-1), var(--vidro-rim);
+  -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.08); backdrop-filter: blur(24px) saturate(1.9) brightness(1.08);
+}
+@media (max-width: 920px) {
+  :root body .topo .menu.menu.menu:not(#_) {
+    background: var(--vidro-brilho), color-mix(in srgb, var(--lg-barra) 56%, transparent);
+    box-shadow: var(--vidro-sombra-1), var(--vidro-rim);
+    -webkit-backdrop-filter: blur(26px) saturate(1.9) brightness(1.06); backdrop-filter: blur(26px) saturate(1.9) brightness(1.06);
+  }
+}
+/* 2. controles */
+:root body:not(.tema-lumi) main .acao--linha:not(#_):not(:hover),
+:root body .alvorada .alvorada__video:not(#_), :root body .abas.abas:not(#_),
+.videos[data-rodizio] .video[data-tag]:first-child::before {
+  background: var(--vidro-brilho), rgba(255, 235, 218, .07);
+  box-shadow: var(--vidro-rim-fraco);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7);
+}
+.reel__fechar, .yt__fechar { box-shadow: 0 10px 26px -8px rgba(0, 0, 0, .65), var(--vidro-rim); }
+/* o botão laranja principal ganha o mesmo toque de vidro: brilho no alto, sem desfoque */
+.acao--sol:not(#_):not(:hover) { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .32), inset 0 -8px 14px -8px rgba(0, 0, 0, .28), 0 8px 22px -8px rgba(var(--ambar-rgb), .55); }
+/* 3. cartões de conteúdo */
+:root body:not(.tema-lumi) :is(.quadro:not(.quadro--sol), .casa-nomes, .bento__item, .lista-arco > li, .destinos li, .mcard:not(:hover):not(:focus-visible), .novidade, .m-cartas li, .m-participe, .m-outros__lista a, .alvorada .proximo, .faixa--jesus .interno, .oracao__form, .casa-abre ul.casa-nomes, .visita, .rota, .carta, .prece__lado, .duvidas .duvida):not(#_) {
+  background-image: var(--vidro-brilho-cartao);
+  box-shadow: var(--lg-sombra), inset 1px 1px 0 -.5px rgba(255, 232, 212, .1), inset -1px -1px 0 -.5px rgba(255, 232, 212, .03);
+}
+@media (prefers-contrast: more) {
+  :root body:not(.tema-lumi) :is(.quadro:not(.quadro--sol), .casa-nomes, .bento__item, .lista-arco > li, .destinos li, .mcard:not(:hover):not(:focus-visible), .novidade, .m-cartas li, .m-participe, .m-outros__lista a, .alvorada .proximo, .faixa--jesus .interno, .oracao__form, .casa-abre ul.casa-nomes, .visita, .rota, .carta, .prece__lado, .duvidas .duvida):not(#_), :root body .alvorada .proximo.proximo.proximo:not(#_), .abas.abas { background-image: none; }
+}
+

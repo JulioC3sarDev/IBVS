@@ -92,11 +92,11 @@ body:not([class*="tema-"]) .acesso .forma-caixa .senha input:not([type="checkbox
 .data__topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e3); margin-bottom: .45rem; }
 .campo__rotulo { font-family: var(--display); font-weight: 600; }
 .data__idade { font-weight: 700; color: var(--brasa); white-space: nowrap; }
-:where(html:not([data-tema="claro"])) .escolha { color: #F5F0EB; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .2); }
+:where(html:not([data-tema="claro"])) .escolha { color: #F6EFE6; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .2); }
 :where(html:not([data-tema="claro"])) .escolha:hover, :where(html:not([data-tema="claro"])) .escolha[aria-expanded="true"] { border-color: var(--ambar); }
 :where(html:not([data-tema="claro"])) .escolha--vazia { color: #BDB2A9; }
-:where(html:not([data-tema="claro"])) .escolha__painel { background: #302A26; border-color: rgba(255, 255, 255, .16); border-top-color: var(--ambar); }
-:where(html:not([data-tema="claro"])) .escolha__opcao { color: #F5F0EB; }
+:where(html:not([data-tema="claro"])) .escolha__painel { background: #26211D; border-color: rgba(255, 255, 255, .16); border-top-color: var(--ambar); }
+:where(html:not([data-tema="claro"])) .escolha__opcao { color: #F6EFE6; }
 :where(html:not([data-tema="claro"])) .escolha__opcao[aria-selected="true"] { color: #FFF; }
 @media (max-width: 380px) { .escolha__painel { gap: .15rem; padding: .3rem; } .escolha__opcao { font-size: .9rem; padding-inline: 0; overflow-wrap: normal; } .data .escolha { padding-inline: .65rem; } }
 .conta__esqueci { margin: -.4rem 0 .5rem; text-align: right; font-size: .9rem; }
@@ -133,7 +133,7 @@ main > .faixa.capa.capa::before, main > .faixa.capa.capa::after { clip-path: ins
 .painel__perfil[aria-expanded="true"]::after { transform: rotate(180deg); }
 .painel__menu { position: absolute; z-index: 45; top: calc(100% + .75rem); left: 0; width: min(19rem, 100%); padding: var(--e2); background: #FFF; border: 1px solid var(--areia); border-radius: 20px; box-shadow: 0 18px 44px rgba(0, 0, 0, .28); transform-origin: 2.25rem -1rem; animation: perfil-abre .42s var(--suave); }
 .painel__menu[hidden] { display: none; }
-:where(html:not([data-tema="claro"])) .painel__menu { background: #302A26; }
+:where(html:not([data-tema="claro"])) .painel__menu { background: #26211D; }
 /* o cartão se abre a partir do círculo; o que tem dentro chega em seguida */
 @keyframes perfil-abre {
   from { opacity: 0; transform: scale(.85); clip-path: circle(0 at 2.25rem 0); }
@@ -286,7 +286,7 @@ main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
 .admin__abas[hidden] { display: none; }
 .pessoa form .campo { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 var(--e3); font-weight: 600; }
 .pessoa form .campo :is(input, select) { width: 100%; font: inherit; font-weight: 400; }
-.pessoa form .campo select option { color: #231E1B; background: #FFF; }
+.pessoa form .campo select option { color: #1B1714; background: #FFF; }
 .admin h2 + .pessoas { margin-top: 0; }
 #agenda h2:not(:first-of-type) { margin-top: var(--e5); }
 .admin .acao:disabled { opacity: .45; cursor: default; }
@@ -431,8 +431,8 @@ main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
 .painel .forma-caixa .campo :is(input, select, textarea) { width: 100%; min-height: 3.25rem; padding: .75rem 1rem; border: 1px solid var(--areia); border-radius: 12px; background: #FFF; color: var(--grafite); font: inherit; font-weight: 400; }
 .painel .forma-caixa .campo textarea { min-height: 7rem; resize: vertical; line-height: 1.5; }
 .painel .celula .forma-caixa .campo textarea { min-height: 4.5rem; }
-:where(html:not([data-tema="claro"])) .painel .forma-caixa .campo :is(input, select, textarea) { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .2); color: #F5F0EB; }
-:where(html:not([data-tema="claro"])) .painel .forma-caixa .campo select option { color: #231E1B; background: #FFF; }
+:where(html:not([data-tema="claro"])) .painel .forma-caixa .campo :is(input, select, textarea) { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .2); color: #F6EFE6; }
+:where(html:not([data-tema="claro"])) .painel .forma-caixa .campo select option { color: #1B1714; background: #FFF; }
 .painel .forma-caixa .campo :is(input, select, textarea):focus-visible { border-color: var(--ambar); outline: 2px solid var(--ambar); outline-offset: 0; }
 /* celular: o sol aparece no canto da banda, e os ministérios vão de dois em dois */
 @media (max-width: 620px) {
@@ -448,3 +448,5 @@ main > .faixa.faixa.faixa.painel:not(#_) { padding-top: 0; }
 #caixa-avisar { max-width: 46rem; }
 @media (min-width: 861px) { .admin__abas a { white-space: nowrap; padding-inline: .35rem; font-size: .93rem; } }
 .pessoa__corpo > .nivel { display: inline-block; min-width: 0; margin: 0 0 var(--e2); }
+
+/* Tema claro, revisão por agentes: região de um agente só. */

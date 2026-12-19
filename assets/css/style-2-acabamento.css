@@ -1,0 +1,1006 @@
+/* ==========================================================
+   11b. Agenda: abas, calendário do mês e quadro do ano
+   ========================================================== */
+
+.faixa--agenda { padding-bottom: calc(var(--respiro) * 1.1); }
+
+/* abas: uma pílula laranja desliza até a aba escolhida (main.js posiciona) */
+.abas {
+  position: relative; display: inline-flex; gap: 0; padding: .3rem; 
+  border-radius: 999px; background: rgba(255,239,226,.06); border: 1px solid var(--fumaca);
+}
+.abas__marca {
+  position: absolute; z-index: 0; left: 0; top: .3rem; bottom: .3rem; width: 0;
+  border-radius: 999px;
+
+  transition: transform .45s var(--suave), width .45s var(--suave);
+}
+.abas__aba {
+  position: relative; z-index: 1;
+  font: 700 1rem/1 var(--display); color: inherit; background: none; border: 0;
+  padding: .85rem 1.5rem; min-height: 46px; border-radius: 999px; cursor: pointer;
+  transition: background-color .25s ease, color .3s ease;
+}
+.abas__aba:hover { background: rgba(var(--claro-rgb), .14); }
+.abas__aba[aria-selected="true"] { background: var(--ambar); color: var(--tinta-sol); }
+.js .abas__aba[aria-selected="true"], .js .abas__aba[aria-selected="true"]:hover { background: none; }
+.js .painel[hidden] { display: none; }
+
+/* palco: o painel atual some, a altura acompanha o novo e ele entra.
+   Só opacity e translate; a altura é animada uma vez por troca. */
+.palco { position: relative; transition: height .35s var(--suave); }
+.painel > h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); }
+@keyframes painel-entra {
+  from { opacity: 0; translate: calc(var(--dir, 1) * 32px) 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes painel-sai {
+  to { opacity: 0; translate: calc(var(--dir, 1) * -24px) 0; }
+}
+
+.painel--sai   { animation: painel-sai .14s ease-in forwards; pointer-events: none; }
+
+/* o próximo encontro na lista da semana (home) */
+.encontro--proximo {
+  border-color: rgba(var(--ambar-rgb), .7);
+  background: linear-gradient(90deg, rgba(var(--ambar-rgb), .2), rgba(var(--ambar-rgb), .05));
+  box-shadow: 0 0 0 1px rgba(var(--ambar-rgb), .25), 0 14px 40px rgba(var(--ambar-rgb), .16);
+}
+.encontro--proximo .encontro__dia::after {
+  content: "Próximo"; margin-left: .6rem; padding: .2rem .55rem; vertical-align: .1em;
+  border-radius: 999px; background: var(--ambar); color: var(--tinta-sol); font-size: .72rem;
+}
+
+/* mês: calendário à esquerda, o dia escolhido à direita */
+.mes { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.mes__calendario {
+  padding: clamp(1rem, 3vw, 1.6rem); border-radius: calc(var(--curva) + 6px);
+  background: rgba(255,239,226,.05); border: 1px solid var(--fumaca);
+}
+.mes__topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.mes__topo h3 { margin: 0; color: var(--marfim); font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); }
+.mes__topo h3::first-letter { text-transform: uppercase; }
+.mes__passa {
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer; flex: none;
+  border: 1px solid var(--fumaca); background: rgba(255,239,226,.06); color: var(--marfim); font-size: 1.15rem;
+  transition: background-color .2s ease, color .2s ease, transform .35s var(--mola);
+}
+.mes__passa:hover { background: var(--ambar); color: var(--tinta-sol); transform: scale(1.1); }
+.mes__passa:active { transform: scale(.92); }
+.mes__grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+.mes__sem { font: 700 .8rem var(--display); text-align: center; color: var(--ambar-claro); padding-bottom: .35rem; }
+.mes__dia {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center; cursor: pointer;
+  font: 600 1rem var(--display); color: var(--marfim);
+  border: 0; border-radius: 14px; background: rgba(255,239,226,.05);
+  transition: background-color .2s ease, transform .35s var(--mola), box-shadow .2s ease;
+}
+.mes__dia:hover { background: rgba(var(--ambar-rgb), .26); transform: scale(1.1); z-index: 1; }
+.mes__dia--culto::after {
+  content: ""; position: absolute; bottom: 17%; width: 5px; height: 5px; border-radius: 50%; background: var(--ambar-claro);
+}
+.mes__dia--evento { box-shadow: inset 0 0 0 2px var(--ambar); background: rgba(var(--ambar-rgb), .16); }
+.mes__dia--hoje { background: var(--ambar); color: var(--tinta-sol); font-weight: 800; }
+
+.mes__dia--hoje:hover { background: var(--ambar-claro); }
+.mes__dia--escolhido { outline: 2px solid var(--marfim); outline-offset: 2px; }
+@keyframes dia-entra {
+  from { opacity: 0; translate: calc(var(--dir, 1) * 26px) 0; scale: .7; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+.mes__grade--troca .mes__dia { animation: dia-entra .5s var(--suave) backwards; animation-delay: calc(var(--i, 0) * 12ms); }
+.mes__legenda { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: 1.1rem 0 0; max-width: none; font-size: .85rem; color: rgba(255,239,226,.7); }
+.mes__ponto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.mes__ponto--culto { background: var(--ambar-claro); }
+.mes__ponto--evento { background: transparent; box-shadow: inset 0 0 0 2px var(--ambar); margin-left: .6rem; }
+
+.mes__dia-detalhe { display: grid; gap: .7rem; }
+.detalhe__data { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 .3rem; max-width: none; font-family: var(--display); }
+.detalhe__data b { font-size: clamp(2.8rem, 2rem + 3vw, 4rem); font-weight: 800; letter-spacing: -.05em; line-height: .9; color: var(--grafite); }
+.detalhe__data span { font-weight: 600; text-transform: capitalize; color: var(--ambar-claro); }
+.detalhe__item {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+  border-radius: var(--curva); background: rgba(255,239,226,.05); border: 1px solid var(--fumaca);
+}
+.detalhe__item b { font: 800 1.5rem/1 var(--display); letter-spacing: -.04em; color: var(--marfim); min-width: 4.2rem; }
+.detalhe__item p { margin: 0; max-width: none; }
+.detalhe__item small { display: block; opacity: .7; font-size: .85rem; }
+.detalhe__item--evento { border-color: rgba(var(--ambar-rgb), .7); background: rgba(var(--ambar-rgb), .14); }
+.detalhe--troca > * { animation: item-entra .5s var(--suave) backwards; }
+.detalhe--troca > *:nth-child(2) { animation-delay: .06s; }
+.detalhe--troca > *:nth-child(3) { animation-delay: .12s; }
+.detalhe--troca > *:nth-child(4) { animation-delay: .18s; }
+.faixa--noite .vazio, .vazio { color: rgba(255,239,226,.62); padding: .6rem 0; max-width: none; }
+
+/* ano: doze cartões, o mês de hoje em destaque */
+.ano { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.ano__mes {
+  position: relative; overflow: hidden; min-height: 9.5rem;
+  border-radius: var(--curva); background: rgba(255,239,226,.05); border: 1px solid var(--fumaca);
+  padding: 1.3rem 1.4rem; transition: transform .4s var(--mola), border-color .25s ease, background-color .25s ease;
+}
+.ano__mes:hover { transform: translateY(-4px); border-color: rgba(var(--ambar-rgb), .55); }
+.ano__num {
+  position: absolute; right: .9rem; top: -.1rem; font: 800 4.4rem/1 var(--display); letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: 1px rgba(var(--claro-rgb), .3); pointer-events: none;
+}
+.ano__mes h3 { position: relative; text-transform: capitalize; margin-bottom: .6rem; color: var(--marfim); }
+.ano__mes ul { position: relative; list-style: none; margin: 0; padding: 0; }
+.ano__mes li { margin: 0 0 .4rem; font-size: .98rem; }
+.ano__mes li b { font-family: var(--display); color: var(--ambar-claro); margin-right: .45rem; }
+.ano__mes--agora { border-color: var(--ambar); background: rgba(var(--ambar-rgb), .12); box-shadow: 0 14px 40px rgba(var(--ambar-rgb), .18); }
+.ano__mes--agora h3::after {
+  margin-left: .6rem; padding: .2rem .55rem; vertical-align: .2em;
+  border-radius: 999px; background: var(--ambar); color: var(--tinta-sol); font: 700 .7rem var(--display);
+}
+
+@media (max-width: 820px) {
+  .mes { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .abas__aba { padding: .8rem 1.1rem; }
+  .mes__dia { font-size: .9rem; border-radius: 11px; }
+  .mes__grade { gap: .25rem; }
+}
+
+.pix__chave { font: 800 clamp(1.6rem, 1.2rem + 1.8vw, 2.3rem)/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 1.1rem; }
+
+/* ==========================================================
+   11c. Acabamento
+   Grade da primeira visita, raios do sol, brilho nas páginas
+   internas, nome gigante no rodapé e detalhes finos.
+   ========================================================== */
+
+::selection { background: var(--ambar); color: var(--tinta-sol); }
+
+html { scrollbar-color: var(--ambar) var(--noite); }
+
+.menu .menu__cta {
+  background: linear-gradient(180deg, var(--ambar-claro), var(--ambar)); color: var(--tinta-sol);
+  
+  box-shadow: 0 6px 18px rgba(var(--ambar-rgb),.4);
+  transition: transform .35s var(--mola), box-shadow .25s ease, background-color .2s ease;
+}
+.menu .menu__cta:hover { color: var(--tinta-sol); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(var(--ambar-rgb),.55); }
+
+/* raios girando devagar atrás do sol da abertura */
+.alvorada::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; width: calc(var(--sol) * 2.8); aspect-ratio: 1;
+  bottom: calc(var(--sol) * -1.5);
+  margin-left: calc(var(--sol) * -1.4);
+  background: repeating-conic-gradient(from 0deg, rgba(var(--ambar-rgb),.2) 0 3deg, transparent 3deg 11deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 66%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 66%);
+  animation: gira 160s linear infinite;
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* brilho atrás da porta de luz nas páginas internas */
+
+.abertura-claro { color: var(--grafite-2); font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); margin-bottom: 2.5rem; }
+
+/* grade da primeira visita: o lema ocupa a peça laranja */
+
+.bento__item {
+  background: var(--pedra-2); border-radius: var(--curva); padding: clamp(1.3rem, 2.5vw, 1.8rem);
+  box-shadow: 0 1px 0 var(--areia), 0 10px 30px rgba(var(--noite-rgb),.06);
+}
+.bento__item p { margin: 0; }
+@media (min-width: 640px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }  }
+@media (min-width: 960px) {
+  .bento { grid-template-columns: 1.15fr 1fr 1fr; }
+  
+}
+
+/* o nome da igreja, enorme, sumindo no fim da página */
+
+/* ==========================================================
+   11d. Movimento
+   Entrada da home, aparecer ao rolar, brasas, fita em movimento,
+   inclinação dos cartões, botões elásticos, barra de leitura e
+   transição suave entre páginas. Tudo em transform/opacity.
+   Aparecer ao rolar só vale quando o JavaScript marcou <html class="js">.
+   ========================================================== */
+
+/* Transição entre páginas (Chrome, Edge, Safari recentes; nos outros, ignora) */
+/* @view-transition desligado (a pedido): clicar numa aba do menu abre a página na hora, sem esperar */
+/* só um fundido; o cabeçalho tem nome próprio e fica parado entre as páginas */
+.topo { view-transition-name: topo; }
+/* a porta se abre entre as páginas: a nova sobe de baixo em forma de arco
+   por cima da antiga, que recua e escurece um pouco */
+
+::view-transition-group(topo), ::view-transition-old(topo), ::view-transition-new(topo) { animation: none; }
+
+/* Barra de leitura, no topo */
+.progresso {
+  position: fixed; top: 0; left: 0; z-index: 200; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--ambar-meio), var(--ambar-claro));
+  transform-origin: 0 50%; transform: scaleX(var(--prog, 0));
+  pointer-events: none;
+}
+
+/* Cabeçalho: ganha corpo quando a página rola */
+.topo { transition: background-color .35s ease, box-shadow .35s ease, transform .5s var(--suave); }
+.topo--rolou { background: rgba(var(--noite-rgb),.94); }
+
+/* ---- Entrada da home: sol, logo, frase e botões, em sequência ---- */
+
+.alvorada h1 { overflow: visible; max-width: 12em; }
+
+
+.alvorada .acoes .acao:nth-child(2) { --b: 1; }
+
+@keyframes sol-nasce { from { opacity: 0; transform: translateY(46%) scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes sol-respira { 50% { scale: 1.035; } }
+
+@keyframes sobe-suave { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ---- Botões elásticos, com um brilho que passa ---- */
+.acao { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .45s var(--mola), box-shadow .3s ease; }
+.acao--sol, .acao--escura { position: relative; overflow: hidden; isolation: isolate; }
+.acao--sol::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,230,211,.7) 50%, transparent 65%);
+  translate: -130% 0; transition: translate .9s var(--suave);
+}
+.acao--sol:hover::after { translate: 130% 0; }
+.acao--sol:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 36px rgba(var(--ambar-rgb),.5); }
+.acao:active { transform: scale(.96); transition-duration: .1s; }
+.acao--linha:hover { transform: translateY(-2px); }
+
+/* ---- Cartões: inclinam com o ponteiro (só com mouse) ---- */
+@media (hover: hover) and (pointer: fine) {
+  [data-inclina] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .6s var(--suave), box-shadow .4s ease, border-color .3s ease;
+    will-change: transform;
+  }
+  [data-inclina]:hover { box-shadow: 0 26px 60px rgba(var(--noite-rgb),.28), 0 0 0 1px rgba(var(--ambar-rgb),.35); transition-duration: .12s, .4s, .3s; }
+}
+
+/* ---- Fita em movimento (frase que corre) ---- */
+
+/* ==========================================================
+   11e. Elementos bíblicos
+   Jesus é o centro: a cruz, a Bíblia aberta e a chama do Espírito
+   aparecem como ícones em vetor (máscaras), na cor do texto.
+   ========================================================== */
+
+:root {
+  --i-cruz:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M43 3h14v27h27v14H57v53H43V44H16V30h27z'/%3E%3C/svg%3E");
+  --i-biblia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M47 25C38 17 23 15 8 19v57c15-4 30-3 39 5zM53 25c9-8 24-10 39-6v57c-15-4-30-3-39 5z'/%3E%3C/svg%3E");
+  --i-chama:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M52 3c2 18 24 30 24 56a26 26 0 0 1-52 0c0-13 7-22 14-30 1 9 5 14 10 16-3-13-1-28 4-42zM50 90a12 12 0 0 1-12-12c0-8 6-13 10-20 3 6 14 10 14 20a12 12 0 0 1-12 12z'/%3E%3C/svg%3E");
+  --i-cruz-tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231D0F02' fill-opacity='.55' d='M43 3h14v27h27v14H57v53H43V44H16V30h27z'/%3E%3C/svg%3E");
+}
+
+.icone {
+  display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.12em;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat;
+}
+.icone--cruz   { --icone: var(--i-cruz); }
+/* seta de ação, no lugar da cruz em links */
+.seta {
+  display: inline-block; flex: none; width: 1.05em; height: 1.05em; vertical-align: -.15em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 5l7 7-7 7M20 12H4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 5l7 7-7 7M20 12H4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate .35s var(--mola);
+}
+a:hover > .seta, a:hover .seta { translate: 4px 0; }
+.icone--biblia { --icone: var(--i-biblia); }
+
+/* a porta de luz das páginas internas também leva a cruz */
+.faixa--titulo::after {
+  background:
+    var(--i-cruz-tinta) 50% 30% / 34% no-repeat,
+    linear-gradient(180deg, var(--ambar-claro), var(--ambar) 55%, var(--ambar-meio));
+}
+
+/* na fita, a cruz separa as frases */
+
+/* ---- Seção "Jesus no centro" ---- */
+.faixa--jesus { overflow: hidden; }
+.faixa--jesus::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; top: 4%; width: min(150vw, 1100px); aspect-ratio: 1; translate: -50% 0;
+  background:
+    radial-gradient(circle, rgba(var(--ambar-rgb), .3), transparent 55%),
+    repeating-conic-gradient(from 0deg, rgba(var(--claro-rgb), .13) 0 2.5deg, transparent 2.5deg 10deg);
+  -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 12%, transparent 62%);
+  animation: gira 200s linear infinite;
+}
+
+.faixa--jesus h2 { margin-inline: auto; }
+.jesus__versiculo { margin: 1.6rem auto 0; max-width: 34ch; }
+.jesus__versiculo p {
+  max-width: none; margin: 0;
+  font: 700 clamp(1.5rem, 1.1rem + 1.9vw, 2.35rem)/1.2 var(--display); letter-spacing: -.02em; color: var(--marfim);
+  text-wrap: balance;
+}
+.jesus__versiculo cite {
+  display: block; margin-top: 1rem; font: 700 1rem/1 var(--display); font-style: normal; color: var(--ambar-claro);
+}
+
+/* Versículo no rodapé */
+
+/* ==========================================================
+   12. Abertura: a porta se abre para o amanhecer
+   Roteiro em 6 atos, com os princípios da animação clássica:
+   antecipação, esticar e achatar, passar do ponto e assentar,
+   sobreposição de movimentos e câmera que avança.
+     1. Madrugada: estrelas acendem, a câmera começa a avançar.
+     2. O sol sobe do chão (agacha antes, estica na subida).
+     3. O sol vira a porta: ela brota com um "pop" elástico.
+     4. A luz explode: raios, anéis, faíscas e a logo abre as asas.
+     5. IBVS pula letra por letra, cada uma com seu quique.
+     6. A câmera atravessa a porta e o laranja inunda a tela.
+   Só transform e opacity (tudo na GPU). Roda uma vez por sessão
+   (controle em assets/js/main.js). Duração: variável --tempo.
+   ========================================================== */
+
+/* ==========================================================
+   11f. Ritmo e espaçamento
+   Uma escala só para a página inteira. Quem precisa de espaço
+   usa estes tokens, em vez de números soltos.
+     --e1 .5rem   dentro de um grupo (rótulo e valor)
+     --e2 .75rem  entre botões e entre linhas de lista
+     --e3 1rem    entre cartões de uma grade
+     --e4 1.5rem  entre parágrafo e bloco; respiro interno de cartão
+     --e5 2.5rem  entre o cabeçalho da seção e o conteúdo
+     --e6 4rem    entre dois blocos grandes da mesma seção
+   Ordem em toda seção: título, apoio, conteúdo, ação.
+   ========================================================== */
+
+:root {
+  --e1: .5rem; --e2: .75rem; --e3: 1rem; --e4: 1.5rem; --e5: 2.5rem; --e6: 4rem;
+  
+  --miolo: clamp(1.5rem, 2.6vw, 2.1rem);   /* respiro interno dos cartões */
+}
+
+/* título e frase de apoio andam juntos; o conteúdo respira depois deles */
+.faixa h2 { margin-bottom: .45em; }
+.faixa h2 + p, .faixa h1 + p { margin-top: 0; }
+.abertura-do-titulo, .abertura-claro { margin-bottom: 0; line-height: 1.5; }
+.abertura-do-titulo + *, .abertura-claro + *,
+.faixa h2 + :is(.redes, .bento, .agenda-semana, .lista-arco, .evento, .novidades, .duas-colunas, .dados) { margin-top: var(--e5); }
+.abas { margin-top: var(--e5); }
+
+/* ação depois do conteúdo: sempre a mesma distância */
+.acoes { margin-top: var(--e5); gap: var(--e2) var(--e3); }
+.alvorada .acoes { margin-top: var(--e4); }
+.alvorada__lugar { margin-bottom: 0; }
+
+/* grades e listas: o mesmo intervalo entre cartões */
+.agenda-semana, .lista-arco, .bento, .novidades { gap: var(--e3); }
+.evento { margin-bottom: var(--e3); padding: 1.25rem var(--miolo); }
+.encontro { padding: 1.3rem var(--miolo); gap: .3rem var(--e4); }
+.lista-arco > li { padding: var(--miolo); }
+.rede { padding: var(--miolo); gap: var(--e2); }
+.bento__item { padding: var(--miolo); }
+
+.bento__item h3 { margin-bottom: .55em; }
+
+/* texto corrido: ritmo de leitura */
+p { margin-bottom: 1.15em; }
+.faixa p + p { margin-top: 0; }
+ul, ol { margin-bottom: 1.15em; }
+.duas-colunas { gap: var(--e5) clamp(2.5rem, 6vw, 5rem); }
+.duas-colunas .acoes { margin-top: var(--e4); }
+.duas-colunas h2 { margin-bottom: .5em; }
+
+/* rodapé: colunas com mais ar, base separada */
+.rodape { padding-top: calc(var(--respiro) * .9); }
+
+.rodape li { margin-bottom: .6rem; }
+.rodape h4 { margin-bottom: var(--e3); }
+
+/* página interna: título, frase e abas */
+.faixa--titulo h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); margin-bottom: .3em; }
+.faixa--titulo .abertura-do-titulo { margin-top: 0; }
+.palco { margin-top: var(--e5); }
+
+/* Novidades (vêm do Instagram da igreja) */
+.novidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--e4); }
+.novidade {
+  display: flex; flex-direction: column; 
+
+  transition: transform .45s var(--mola), box-shadow .3s ease;
+}
+.novidade:hover { transform: translateY(-6px); box-shadow: 0 1px 0 var(--areia), 0 24px 50px rgba(var(--noite-rgb), .14); }
+.novidade__arte { max-width: none; object-fit: cover; object-position: top; }
+.novidade__tag {
+  align-self: flex-start; margin: 0 0 var(--e1); border-radius: 999px;
+  font: 700 .82rem/1 var(--display); 
+}
+.novidade h3 { margin: 0; }
+.novidade p { margin: 0; color: var(--grafite-2); }
+.novidade .novidade__meta { margin-top: auto; padding-top: var(--e3); font: 700 .92rem/1.4 var(--display); color: var(--brasa); }
+.novidade .vinculo { align-self: flex-start; }
+.novidade--imersao { --tag-fundo: #E9C85A; --tag-texto: #1A1800; }
+.novidade--lumi    { --tag-fundo: #CDB6FF; --tag-texto: #25104F; }
+
+/* ==========================================================
+   13. Preferência por menos movimento
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ==========================================================
+   11g. Banner e versículos
+   Versículo = citação com aspas grandes em laranja, filete
+   em arco e a referência numa etiqueta. Só CSS: o HTML não muda.
+   ========================================================== */
+
+.faixa--jesus .jesus__versiculo, .m-versiculo blockquote {
+  position: relative; width: 100%; max-width: 54rem; margin-inline: auto; padding: clamp(3.6rem, 6vw, 4.6rem) clamp(1.5rem, 6vw, 4.5rem) clamp(1.8rem, 4vw, 2.6rem);
+  border-radius: clamp(3rem, 12vw, 9rem) clamp(3rem, 12vw, 9rem) var(--curva) var(--curva);
+  background: linear-gradient(180deg, rgba(var(--ambar-rgb), .16), rgba(var(--ambar-rgb), .03) 70%);
+  border: 1px solid rgba(var(--ambar-rgb), .3);
+}
+.faixa--jesus .jesus__versiculo::before, .m-versiculo blockquote::before {
+  content: "\201C"; position: absolute; top: .1rem; left: 50%; translate: -50% 0;
+  font: 800 clamp(4.5rem, 9vw, 6.5rem)/1 var(--display); color: var(--ambar);
+}
+.faixa--jesus .jesus__versiculo cite, .m-versiculo blockquote cite {
+  display: inline-block; margin-top: 1.2rem; padding: .4rem .95rem; border-radius: 999px;
+  font: 700 .9rem/1 var(--display); letter-spacing: .02em; font-style: normal;
+  color: var(--ambar-claro); background: rgba(var(--ambar-rgb), .14); border: 1px solid rgba(var(--ambar-rgb), .35);
+}
+
+/* Vídeos (seção 11g) */
+.videos { display: grid; gap: var(--e3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: var(--e5); text-align: left; }
+.video h3 { margin: var(--e3) 0 .35em; color: var(--marfim); font-size: 1.15rem; }
+.video p { margin: 0; font-size: .98rem; color: rgba(255, 239, 226, .78); }
+.video__tocar{ display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--curva); overflow: hidden; border: 1px solid var(--fumaca); background: #000; }
+.video__tocar { position: relative; padding: 0; cursor: pointer; transition: transform .5s var(--mola), box-shadow .3s ease; }
+.video__tocar:hover { transform: translateY(-5px); box-shadow: 0 22px 44px -22px rgba(var(--ambar-rgb), .6); }
+.video__tocar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video__tocar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(21, 20, 42, .7)); }
+.video__play { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--ambar); box-shadow: 0 0 0 8px rgba(var(--ambar-rgb), .25), 0 10px 30px rgba(0, 0, 0, .45); transition: scale .4s var(--mola); }
+.video__play::before { content: ""; position: absolute; left: 53%; top: 50%; translate: -50% -50%; border-style: solid; border-width: .7rem 0 .7rem 1.15rem; border-color: transparent transparent transparent var(--tinta-sol); }
+.video__tocar:hover .video__play { scale: 1.12; }
+
+/* Sobre: banner em faixa cheia e pastores (seção 11g) */
+
+/* O banner é 6:1. Aparece inteiro, na mesma largura do menu; de ponta a ponta
+   ele ficava cortado pelo cabeçalho e solto na tela larga. No celular recorta
+   no lado do letreiro, senão ficaria ilegível. */
+
+
+
+/* ---- Sobre: a mesma porta da home, com os nomes onde ela se apoia ---- */
+
+
+
+
+
+
+
+
+.casa-nomes li { display: grid; align-content: start; gap: .25rem; margin: 0; padding: 0 .35rem; }
+.casa-nomes li + li { border-left: 1px solid var(--areia); }
+.casa-nomes b { font: 600 clamp(1.02rem, .66rem + 1.9vw, 1.8rem)/1.2 var(--serif); color: var(--grafite); }
+.casa-nomes span { font-weight: 700; color: var(--brasa); }
+
+
+/* seis portas: os ministérios da casa */
+
+
+.portinhas { list-style: none; margin: var(--e5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3); }
+.portinhas li { margin: 0; }
+.portinha { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .3rem; height: 100%; min-height: 12.5rem; padding: 2.6rem var(--e2) var(--e4); border: 1px solid var(--areia); border-radius: 90px 90px 16px 16px; text-decoration: none; transition: background-color .2s ease, border-color .2s ease; }
+.portinha::before { content: ""; position: absolute; inset: 8px 8px 0; border: 1px solid var(--ambar); border-bottom: 0; border-radius: 90px 90px 0 0; opacity: .5; pointer-events: none; }
+.portinha svg { width: 2.6rem; height: 2.6rem; margin-bottom: auto; fill: none; stroke: var(--ambar); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.portinha b { font: 600 1.3rem/1.15 var(--serif); color: var(--grafite); }
+.portinha span { font-size: .9rem; line-height: 1.3; color: var(--grafite-2); }
+.portinha:hover, .portinha:focus-visible { background: var(--ambar); border-color: var(--ambar); }
+.portinha:hover::before, .portinha:focus-visible::before { border-color: #FFFFFF; }
+.portinha:hover svg, .portinha:focus-visible svg { stroke: #FFFFFF; }
+.portinha:hover :is(b, span), .portinha:focus-visible :is(b, span) { color: #FFFFFF; }
+@media (min-width: 620px) { .portinhas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .portinhas { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* visita: endereço de um lado, horários do outro */
+.visita { display: grid; gap: var(--e5); padding: clamp(1.5rem, 4vw, 3rem); }
+.visita h2 { margin-bottom: var(--e3); }
+
+.visita .acoes { margin: 0; justify-content: flex-start; }
+
+@media (min-width: 760px) { .visita { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); } }
+
+/* Ritmo da home: seções mais compactas (seção 11g) */
+:root { --respiro: clamp(3.25rem, 6vw, 5.25rem); }
+
+.faixa--jesus .jesus__versiculo { margin-top: var(--e4); }
+.faixa--jesus .jesus__versiculo p, .m-versiculo blockquote p { max-width: none; text-wrap: pretty; }
+
+.videos, .novidades { margin-top: var(--e5); }
+
+/* Simetria: a folha seguinte cobre os últimos --raio-faixa de baixo, então
+   o padding de baixo soma esse valor e o de cima fica igual ao respiro. */
+main > .faixa:not(.faixa--titulo):not(.faixa--fita):not(.faixa--banner) { padding-bottom: calc(var(--respiro) + var(--raio-faixa)); }
+main > .faixa:not(:first-child):not(.faixa--titulo):not(.faixa--fita):not(.faixa--banner) { padding-top: var(--respiro); }
+
+/* Alinhamento: cabeçalho e cartão do próximo encontro seguem as mesmas bordas do conteúdo */
+.topo { max-width: calc(var(--limite) - 2 * var(--goteira)); }
+.proximo { max-width: none; }
+.menu a, .selo span, .selo b { white-space: nowrap; }
+.selo { flex: none; }
+
+.menu ul { gap: .1rem; }
+
+.topo__interno { gap: .75rem; }
+
+@media (max-width: 1100px) and (min-width: 921px) { .menu .menu__social { margin-left: .1rem; } }
+
+/* Rodapé: linhas e blocos ocupam a largura do conteúdo (o max-width global dos <p> encurtava) */
+.rodape__base { max-width: none; }
+
+/* Botão e link lado a lado ficam alinhados pelo centro */
+.acoes { align-items: center; }
+.acoes .vinculo { display: inline-flex; align-items: center; min-height: 52px; padding-block: 0; }
+
+/* Novidades vindas do Instagram (dados/novidades.json) */
+.novidade--arca { --tag-fundo: #8FE3B5; --tag-texto: #06301C; }
+
+/* ==========================================================
+   11h. Cartões da página Ministérios
+   Cada ministério = uma porta (arco) na cor dele, com um motivo
+   próprio. Só aqui; a home segue usando .rede.
+   ========================================================== */
+.mcartoes { display: grid; }
+.mcard {
+  --m1: #FFD25E; --m2: #F2A81D; --m-tinta: #2B1B00;
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--e1);
+  padding: var(--e3); border-radius: var(--curva); color: var(--marfim); text-decoration: none;
+  background: var(--noite-2); border: 1px solid var(--fumaca);
+  transition: transform .5s var(--mola), box-shadow .4s var(--suave), border-color .3s;
+}
+.mcard:hover { transform: translateY(-6px); border-color: var(--m1); }
+.mcard:focus-visible { outline: 3px solid var(--m1); outline-offset: 4px; }
+
+.mcard__para { border-radius: 999px; }
+.mcard h3 { margin: var(--e1) 0 0; color: var(--marfim); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
+.mcard .mcard__texto { margin: 0; max-width: none; color: rgba(255, 239, 226, .85); }
+.mcard .mcard__quando { margin: auto 0 0; padding-top: var(--e3); max-width: none; font: 600 .95rem/1.4 var(--display); color: var(--m1); }
+.mcard__ver { display: inline-flex; align-items: center; gap: .4rem; margin-top: var(--e2); padding-top: var(--e2); width: 100%; border-top: 1px solid rgba(255, 255, 255, .12); font: 700 .95rem/1 var(--display); }
+.mcard__ver { color: var(--ambar-claro); }
+.mcard__ver .seta { transition: transform .35s var(--mola); }
+.mcard::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 55%; border-radius: inherit; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--m1) 22%, transparent), transparent 70%); opacity: .8; }
+.mcard > * { position: relative; z-index: 1; }
+.mcard:hover .mcard__ver .seta { transform: translateX(5px); }
+.mcard--imersao { --m1: #F5DF92; --m-tinta: #2B2406; }
+.mcard--arca { --m1: #5FD3A6; --m-tinta: #03261A; }
+.mcard--lumi { --m1: #B7A0FF; --m-tinta: #1E0B4A; }
+.mcard--mulheres { --m1: #FFB6CF; --m-tinta: #4A0F26; }
+.mcard--louvor { --m1: #8BE3F2; --m-tinta: #032A30; }
+.mcard--social { --m1: #FF9D86; --m-tinta: #440D05; }
+@media (prefers-reduced-motion: reduce) { .mcard, .mcard__ver .seta { transition: none; } .mcard:hover { transform: none; } }
+
+/* ==========================================================
+   11i. Quadros (Ministérios, Oração, Contribua, Contato)
+   Mesmo ritmo da home: folhas índigo como base (60%), pêssego
+   e laranja em blocos pontuais (30%), cor de ministério só em
+   detalhes (10%). Nada de fundo azul ou lavanda: não é da casa.
+   ========================================================== */
+.quadros { display: grid; gap: var(--e4); grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+@media (min-width: 860px) { .quadros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quadro { padding: clamp(1.6rem, 3.5vw, 2.6rem); border-radius: var(--curva); position: relative; overflow: hidden; }
+.faixa--noite .quadro { background: var(--noite-2); border: 1px solid var(--fumaca); color: var(--marfim); }
+.faixa--noite .quadro > * { position: relative; }
+.quadro > h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); margin-bottom: var(--e3); }
+
+.quadro .forma { max-width: none; }
+.quadro .forma > :last-child { margin-bottom: 0; }
+.quadro .dados li:last-child { border-bottom: 0; }
+.quadro .dados a { color: var(--marfim); }
+.faixa--noite .quadro .dados span { color: rgba(255, 239, 226, .85); }
+/* o quadro laranja: mesmo cartão "Uma família chamada igreja" da home */
+.faixa--noite .quadro--sol { background: var(--ambar); border-color: transparent; color: var(--tinta-sol); }
+.quadro--sol::before {
+  content: ""; position: absolute; width: 16rem; height: 16rem; right: -5rem; bottom: -7rem; border-radius: 50%;
+  background: var(--ambar-meio); opacity: .75;
+}
+.quadro--sol h2 { color: var(--tinta-sol); }
+.faixa--noite .quadro--sol .campo__dica { color: var(--tinta-sol); opacity: .8; }
+
+@media (min-width: 900px) { .oracao { gap: clamp(2.5rem, 6vw, 5rem); } }
+
+.faixa--noite .quadro .campo input, .faixa--noite .quadro .campo select, .faixa--noite .quadro .campo textarea { border-color: rgba(var(--claro-rgb), .3); }
+
+/* ==========================================================
+   11j. Página Assista (filtros e grade de vídeos)
+   ========================================================== */
+.filtros { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.filtros[hidden], [data-mais][hidden] { display: none; }
+.filtro {
+  padding: .6rem 1.1rem; border-radius: 999px; font: 700 .95rem/1 var(--display); color: var(--marfim); cursor: pointer;
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--fumaca); transition: background .25s, color .25s, border-color .25s, transform .3s var(--mola);
+}
+.filtro:hover { border-color: var(--ambar); transform: translateY(-2px); }
+.filtro[aria-pressed="true"] { color: var(--tinta-sol); border-color: var(--ambar); }
+.filtro:focus-visible { outline: 3px solid var(--ambar-claro); outline-offset: 3px; }
+
+
+/* Menu com 8 itens (entrou "Assista"): mais compacto para caber numa linha só */
+.menu a { padding: .55rem .6rem; font-size: .92rem; }
+.menu .menu__cta { padding-inline: .95rem; margin-left: .25rem; }
+
+@media (max-width: 1280px) and (min-width: 921px) { .selo > span[aria-hidden="true"] { display: none; } }
+@media (max-width: 1280px) and (min-width: 1101px) { .menu a { padding: .55rem .6rem; font-size: .9rem; } }
+@media (max-width: 1100px) and (min-width: 921px) { .menu a { padding: .5rem .38rem; font-size: .84rem; } .menu .menu__cta { padding-inline: .7rem; } }
+@media (min-width: 1281px) { .menu a { padding: .55rem .5rem; font-size: .91rem; } .menu .menu__cta { padding-inline: .9rem; } .topo__interno { gap: .5rem; } .selo > span[aria-hidden="true"] { padding-left: .7rem; } }
+
+/* ==========================================================
+   11k. Vidro líquido
+   Superfície translúcida que desfoca e satura o que passa
+   atrás, com fio de luz no canto de cima e reflexo suave.
+   Precisa de cor atrás para aparecer: as folhas índigo
+   ganham dois focos de luz (laranja e lavanda).
+   ========================================================== */
+
+main > .faixa--noite:not(.faixa--titulo) {
+  background-image:
+    radial-gradient(52rem 26rem at 88% 6%, rgba(var(--ambar-rgb), .26), transparent 62%),
+    radial-gradient(46rem 28rem at 4% 92%, rgba(124, 134, 245, .24), transparent 62%);
+}
+.faixa--noite .quadro:not(.quadro--sol),
+.faixa--noite .oracao__lado,
+.mcard,
+.faixa--noite .lista-arco > li,
+.faixa--noite .rede,
+.filtro,
+.insta__capa {
+  background: var(--vidro-fundo);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--vidro-sombra);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+}
+.faixa--noite .oracao__lado { padding: clamp(1.6rem, 3.5vw, 2.6rem); border-radius: var(--curva); }
+
+.mcard:hover { box-shadow: var(--vidro-sombra), 0 26px 50px -26px var(--m1); }
+.filtro[aria-pressed="true"] { background: var(--ambar); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 26px -10px rgba(var(--ambar-rgb), .8); }
+.faixa--noite .quadro .campo input, .faixa--noite .quadro .campo select, .faixa--noite .quadro .campo textarea { background: rgba(21, 20, 42, .55); }
+
+@media (max-width: 700px) { :root { --vidro-desfoque: blur(10px) saturate(160%); } }
+@supports not (backdrop-filter: blur(1px)) {
+  .faixa--noite .quadro:not(.quadro--sol), .faixa--noite .oracao__lado, .mcard, .faixa--noite .rede, .filtro { background: var(--noite-2); }
+}
+
+/* ---- Mapa: moldura em arco com cartão de vidro por cima ---- */
+
+/* Sobre: título "Nossa história" abre a seção clara */
+
+/* ==========================================================
+   11l. Movimento: abas e cartões
+   ========================================================== */
+/* troca de aba: o painel novo entra com desfoque leve e os filhos sobem em cascata */
+@keyframes painel-entra {
+  from { opacity: 0; translate: calc(var(--dir, 1) * 28px) 0; filter: blur(5px); }
+  to   { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@keyframes filho-sobe { from { opacity: 0; translate: 0 .8rem; } to { opacity: 1; translate: 0 0; } }
+.painel--entra { animation: painel-entra .32s var(--suave) both; }
+.painel--entra > * { animation: filho-sobe .4s var(--suave) backwards; animation-delay: calc(60ms + var(--k, 0) * 45ms); }
+.painel--entra > :nth-child(2) { --k: 1; }
+.painel--entra > :nth-child(3) { --k: 2; }
+.painel--entra > :nth-child(4) { --k: 3; }
+.abas__marca { transition-duration: .42s; }
+/* vídeos: quando o filtro muda, os cartões entram em cascata */
+@keyframes cartao-entra { from { opacity: 0; translate: 0 1.2rem; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.video--entra { animation: cartao-entra .45s var(--suave) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .painel--entra, .painel--entra > *, .video--entra { animation: none; }
+}
+
+/* ==========================================================
+   11m. Folhas claras com vidro (equilíbrio claro/escuro)
+   O retorno disse que o site estava escuro demais: nas páginas
+   internas o conteúdo fica no claro (pêssego) e o índigo fica
+   para a faixa de título, o banner e os destaques. O vidro
+   claro é branco translúcido sobre focos de cor.
+   ========================================================== */
+
+main > .faixa--pedra:not(:first-child), main > .faixa--clara:not(:first-child) {
+  background-image:
+    radial-gradient(46rem 24rem at 90% 4%, rgba(var(--ambar-rgb), .22), transparent 62%),
+    radial-gradient(40rem 26rem at 2% 96%, rgba(124, 134, 245, .16), transparent 62%);
+}
+.faixa--pedra .quadro, .faixa--clara .quadro,
+.faixa--pedra .mcard, .faixa--clara .mcard,
+.faixa--pedra .filtro, .faixa--clara .filtro {
+  background: var(--vidro-claro); border: 1px solid var(--vidro-claro-borda);
+  box-shadow: var(--vidro-claro-sombra); color: var(--grafite);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+}
+.faixa--pedra .quadro:not(.quadro--sol) > h2, .faixa--pedra .quadro .dados a { color: var(--grafite); }
+.faixa--pedra .quadro .dados span { color: var(--grafite-2); }
+.faixa--pedra .dados li { border-bottom-color: rgba(23, 22, 43, .12); }
+.faixa--pedra .quadro .campo input, .faixa--pedra .quadro .campo select, .faixa--pedra .quadro .campo textarea { background: rgba(255, 255, 255, .85); border-color: rgba(23, 22, 43, .25); color: var(--grafite); }
+.faixa--pedra .campo__dica { color: var(--brasa); }
+.faixa--pedra .quadro--sol { background: var(--ambar); border-color: transparent; color: var(--tinta-sol); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 26px 50px -26px rgba(var(--ambar-rgb), .8); }
+.faixa--pedra .quadro--sol h2 { color: var(--tinta-sol); }
+/* oração: o lado de vidro e o versículo no claro */
+.faixa--pedra .oracao__lado { background: var(--vidro-claro); border: 1px solid var(--vidro-claro-borda); box-shadow: var(--vidro-claro-sombra); color: var(--grafite); padding: clamp(1.6rem, 3.5vw, 2.6rem); border-radius: var(--curva); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+.faixa--pedra .oracao__lado h2 { color: var(--grafite); }
+
+
+/* cartões de ministério no claro */
+.faixa--pedra .mcard h3 { color: var(--grafite); }
+.faixa--pedra .mcard .mcard__texto { color: var(--grafite-2); }
+.faixa--pedra .mcard .mcard__quando { color: var(--brasa); }
+.faixa--pedra .mcard__ver { color: var(--brasa); }
+.faixa--pedra .mcard__para { background: rgba(23, 22, 43, .08); color: var(--grafite); }
+.faixa--pedra .mcard:hover { box-shadow: var(--vidro-claro-sombra), 0 26px 50px -26px var(--m2); }
+/* filtros do Assista no claro */
+.faixa--pedra .filtro:hover { border-color: var(--ambar); }
+.faixa--pedra .filtro[aria-pressed="true"] { background: var(--ambar); color: var(--tinta-sol); border-color: var(--ambar); }
+@supports not (backdrop-filter: blur(1px)) { .faixa--pedra .quadro, .faixa--pedra .mcard, .faixa--pedra .filtro { background: #fff; } }
+
+/* ==========================================================
+   11n. Clássico
+   Retorno de quem viu o site: "parece muito IA, algo mais clássico
+   e menos futurista". Títulos em serifa de livro (EB Garamond),
+   superfícies de papel e cartão no lugar de vidro e brilho,
+   sem brasas, inclinação 3D nem reflexo nos botões, e uma troca
+   de página em fundido simples. O arco da porta continua: é
+   arquitetura de igreja.
+   ========================================================== */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.08; }
+h1 { font-size: clamp(2.9rem, 1.4rem + 6.2vw, 6.1rem); font-weight: 700; }
+h2 { font-size: clamp(2.3rem, 1.5rem + 3.2vw, 3.9rem); }
+h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); letter-spacing: 0; line-height: 1.15; }
+.selo b, .alvorada h1, .proximo h2 { font-family: var(--serif); letter-spacing: 0; }
+.selo b { font-size: 1.45rem; font-weight: 700; }
+ .jesus__versiculo p, .m-versiculo blockquote p { font-family: var(--serif); font-weight: 500; }
+.mcard h3, .pastores b { font-family: var(--serif); font-weight: 600; }
+.pastores b { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); }
+
+/* superfícies: papel e cartão, sem vidro */
+:root {
+  --vidro-fundo: rgba(255, 239, 226, .06);
+  --vidro-borda: rgba(255, 239, 226, .16);
+  --vidro-sombra: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 30px -22px rgba(0, 0, 0, .6);
+  --vidro-desfoque: none;
+
+}
+*, *::before, *::after { -webkit-backdrop-filter: none; }
+.quadro, .oracao__lado, .mcard, .filtro, .casa-nomes, .rede, .insta__capa { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+.topo { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.proximo { -webkit-backdrop-filter: none; backdrop-filter: none; }
+main > .faixa--noite:not(.faixa--titulo), main > .faixa--pedra:not(:first-child), main > .faixa--clara:not(:first-child) { background-image: none; }
+.faixa--pedra .quadro, .faixa--clara .quadro, .faixa--pedra .mcard, .faixa--clara .mcard, .faixa--pedra .oracao__lado { border-radius: 14px; }
+.quadro, .oracao__lado, .mcard, .pastores li { border-radius: 14px; }
+.mcard::after { display: none; }
+
+/* sem efeitos de demonstração */
+[data-inclina], [data-inclina]:hover { transform: none !important; }
+.acao--sol::after { display: none; }
+
+/* troca de página: fundido simples */
+
+@keyframes pagina-entra-classica { from { opacity: 0; } }
+.painel--entra { filter: none; }
+@keyframes painel-entra { from { opacity: 0; translate: calc(var(--dir, 1) * 18px) 0; } to { opacity: 1; translate: 0 0; } }
+
+/* lista da semana no claro (a home usa a folha pêssego) */
+.faixa--pedra .encontro, .faixa--clara .encontro { background: var(--vidro-claro); border-color: var(--vidro-claro-borda); box-shadow: var(--vidro-claro-sombra); }
+.faixa--pedra .encontro__dia, .faixa--clara .encontro__dia { color: var(--brasa); }
+.faixa--pedra .encontro__hora, .faixa--clara .encontro__hora { color: var(--grafite); font-family: var(--serif); font-weight: 700; letter-spacing: 0; }
+.faixa--pedra .encontro--proximo { border-color: rgba(var(--ambar-rgb), .8); }
+.faixa--pedra .abertura-do-titulo, .faixa--clara .abertura-do-titulo { color: var(--grafite-2); opacity: 1; }
+.faixa--pedra .encontro__nome, .faixa--clara .encontro__nome { color: var(--grafite); }
+
+.faixa--pedra .video h3, .faixa--clara .video h3 { color: var(--grafite); font-family: var(--serif); font-size: 1.35rem; }
+.faixa--pedra .video p, .faixa--clara .video p { color: var(--grafite-2); }
+.faixa--pedra .video__tocar, .faixa--clara .video__tocar{ border-color: var(--vidro-claro-borda); }
+
+/* ==========================================================
+   11o. Laranja e branco
+   Retorno: as cores principais são o laranja e o branco. A base
+   agora é branca, com laranja suave nas faixas alternadas e o
+   laranja pleno nas bandas de título e destaques. O escuro (um
+   marrom quente) fica só nos acentos: cabeçalho, abertura da
+   home e rodapé.
+   ========================================================== */
+
+.faixa--noite.faixa--titulo:not(.faixa--agenda) {
+  background: var(--ambar); background-image: none; color: var(--tinta-sol);
+}
+.faixa--noite.faixa--titulo:not(.faixa--agenda) h1 { color: var(--tinta-sol); }
+.faixa--noite.faixa--titulo:not(.faixa--agenda) .abertura-do-titulo { color: var(--tinta-sol); opacity: .88; }
+.faixa--titulo:not(.faixa--agenda)::after {
+  
+  box-shadow: 0 0 0 clamp(8px, 1.4vw, 16px) rgba(255, 255, 255, .28);
+}
+
+/* liderança no branco */
+.faixa--pedra .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
+
+/* ==========================================================
+   11p. Mais claro
+   Retorno: "tudo que for muito escuro, deixar mais claro e mais
+   agradável". As folhas, o cabeçalho, a abertura da home e o
+   rodapé que eram marrom-escuro passam para o pêssego e o branco.
+   Em vez de reescrever cada componente, invertemos os tokens
+   dentro de cada área (--noite, --marfim, --ambar-claro, --fumaca):
+   tudo o que já usava esses tokens acompanha. O que tinha cor
+   escrita direto (rgba(255,239,226,...)) é ajustado abaixo.
+   ========================================================== */
+
+.faixa--noite:not(.faixa--titulo), .faixa--agenda, .rodape, .alvorada {
+  --noite-rgb: 255, 255, 255;
+  --marfim: var(--grafite); --ambar-claro: var(--brasa);
+  
+}
+
+/* cabeçalho */
+.topo {
+  background: rgba(255, 255, 255, .95); color: var(--grafite);
+
+}
+
+.selo > span[aria-hidden="true"] { border-left-color: rgba(27, 31, 39, .18); }
+.menu a { color: var(--grafite-2); }
+.menu a:hover { background: var(--areia); color: var(--grafite); }
+.menu a[aria-current="page"] { color: var(--grafite); background: var(--areia); }
+.menu .menu__rede { border-color: rgba(27, 31, 39, .18); }
+.abre-menu { color: var(--grafite); }
+@media (max-width: 920px) {
+  .menu { background: #FFFFFF; border-color: rgba(var(--ambar-rgb), .3); box-shadow: 0 20px 40px -16px rgba(178, 74, 0, .35); }
+}
+
+/* abertura da home: céu de amanhecer, claro */
+.alvorada {
+  
+  color: var(--grafite);
+}
+.alvorada h1 { color: var(--grafite); }
+.alvorada__lugar { color: var(--brasa); }
+.alvorada .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
+.alvorada .acao--linha:hover { color: var(--grafite); background: #FFFFFF; border-color: #FFFFFF; }
+.proximo { color: var(--grafite); }
+.proximo p, .proximo small, .proximo span { color: inherit; }
+
+/* folhas e componentes que tinham texto claro escrito direto */
+.faixa--noite:not(.faixa--titulo) .video p,
+.faixa--noite:not(.faixa--titulo) .mcard .mcard__texto,
+.faixa--noite .quadro .dados span,
+.faixa--agenda .mes__legenda, .faixa--noite .vazio, .faixa--agenda .vazio { color: var(--grafite-2); }
+.faixa--agenda .mes__dia, .faixa--noite .lista-arco > li,
+.faixa--agenda .abas, .faixa--agenda .ano__mes { background: #FFFFFF; border-color: rgba(var(--ambar-rgb), .3); }
+
+.faixa--noite .acao--linha { color: var(--grafite); border-color: rgba(27, 31, 39, .4); }
+.faixa--noite .acao--linha:hover { color: var(--grafite); background: #FFFFFF; border-color: var(--ambar); }
+
+/* rodapé claro */
+.rodape { color: var(--grafite); }
+.rodape h4 { color: var(--brasa); }
+.rodape__base { opacity: .8; }
+.faixa--noite .rede { background: #FFFFFF; border: 1px solid rgba(var(--ambar-rgb), .3); box-shadow: 0 16px 32px -26px rgba(178, 74, 0, .5); }
+.faixa--noite .rede, .faixa--noite .rede h3, .faixa--noite .rede p { color: var(--grafite); }
+.alvorada h1 em, .alvorada h1 span { color: var(--brasa); }
+
+/* ministérios vizinhos e vinheta, mais claros */
+
+/* ==========================================================
+   11q. Botões simples
+   A pedido: sem entrada elástica, sem crescer ou subir no hover.
+   Só uma troca suave de cor. A entrada da home vira um fundido.
+   ========================================================== */
+.acao, .acao--sol, .acao--escura, .acao--linha { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.acao--sol:hover, .acao--escura:hover, .acao--linha:hover, .acao:active { transform: none; }
+.acao--sol, .acao--sol:hover { box-shadow: 0 6px 16px -8px rgba(var(--ambar-rgb), .6); }
+
+@keyframes entra-simples { from { opacity: 0; } to { opacity: 1; } }
+.proximo__acoes .acao { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+
+/* próximo encontro no cartão branco: textos legíveis */
+.proximo .proximo__contagem { color: var(--grafite-2); }
+.proximo .proximo__contagem b { color: var(--brasa); }
+.proximo .proximo__selo { color: var(--brasa); }
+
+/* ==========================================================
+   11r. Texto claro sobre o laranja
+   Texto preto sobre laranja ficou pesado. Onde o laranja é fundo
+   de texto (bandas de título, botões, abas, etiquetas), usa-se um
+   laranja queimado (--sol-fundo, 4,8:1 com branco) e texto branco.
+   O laranja da igreja (--ambar, #F48333) segue em ícones, fios,
+   sol e detalhes. Os temas dos ministérios repõem estes dois tokens
+   para a cor própria deles (ver ministerios.css).
+   ========================================================== */
+:root { --sol-texto: #FFFFFF; }  /* os laranjas com texto vêm da 11u */
+
+.faixa--noite.faixa--titulo:not(.faixa--agenda) h1,
+.faixa--noite.faixa--titulo:not(.faixa--agenda) .abertura-do-titulo { color: var(--sol-texto); }
+.faixa--sol h1, .faixa--sol h2, .faixa--sol h3, .faixa--sol p { color: var(--sol-texto); }
+.faixa--titulo:not(.faixa--agenda)::after { background: var(--i-cruz-tinta) 50% 30% / 34% no-repeat, linear-gradient(180deg, #FFFFFF, var(--aurora)); }
+
+.acao--sol, .menu .menu__cta { background: var(--sol-fundo); color: var(--sol-texto); }
+.acao--sol:hover, .menu .menu__cta:hover { background: var(--sol-fundo-2); color: var(--sol-texto); }
+
+.proximo__arco { color: var(--sol-texto); }
+.abas__aba[aria-selected="true"], .filtro[aria-pressed="true"], .faixa--pedra .filtro[aria-pressed="true"],
+.mes__dia--hoje, .encontro--proximo .encontro__dia::after, .ano__mes--agora h3::after { background: var(--sol-fundo); color: var(--sol-texto); border-color: var(--sol-fundo); }
+.mes__dia--hoje::after { background: var(--sol-texto); }
+
+.proximo__hora b { color: var(--sol-fundo); }
+
+/* ==========================================================
+   11s. Minimalista
+   Menos informação por tela: cartões só com nome, uma frase e uma
+   seta; uma linha fina no lugar de sombra e vidro; mais ar entre
+   as coisas. Esta seção vale sobre as anteriores.
+   ========================================================== */
+.mcartoes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--e4); }
+.faixa--pedra .mcard, .faixa--clara .mcard, .mcard {
+  --linha: rgba(27, 31, 39, .14);
+  gap: .5rem; padding: var(--e4) var(--e4) var(--e3); min-height: 0;
+  background: transparent; border: 0; border-top: 3px solid var(--m2); border-radius: 0; box-shadow: none; color: var(--grafite);
+  transition: background-color .25s ease;
+}
+.faixa--pedra .mcard:hover, .faixa--clara .mcard:hover, .mcard:hover { transform: none; box-shadow: none; background: var(--pessego); }
+.mcard__para { padding: 0; background: none !important; border: 0; font: 600 .9rem/1.2 var(--corpo); color: var(--grafite-2) !important; letter-spacing: 0; }
+.mcard h3, .faixa--pedra .mcard h3 { margin: 0; font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.2rem); color: var(--grafite); }
+.mcard .mcard__texto, .faixa--pedra .mcard .mcard__texto { color: var(--grafite-2); font-size: 1.02rem; }
+.mcard .mcard__quando { display: none; }
+.mcard__ver, .faixa--pedra .mcard__ver { border: 0; padding-top: var(--e3); margin-top: auto; color: var(--grafite); font-weight: 700; }
+.mcard__ver .seta { color: var(--brasa); }
+.mcard--imersao { --m2: #E9C85A; } .mcard--arca { --m2: #3CC38A; } .mcard--lumi { --m2: #9B84FF; }
+.mcard--mulheres { --m2: #EF7FA6; } .mcard--louvor { --m2: #35B8D0; } .mcard--social { --m2: #F0644C; }
+
+/* ---- home enxuta ---- */
+
+.bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--e5) var(--e6); margin-top: var(--e5); }
+.bento__item, .faixa--pedra .bento__item { background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0; box-shadow: none; padding: var(--e3) 0 0; }
+.bento__item h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.bento__item p { color: var(--grafite-2); }
+.novidade { background: none; box-shadow: none; border: 0; border-radius: 0; padding: var(--e3) 0 0; }
+.novidade__arte { border-radius: 6px; }
+.novidade__meta { display: none; }
+.novidade > p:not(.novidade__tag) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.novidade__tag { background: none !important; color: var(--brasa) !important; padding: 0 !important; font-weight: 700; }
+.novidade__arte { width: 100%; margin: 0 0 var(--e2); aspect-ratio: 4 / 3; }
+.novidade { padding-top: 0; border-top: 0; gap: .35rem; }
+.novidade .novidade__meta { display: none; }
+
+/* ---- varredura geral: linhas finas no lugar de caixas, sem enfeite ---- */
+.faixa--titulo::after { display: none; }                       /* porta decorativa das bandas de título */
+.quadro--sol::before, .quadro--sol::after { display: none; }
+                               /* "IBVS" gigante de marca d'água */
+
+.rodape__base { margin-top: var(--e4); border-top: 0; padding-top: 0; font-size: .85rem; }
+
+.quadro:not(.quadro--sol), .oracao__lado, .lista-arco > li, .faixa--noite .lista-arco > li,
+.casa-nomes, .encontro, .faixa--pedra .encontro, .faixa--clara .encontro, .filtro, .faixa--agenda .abas {
+  box-shadow: none; border-radius: 10px;
+}
+.lista-arco > li, .faixa--noite .lista-arco > li { background: none; border: 0; border-top: 1px solid var(--areia); border-radius: 0; padding-inline: 0; }
+.encontro, .faixa--pedra .encontro, .faixa--clara .encontro { background: none; border: 0; border-bottom: 1px solid var(--areia); border-radius: 0; box-shadow: none; }
+.faixa--pedra .encontro--proximo { border-radius: 10px; border: 0; }
+
+.quadro--sol { box-shadow: none; }
+
+.video__tocar{ box-shadow: none; }
+
+.faixa--jesus .jesus__versiculo { padding-inline: 0; }
+
+.rodape { border-top: 1px solid var(--areia); }
+.oracao__lado, .faixa--pedra .oracao__lado, .faixa--noite .oracao__lado { background: none; border: 0; box-shadow: none; padding: 0 var(--e4) 0 0; }
+
+.faixa--pedra .quadro:not(.quadro--sol) { background: none; border: 0; border-left: 1px solid var(--areia); border-radius: 0; padding-left: var(--e4); }
+.faixa--titulo { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); }
+.abertura-do-titulo { font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); }
+

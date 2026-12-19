@@ -4,7 +4,7 @@ window.SiteAdmin = (function () {
   "use strict";
 
   var MINISTERIOS = ["imersao", "arca", "lumi", "mulheres", "louvor", "acao-social"];
-  var PAGINAS = ["index.html"].concat(["sobre", "ministerios", "agenda", "assista", "oracao", "contribua", "contato"].map(function (n) { return "paginas/" + n + ".html"; }),
+  var PAGINAS = ["index.html"].concat(["ministerios", "agenda", "assista", "oracao", "contribua", "contato"].map(function (n) { return "paginas/" + n + ".html"; }),
     MINISTERIOS.map(function (n) { return "paginas/ministerios/" + n + ".html"; }));
   var NOMES = {
     "contato.endereco": "Endereço", "contato.bairro": "Bairro, cidade e CEP", "contato.email": "E-mail da igreja",
@@ -35,7 +35,7 @@ window.SiteAdmin = (function () {
     return c.rotulo || TAGS[c.tag] || "Texto";
   }
   function grupos() {
-    return [["contatos", "Contatos e PIX"], ["index", "Página inicial"], ["sobre", "Sobre"]].concat(
+    return [["contatos", "Contatos e PIX"], ["index", "Página inicial"]].concat(
       MINISTERIOS.map(function (m) { return [m, "Ministério: " + Conta.MINISTERIOS[m]]; }),
       [["ministerios", "Lista de ministérios"], ["agenda", "Agenda"], ["assista", "Assista"], ["oracao", "Oração"], ["contribua", "Contribua"], ["contato", "Contato"]]);
   }

@@ -50,7 +50,7 @@ IBVS/
 ├── CONTEUDO.md         Checklist do que ainda falta preencher
 ├── CLAUDE.md           Contexto para o Claude Code
 └── assets/
-    ├── css/style.css   Tudo o que é estilo (tokens no topo)
+    ├── css/style*.css  Estilo do site em 5 arquivos empilhados (tokens no topo de style.css)
     ├── js/main.js      Vinheta, menu, formulários, copiar PIX
     ├── img/            logo.svg, favicon e ícones
     └── video/          Versão antiga da vinheta (não é mais usada)
