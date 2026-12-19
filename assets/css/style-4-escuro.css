@@ -782,7 +782,7 @@ body::after {
 }
 @media (max-width: 920px) {
   :root body .topo .menu.menu.menu:not(#_) {
-    background: var(--vidro-brilho), color-mix(in srgb, var(--lg-barra) 56%, transparent);
+    background: var(--vidro-brilho), color-mix(in srgb, var(--lg-barra) 95%, transparent);
     box-shadow: var(--vidro-sombra-1), var(--vidro-rim);
     -webkit-backdrop-filter: blur(26px) saturate(1.9) brightness(1.06); backdrop-filter: blur(26px) saturate(1.9) brightness(1.06);
   }

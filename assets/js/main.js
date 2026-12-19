@@ -820,9 +820,14 @@
               limite = POR_VEZ;
               filtros.querySelectorAll('.filtro').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
               desenhar(true);
+              // no celular os filtros rolam para o lado: traz o escolhido para o meio
+              b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
             });
             filtros.appendChild(b);
           });
+          filtros.addEventListener('scroll', function () {
+            filtros.classList.toggle('filtros--rolou', filtros.scrollLeft > 4);
+          }, { passive: true });
           filtros.hidden = false;
         }
         desenhar(true);

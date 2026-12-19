@@ -218,3 +218,34 @@
 .mcartoes .mcard.mcard--mulheres:not(#_){ --cartao: #40202A; --m1: #F7B7C6; }
 .mcartoes .mcard.mcard--louvor:not(#_), .mcartoes .mcard.mcard--social:not(#_) { --cartao: #3B2417; --m1: #F0A06A; }
 .mcartoes .mcard.mcard:not(#_) .mcard__para { color: var(--m1); }
+
+
+/* 11bv — celular: o menu aberto fica quase opaco (o texto da página aparecia por trás e atrapalhava a leitura;
+   o desfoque não alcança o fundo porque o menu está dentro da barra, que já tem backdrop-filter) */
+@media (max-width: 920px) {
+  :root body .topo .menu.menu.menu:not(#_) { background: var(--vidro-brilho), color-mix(in srgb, var(--lg-barra) 95%, transparent); }
+}
+
+/* 11bw — filtros do Assista no celular: uma fileira só, que rola para o lado, em vez de três linhas. Cada filtro é uma
+   pílula; a ativa fica cheia. Vai até a borda da tela e esmaece nas pontas, o que mostra que há mais. */
+@media (max-width: 920px) {
+  .faixa .filtros {
+    flex-wrap: nowrap; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin-inline: calc(50% - 50vw); padding: .25rem calc(50vw - 50%);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent);
+  }
+  .faixa .filtros::-webkit-scrollbar { display: none; }
+  /* a ponta esquerda só esmaece depois que a fileira rolou (a classe vem do main.js); no início o primeiro filtro aparece inteiro */
+  .faixa .filtros.filtros--rolou {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.75rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.75rem), transparent);
+  }
+  .faixa .filtros .filtro {
+    flex: 0 0 auto; margin: 0; padding: 0 1rem; min-height: 44px;
+    border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: none;
+    color: var(--grafite-2); font-weight: 600; white-space: nowrap;
+  }
+  .faixa .filtros .filtro[aria-pressed="true"] { background: var(--sol-fundo); border-color: var(--sol-fundo); color: #fff; font-weight: 700; }
+}
