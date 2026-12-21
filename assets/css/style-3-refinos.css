@@ -453,13 +453,11 @@ p, li { text-wrap: pretty; }
 
 /* ==========================================================================
    11ao. Cliques sem espera
-   A troca de página levava ~0,6 s (a antiga sumia em .22s e a nova entrava em
-   .38s), e parecia atraso no clique. Agora a página nova só faz um fundido
-   curtíssimo, sem esperar a antiga. `touch-action: manipulation` tira o
-   atraso de toque do celular.
+   Entre as páginas, um esmaecimento curto em que a antiga sai e a nova entra
+   ao mesmo tempo (uma esperar a outra parecia atraso no clique).
+   `touch-action: manipulation` tira o atraso de toque do celular.
    ========================================================================== */
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: none; z-index: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease; }
 a, button, summary, label, input, select, textarea, [role="tab"] { touch-action: manipulation; }
 .acao, .menu a, .mcard, .filtro, .abas__aba { transition-duration: .15s; }
 

@@ -79,8 +79,8 @@ Aba: sempre só `IBVS`, em todas as páginas. Rodapé só na home.
   "Assistir última mensagem" (sem ícone; abre o culto ao vivo mais recente).
   Páginas internas: a mesma foto atrás da navbar (seção 11bg), posição fixa.
   Sem sol, sem montanha, sem vinheta, sem contagem regressiva no próximo encontro.
-- **Movimento mínimo**: sem animação de entrada nem espera ao trocar de aba ou de
-  página; nada surge ao rolar. Sem elástico nos botões.
+- **Movimento mínimo**: entre páginas só um esmaecimento de 0,22 s (antiga e nova
+  juntas, sem espera); sem outra animação de entrada; nada surge ao rolar. Sem elástico nos botões.
   Tudo respeita `prefers-reduced-motion`.
 - Espaçamento pelos tokens `--e1`…`--e6`, `--respiro`, `--meio-vao`.
 - Cada ministério tem `<body class="tema-NOME">` (tokens em `ministerios.css`).

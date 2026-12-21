@@ -204,12 +204,9 @@ html { scrollbar-color: var(--ambar) var(--noite); }
    ========================================================== */
 
 /* Transição entre páginas (Chrome, Edge, Safari recentes; nos outros, ignora) */
-/* @view-transition desligado (a pedido): clicar numa aba do menu abre a página na hora, sem esperar */
+/* a autorização (@view-transition) fica num <style> no <head> de cada página: daqui, a página de destino não a lê a tempo */
 /* só um fundido; o cabeçalho tem nome próprio e fica parado entre as páginas */
 .topo { view-transition-name: topo; }
-/* a porta se abre entre as páginas: a nova sobe de baixo em forma de arco
-   por cima da antiga, que recua e escurece um pouco */
-
 ::view-transition-group(topo), ::view-transition-old(topo), ::view-transition-new(topo) { animation: none; }
 
 /* Barra de leitura, no topo */
