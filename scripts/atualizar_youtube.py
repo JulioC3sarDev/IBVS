@@ -7,7 +7,7 @@ nem conta: lê o feed público do canal (os 15 vídeos mais recentes) e só usa 
 Cada linha de dados/aovivo.json é [id, título, descrição, filtro, data ISO], a mais nova primeiro.
 O título do YouTube costuma terminar com a data ("Culto de Edificação IBVS - 16.12.26") e, nas
 mensagens, trazer o pregador ("... | Pr. Edja Bernardo 13.12.26"). Daí saem o título limpo, a
-descrição ("Pr. Edja Bernardo, 13 de dezembro de 2026") e a data. O filtro vem de palavras do título.
+descrição (só a data, "13 de dezembro de 2026": o nome do pregador não vai para o site) e a data. O filtro vem de palavras do título.
 Só entra vídeo que ainda não está na lista; nada é apagado nem alterado.
 """
 import http.client, json, os, re, sys, time, urllib.request
@@ -25,6 +25,8 @@ FILTROS = [("edifica", "Edificação"), ("mulheres", "Mulheres"), ("valiosas", "
            ("oracao", "Oração"), ("jovens", "Jovens"), ("imersão", "Jovens"), ("homens", "Homens"),
            ("arca", "Homens"), ("casais", "Casais"), ("estudo", "Estudos"), ("escola bíblica", "Estudos")]
 DATA = re.compile(r"(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})")
+# parte do título que começa assim é o nome de quem pregou: fica de fora
+PREGADOR = re.compile(r"(?i)(pr|pra|pastora?|ap|miss|mission[aá]ri[oa]|dr|pb|di[aá]cono)\b\.?\s*")
 EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]")
 
 
@@ -49,13 +51,11 @@ def interpreta(titulo, publicado):
         d, mes, a = int(publicado[8:10]), int(publicado[5:7]), int(publicado[:4])
     extenso = f"{d} de {MESES[mes - 1]} de {a}"
     partes = [limpa(p) for p in re.split(r"\s+[|\-–]\s+", resto) if limpa(p)]
-    ehpreg = lambda p: re.match(r"(?i)(pr|pra|ap|miss|dr)\.?\s", p)
-    pregador = next((p for p in partes if ehpreg(p)), "")
+    ehpreg = lambda p: PREGADOR.match(p)
     nome = " - ".join(p for p in partes if not ehpreg(p)) or limpa(resto)
-    descricao = f"{pregador}, {extenso}" if pregador else extenso
-    baixo = (nome + " " + pregador).lower()
+    baixo = nome.lower()
     filtro = next((f for k, f in FILTROS if k in baixo), "Celebração")
-    return nome, descricao, filtro, f"{a:04d}-{mes:02d}-{d:02d}"
+    return nome, extenso, filtro, f"{a:04d}-{mes:02d}-{d:02d}"
 
 
 def baixa_feed(tentativas=4):
