@@ -20,10 +20,10 @@ FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CANAL
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
-# primeira palavra que bater define o filtro; sem nenhuma, é Celebração (as mensagens de domingo)
+# primeira palavra que bater define o filtro (só no começo de palavra: "coração" não é "oração"); sem nenhuma, é Celebração (as mensagens de domingo)
 FILTROS = [("edifica", "Edificação"), ("mulheres", "Mulheres"), ("valiosas", "Mulheres"), ("oração", "Oração"),
            ("oracao", "Oração"), ("jovens", "Jovens"), ("imersão", "Jovens"), ("homens", "Homens"),
-           ("arca", "Homens"), ("casais", "Casais"), ("estudo", "Estudos"), ("escola bíblica", "Estudos")]
+           (r"arca\b", "Homens"), ("casais", "Casais"), ("estudo", "Estudos"), ("escola bíblica", "Estudos")]
 DATA = re.compile(r"(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})")
 # parte do título que começa assim é o nome de quem pregou: fica de fora
 PREGADOR = re.compile(r"(?i)(pr|pra|pastora?|ap|miss|mission[aá]ri[oa]|dr|pb|di[aá]cono)\b\.?\s*")
@@ -54,7 +54,7 @@ def interpreta(titulo, publicado):
     ehpreg = lambda p: PREGADOR.match(p)
     nome = " - ".join(p for p in partes if not ehpreg(p)) or limpa(resto)
     baixo = nome.lower()
-    filtro = next((f for k, f in FILTROS if k in baixo), "Celebração")
+    filtro = next((f for k, f in FILTROS if re.search(r"\b" + k, baixo)), "Celebração")
     return nome, extenso, filtro, f"{a:04d}-{mes:02d}-{d:02d}"
 
 
