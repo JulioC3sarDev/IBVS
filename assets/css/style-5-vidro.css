@@ -181,45 +181,6 @@
   }
 }
 
-/* ==========================================================================
-   11bu. Cartões de Ministérios com a identidade de cada ministério (a pedido)
-   Imersão (rosa, amarelo e tinta), Arca (verde), Lumi (roxo) e Valiosas (rosa claro e vinho, da página do ministério) têm paleta própria; 
-   Louvor e Ação social usam o laranja da igreja.
-   Cada cartão guarda as cores do seu ministério em variáveis locais: o anel de luz e o rótulo
-   usam a cor da identidade, o fundo recebe só um véu bem leve dela. Sem fonte nova (peso).
-   Para desfazer, apagar este bloco.
-   ========================================================================== */
-.bento__item--imersao { --m-cor: 255, 77, 166;  --m-clara: #FF8FC6; --m-fundo: 46, 20, 36; }
-.bento__item--arca    { --m-cor: 60, 195, 138;  --m-clara: #8CE6BE; --m-fundo: 13, 54, 38; }
-.bento__item--lumi    { --m-cor: 164, 123, 255; --m-clara: #CDB6FF; --m-fundo: 35, 20, 77; }
-.bento__item--mulheres { --m-cor: 246, 184, 198; --m-clara: #F6B8C6; --m-fundo: 77, 14, 32; }
-.bento__item--louvor, .bento__item--social { --m-cor: 217, 110, 48; --m-clara: #F0A06A; --m-fundo: 70, 36, 16; }
-:root body:not([class*="tema-"]) .bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):not(#_) {
-  --m-anel: conic-gradient(from var(--vidro-luz) at 50% 50%, rgba(var(--m-cor), .62) 0deg, rgba(var(--m-cor), .2) 90deg, rgba(var(--m-cor), .1) 180deg, rgba(var(--m-cor), .2) 270deg, rgba(var(--m-cor), .62) 360deg);
-  --m-anel-forte: conic-gradient(from var(--vidro-luz) at 50% 50%, rgba(var(--m-cor), .95) 0deg, rgba(var(--m-cor), .4) 90deg, rgba(var(--m-cor), .24) 180deg, rgba(var(--m-cor), .4) 270deg, rgba(var(--m-cor), .95) 360deg);
-  --m-veu: radial-gradient(120% 90% at 0% 0%, rgba(var(--m-cor), .13), rgba(var(--m-cor), 0) 62%);
-  background-image: var(--vidro-topo), var(--m-veu), linear-gradient(rgba(var(--m-fundo), .55), rgba(var(--m-fundo), .55)), linear-gradient(var(--cartao, #26211D), var(--cartao, #26211D)), var(--m-anel);
-  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
-}
-:root body:not([class*="tema-"]) .bento__item.bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):not(#_):is(:hover, :focus-visible) {
-  background-image: var(--vidro-topo), var(--m-veu), linear-gradient(rgba(var(--m-fundo), .55), rgba(var(--m-fundo), .55)), linear-gradient(var(--cartao, #26211D), var(--cartao, #26211D)), var(--m-anel-forte);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 40px -18px rgba(var(--m-cor), .28), inset 0 1px 0 rgba(255, 232, 212, .05);
-}
-:root body:not([class*="tema-"]) .bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):focus-visible { outline-color: rgb(var(--m-cor)); }
-.bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social) .bento__para { color: var(--m-clara); }
-@media (prefers-contrast: more) {
-  :root body:not([class*="tema-"]) .bento__item:is(.bento__item--imersao, .bento__item--arca, .bento__item--lumi, .bento__item--mulheres, .bento__item--louvor, .bento__item--social):not(#_):not(#_) { background-image: none; border-color: rgba(var(--m-cor), .6); }
-}
-
-/* Página Ministérios: cada cartão com o tom do seu ministério (fundo e etiqueta). Louvor e Ação social: laranja da igreja. */
-.mcartoes .mcard.mcard--imersao:not(#_) { --cartao: #36202D; --m1: #FF8CC6; }
-.mcartoes .mcard.mcard--arca:not(#_)    { --cartao: #1E3127; --m1: #6FE0AE; }
-.mcartoes .mcard.mcard--lumi:not(#_)    { --cartao: #2B2260; --m1: #C3AEFF; }
-.mcartoes .mcard.mcard--mulheres:not(#_){ --cartao: #40202A; --m1: #F7B7C6; }
-.mcartoes .mcard.mcard--louvor:not(#_), .mcartoes .mcard.mcard--social:not(#_) { --cartao: #3B2417; --m1: #F0A06A; }
-.mcartoes .mcard.mcard:not(#_) .mcard__para { color: var(--m1); }
-
-
 /* 11bv — celular: o menu aberto fica quase opaco (o texto da página aparecia por trás e atrapalhava a leitura;
    o desfoque não alcança o fundo porque o menu está dentro da barra, que já tem backdrop-filter) */
 @media (max-width: 920px) {

@@ -111,4 +111,3 @@ iguais nas 17 páginas, em 390 px e 1280 px.
 - 11br2. Foto do banner: a mão levantada (Unsplash, AMONWAT DUMKRUT) fica à direita do
 - 11bs2. Banner no celular: a mão sai de trás do título (a pedido: "melhore o mobile")
 - 11bs3. Botões da abertura lado a lado no celular (a pedido)
-- 11bu. Cartões de Ministérios com a identidade de cada ministério (a pedido)
