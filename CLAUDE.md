@@ -60,7 +60,7 @@ Caminhos: raiz `assets/...`; em `paginas/` `../assets/...`; em `paginas/minister
 Menu: Quem somos, A igreja, Ministérios, Agenda, Assista, Oração, Contribua, Contato + botão
 Entrar (vira "Minha área" com sessão). O site abre em "Quem somos" (`index.html`); a home é
   `inicio.html` (aba "A igreja").
-Aba: `Página · IBVS`. Rodapé só na home.
+Aba: sempre só `IBVS`, em todas as páginas. Rodapé só na home.
 
 ## Visual
 
