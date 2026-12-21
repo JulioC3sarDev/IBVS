@@ -10,7 +10,7 @@ window.SiteAdmin = (function () {
     "contato.endereco": "Endereço", "contato.bairro": "Bairro, cidade e CEP", "contato.email": "E-mail da igreja",
     "contato.grupo": "Link do grupo no WhatsApp", "contato.instagram": "Link do Instagram", "contato.youtube": "Link do YouTube",
     "pix.chave": "Chave PIX", "pix.banco": "Banco", "pix.agencia": "Agência", "pix.conta": "Conta", "pix.cnpj": "CNPJ",
-    "pastores.foto": "Foto dos pastores"
+    "sobre.foto": "Primeira foto do banner do Quem somos"
   };
   var TAGS = { H1: "Título da página", H2: "Título de seção", H3: "Subtítulo" };
   var RAIZ = new URL("../", location.href).href;
@@ -23,7 +23,7 @@ window.SiteAdmin = (function () {
   }
   function grupoDe(chave) {
     if (/^(contato\.(endereco|bairro|email|grupo|instagram|youtube)|pix\.)/.test(chave)) return "contatos";
-    return chave === "pastores.foto" ? "sobre" : chave.split(".")[0];
+    return chave.split(".")[0];
   }
   function nomeDe(c) {
     if (NOMES[c.chave]) return NOMES[c.chave];

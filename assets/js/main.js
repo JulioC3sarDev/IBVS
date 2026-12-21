@@ -991,12 +991,12 @@
   }
 })();
 
-/* Banner da home: as fotos se alternam em fundido a cada 6 s. Só a primeira vem com a
+/* Banner da home e do Quem somos: as fotos se alternam em fundido a cada 6 s. Só a primeira vem com a
    página; as outras carregam depois (e não carregam com a economia de dados ligada).
    Parado com prefers-reduced-motion e com a aba escondida. */
 (function () {
   (function () {
-  var foto = document.querySelector(".alvorada__foto");
+  var foto = document.querySelector(".alvorada__foto, .qs-fundo");
   if (!foto) return;
   var imgs = [].slice.call(foto.querySelectorAll("img"));
   if (imgs.length < 2) return;
