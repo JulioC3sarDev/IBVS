@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://julioc3sardev.github.io/IBVS/assets/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<title>IBVS · Igreja Batista Vale do Senhor</title>
+<title>Quem somos · IBVS</title>
 <meta name="description" content="Igreja Batista Vale do Senhor, em Dois Unidos, Recife. Horários dos cultos, ministérios, agenda e pedidos de oração.">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/icone-apple.png">
@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="assets/css/style-3-refinos.css">
 <link rel="stylesheet" href="assets/css/style-4-escuro.css">
 <link rel="stylesheet" href="assets/css/style-5-vidro.css">
+<link rel="stylesheet" href="assets/css/quemsomos.css">
 </head>
 <body>
 
@@ -52,7 +53,8 @@
 
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html">Quem somos</a></li>
+          <li><a href="inicio.html">A igreja</a></li>
           <li><a href="paginas/ministerios.html">Ministérios</a></li>
           <li><a href="paginas/agenda.html">Agenda</a></li>
           <li><a href="paginas/assista.html">Assista</a></li>
@@ -70,279 +72,97 @@
 </header>
 <script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("ibvs-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
 
-<main id="conteudo">
+<main id="conteudo" class="qs">
 
-  <section class="alvorada">
-    <div class="interno alvorada__grade">
-      <div class="alvorada__texto">
-      <p class="alvorada__etiqueta"><span aria-hidden="true"></span>Igreja Batista Vale do Senhor</p>
-      <h1><span class="linha"><span data-texto="index.t1">Jesus é <em>a porta</em></span></span> <span class="linha"><span data-texto="index.t2">e espera você entrar.</span></span></h1>
-      <p class="alvorada__lugar" data-texto="index.t3">Uma família chamada igreja</p>
-      <div class="alvorada__acoes">
-        <a class="acao acao--sol" href="paginas/agenda.html">Planeje sua visita</a>
-        <a class="alvorada__video" href="https://www.youtube.com/watch?v=_qVoCnsy5mg" target="_blank" rel="noopener" data-ultima>Assistir última mensagem</a>
+  <section class="faixa faixa--noite faixa--banner">
+    <img src="assets/img/artes/banner-ibvs-2600.jpg" srcset="assets/img/artes/banner-ibvs-1200.webp 1200w, assets/img/artes/banner-ibvs-1800.webp 1800w, assets/img/artes/banner-ibvs-2600.webp 2600w, assets/img/artes/banner-ibvs-3600.webp 3600w" sizes="(max-width: 760px) 1066px, 1132px" fetchpriority="high" decoding="async" width="2400" height="396" alt="Uma família chamada igreja. Pra. Edja Bernardo e Pr. Eliezer Bernardo" data-foto="sobre.banner">
+  </section>
+
+  <section class="faixa faixa--pedra faixa--lideres">
+    <div class="interno casa-abre">
+      <div class="casa-abre__texto">
+        <h1 data-texto="sobre.t1">Quem cuida da casa</h1>
+        <p class="abertura-do-titulo" data-texto="sobre.t2">Os pastores da IBVS caminham com a igreja, de portas abertas.</p>
+        <blockquote class="casa-verso">
+          <p>&ldquo;Eu, porém, e a minha família serviremos ao Senhor.&rdquo;</p>
+          <cite>Josué 24:15</cite>
+        </blockquote>
       </div>
-      </div>
-      <!-- Banner atrás do título: foto genérica de uma Bíblia aberta (sem pessoas), a pedido; substituiu as fotos reais da igreja. -->
-      <div class="alvorada__foto" aria-hidden="true">
-        <img class="ativa" fetchpriority="high" src="assets/img/artes/banner-home-2000.jpg" srcset="assets/img/artes/banner-home-1200.jpg 1200w, assets/img/artes/banner-home-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" alt="" decoding="async">
-      </div>
-      <div class="proximo" data-proximo>
-        <div class="proximo__arco" aria-hidden="true">
-          <b class="proximo__num" data-p-num>00</b>
-          <span class="proximo__mes" data-p-mes>mês</span>
-        </div>
-        <div class="proximo__corpo">
-          <p class="proximo__selo"><span class="proximo__ponto" aria-hidden="true"></span><span data-p-quando>Próximo encontro</span></p>
-          <h2 data-p-nome>Culto de celebração</h2>
-          <p class="proximo__hora"><span data-p-dia>Domingo</span>, às <b data-p-hora>10h30</b></p>
-        </div>
-        <div class="proximo__acoes">
-          <a class="acao acao--sol" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Como chegar</a>
-          <button class="acao acao--linha" type="button" data-p-ics hidden>Adicionar ao calendário</button>
-        </div>
-      </div>
+      <figure class="porta">
+        <span class="porta__aro" aria-hidden="true"></span>
+        <img src="assets/img/artes/pastores-casal.webp" alt="Pra. Edja Bernardo e Pr. Eliezer Bernardo, sorrindo juntos" width="476" height="568" decoding="async" data-foto="pastores.foto">
+      </figure>
+      <!-- na mesma ordem em que aparecem na foto -->
+      <ul class="casa-nomes">
+        <li><b>Pra. Edja Bernardo</b><span>Pastora</span></li>
+        <li><b>Pr. Eliezer Bernardo</b><span>Pastor</span></li>
+      </ul>
+      <!-- TROCAR: demais lideranças (diáconos, líderes de louvor e dos ministérios), um item por pessoa -->
     </div>
   </section>
 
-  <section class="faixa faixa--pedra" id="semana">
-    <div class="interno">
-      <h2 data-texto="index.t5">A semana na igreja</h2>
-      <p class="abertura-do-titulo" data-texto="index.t6">Todo encontro é aberto. Não precisa avisar que vem, nem ser de nenhuma igreja.</p>
-
-      <div class="agenda-semana" style="margin-top:2.5rem">
-        <div class="encontro" data-dia="0">
-          <p class="encontro__dia">Domingo</p>
-          <p class="encontro__nome">Culto de celebração <small>Manhã</small></p>
-          <p class="encontro__hora">10h30</p>
-        </div>
-        <div class="encontro" data-dia="0">
-          <p class="encontro__dia">Domingo</p>
-          <p class="encontro__nome">Culto de celebração <small>Noite</small></p>
-          <p class="encontro__hora">18h30</p>
-        </div>
-        <div class="encontro" data-dia="2">
-          <p class="encontro__dia">Terça</p>
-          <p class="encontro__nome">Círculo de oração</p>
-          <p class="encontro__hora">14h</p>
-        </div>
-        <div class="encontro" data-dia="3">
-          <p class="encontro__dia">Quarta</p>
-          <p class="encontro__nome">Culto de edificação</p>
-          <p class="encontro__hora">19h30</p>
-        </div>
-        <div class="encontro" data-dia="6">
-          <p class="encontro__dia">Sábado</p>
-          <p class="encontro__nome">Consagração</p>
-          <p class="encontro__hora">06h</p>
-        </div>
-        <div class="encontro" data-dia="6">
-          <p class="encontro__dia">Sábado</p>
-          <p class="encontro__nome">Redes</p>
-          <p class="encontro__hora">19h30</p>
-        </div>
-      </div>
+  <section class="faixa faixa--pedra">
+    <div class="interno casa-portas">
+      <h2 data-texto="sobre.t3">Uma família, muitas portas</h2>
+      <p data-texto="sobre.t4">Cada ministério tem a sua liderança. Entre no que é a sua cara.</p>
+      <ul class="portinhas">
+        <li><a class="portinha" href="paginas/ministerios/imersao.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9c3-3 5-3 8 0s5 3 8 0l4-2M2 16c3-3 5-3 8 0s5 3 8 0l4-2"/></svg><b>Imersão</b><span>Adolescentes e jovens</span></a></li>
+        <li><a class="portinha" href="paginas/ministerios/arca.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 14h18l-3 5H6zM6 14V9h12v5M6 9l6-4 6 4"/></svg><b>Arca</b><span>Homens</span></a></li>
+        <li><a class="portinha" href="paginas/ministerios/lumi.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><b>Lumi</b><span>Crianças</span></a></li>
+        <li><a class="portinha" href="paginas/ministerios/mulheres.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C9 7 9.5 3 12 3s3 4 0 6.500M14.500 12c2.500-3 6.500-2.500 6.500 0s-4 3-6.500 0M12 14.500c3 2.500 2.500 6.500 0 6.500s-3-4 0-6.500M9.500 12c-2.500 3-6.500 2.500-6.500 0s4-3 6.500 0"/></svg><b>Valiosas</b><span>Mulheres</span></a></li>
+        <li><a class="portinha" href="paginas/ministerios/louvor.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Louvor</b><span>Música</span></a></li>
+        <li><a class="portinha" href="paginas/ministerios/acao-social.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20S3 14.500 3 8.500C3 5.500 5.200 4 7.500 4c1.900 0 3.500 1 4.500 2.600C13 5 14.600 4 16.500 4 18.800 4 21 5.500 21 8.500 21 14.500 12 20 12 20z"/></svg><b>Ação social</b><span>Bairro</span></a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="faixa faixa--pedra" id="ministerios">
+  <section class="faixa faixa--pedra">
     <div class="interno">
-      <h2>Ministérios</h2>
-      <p class="abertura-do-titulo">Cada um tem a sua cara, e todos têm o mesmo centro: Jesus. Entre em um e conheça.</p>
-      <div class="bento">
-        <a class="bento__item bento__item--imersao" href="paginas/ministerios/imersao.html">
-          <span class="bento__para">Adolescentes e jovens</span>
-          <h3 data-texto="ministerios.t3">Imersão</h3>
-          <p class="bento__texto" data-texto="ministerios.t4">Uma geração chamada à profundidade.</p>
-          <p class="bento__quando">Todo terceiro sábado do mês, 19h</p>
-          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
-        </a>
-        <a class="bento__item bento__item--arca" href="paginas/ministerios/arca.html">
-          <span class="bento__para">Homens</span>
-          <h3 data-texto="ministerios.t6">Arca</h3>
-          <p class="bento__texto" data-texto="ministerios.t7">Homens de fé construindo caráter, propósito e comunhão.</p>
-          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
-        </a>
-        <a class="bento__item bento__item--lumi" href="paginas/ministerios/lumi.html">
-          <span class="bento__para">Crianças</span>
-          <h3 data-texto="ministerios.t8">Lumi</h3>
-          <p class="bento__texto" data-texto="ministerios.t9">Amor, fé e alegria para os pequenos.</p>
-          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
-        </a>
-        <a class="bento__item bento__item--mulheres" href="paginas/ministerios/mulheres.html">
-          <span class="bento__para">Mulheres</span>
-          <h3 data-texto="ministerios.t10">Valiosas</h3>
-          <p class="bento__texto" data-texto="ministerios.t11">Mulheres que vivem, servem e florescem em Deus.</p>
-          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
-        </a>
-        <a class="bento__item bento__item--louvor" href="paginas/ministerios/louvor.html">
-          <span class="bento__para">Música</span>
-          <h3 data-texto="ministerios.t12">Louvor</h3>
-          <p class="bento__texto" data-texto="ministerios.t13">Músicos e cantores que conduzem os cultos.</p>
-          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
-        </a>
-        <a class="bento__item bento__item--social" href="paginas/ministerios/acao-social.html">
-          <span class="bento__para">Bairro</span>
-          <h3 data-texto="ministerios.t14">Ação social</h3>
-          <p class="bento__texto" data-texto="ministerios.t15">O cuidado da igreja com o bairro.</p>
-          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
-        </a>
-      </div>
-      <div class="acoes">
-        <a class="acao acao--linha" href="paginas/ministerios.html">Ver todos os ministérios</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa faixa--noite faixa--jesus" id="jesus" aria-label="Versículo">
-    <div class="interno">
-      <blockquote class="jesus__versiculo">
-        <p>&ldquo;Eu sou a porta; quem entra por mim será salvo.&rdquo;</p>
-        <cite>João 10:9</cite>
-      </blockquote>
-      <svg class="jesus__biblia" viewBox="0 0 360 260" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="b-dobra-e" x1="1" x2="0"><stop offset="0" stop-color="#5A3118" stop-opacity=".22"/><stop offset=".28" stop-color="#5A3118" stop-opacity="0"/></linearGradient>
-          <linearGradient id="b-dobra-d"><stop offset="0" stop-color="#5A3118" stop-opacity=".22"/><stop offset=".28" stop-color="#5A3118" stop-opacity="0"/></linearGradient>
-        </defs>
-        <path class="b-luz" d="M40 210V144A140 140 0 0 1 320 144V210Z"/><path class="b-luz b-luz--2" d="M78 210V144A102 102 0 0 1 282 144V210Z"/>
-        <ellipse class="b-sombra" cx="180" cy="245" rx="156" ry="9"/>
-        <path class="b-capa" d="M12 84Q96 60 180 100Q264 60 348 84V221Q348 228 340 227Q258 210 190 236Q180 241 170 236Q102 210 20 227Q12 228 12 221Z"/>
-        <g class="b-corte"><path transform="translate(0 12)" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path transform="translate(0 12)" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/></g>
-        <g class="b-corte b-corte--2"><path transform="translate(0 6)" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path transform="translate(0 6)" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/></g>
-        <path class="b-folha" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path class="b-folha" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/>
-        <path fill="url(#b-dobra-e)" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path fill="url(#b-dobra-d)" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/>
-        <g class="b-texto">
-          <text class="b-livro" x="48" y="106" transform="rotate(-6 48 106)">João</text>
-          <text class="b-cap" x="46" y="142" transform="rotate(-7 46 142)">10</text>
-          <path d="M86 124Q124 112 162 132"/><path d="M86 136Q121 124 156 144"/><path d="M48 149.0Q105 137.0 162 157"/><path d="M48 160.5Q99 148.5 150 168"/><path d="M48 172.0Q103 160.0 158 180"/><path d="M48 183.5Q105 171.5 162 192"/><path d="M48 195.0Q84 183.0 120 200"/><path d="M216 105Q264 86 312 98"/><path d="M216 116Q258 97.5 300 109.5"/><path d="M216 128Q264 109 312 121"/><path d="M216 189Q261 170 306 182"/><path d="M216 200Q242 181 268 193"/><path class="b-grifo" d="M228 145Q270 127 312 139"/><path class="b-grifo" d="M216 159Q263 140 310 152"/><path class="b-grifo" d="M216 172Q248 153 280 165"/>
-          <text class="b-num" x="215" y="142" transform="rotate(-8 215 142)">9</text>
-          <path d="M228 145Q270 127 312 139"/><path d="M216 159Q263 140 310 152"/><path d="M216 172Q248 153 280 165"/>
-        </g>
-        <path class="b-fita" d="M178 95C186 135 189 180 187 218V256L196 247L205 256V217C207 172 200 128 190 92Q184 90 178 95Z"/>
-      </svg>
-    </div>
-  </section>
-
-  <section class="faixa faixa--pedra" id="primeira-vez">
-    <div class="interno">
-      <h2>Se for sua primeira vez</h2>
-      <div class="duvidas">
-        <article class="duvida">
-          <h3>Quanto tempo dura</h3>
-          <p>O culto de domingo leva cerca de uma hora e meia, com louvor, oração e pregação.</p>
-        </article>
-        <article class="duvida">
-          <h3>Como se vestir</h3>
-          <p>Do jeito que você estiver confortável. Ninguém vai reparar na sua roupa.</p>
-        </article>
-        <article class="duvida">
-          <h3>E as crianças</h3>
-          <p>Podem ficar com você ou participar das classes do ministério infantil, com equipe preparada.</p>
-        </article>
-        <article class="duvida">
-          <h3>Vou ter que falar na frente de todo mundo</h3>
-          <p>Não. Se quiser conversar depois, a gente fica por ali no fim do culto.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa faixa--clara" id="novidades" hidden>
-    <div class="interno">
-      <h2>Novidades da igreja</h2>
-      <p class="abertura-claro">O que anda acontecendo por aqui.</p>
-      <!-- Os cartões vêm de dados/novidades.json. Sem nenhuma novidade em dia, a seção não aparece. -->
-      <div class="novidades"></div>
-      <div class="acoes">
-        <a class="acao acao--escura" href="https://www.instagram.com/ibvsoficial/" rel="noopener" target="_blank" data-link="contato.instagram">Seguir @ibvsoficial</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa faixa--pedra" id="assista">
-    <div class="interno">
-      <div class="assista__topo">
+      <div class="visita">
         <div>
-          <p class="assista__etiqueta">Palavra &amp; ensino</p>
-          <h2>Assista</h2>
+          <h2>Venha nos visitar</h2>
+          <p class="visita__endereco"><span data-texto="contato.endereco">Rua Compositor Raul Valença, 73</span><br><span data-texto="contato.bairro">Dois Unidos, Recife/PE</span></p>
+          <div class="acoes">
+            <a class="acao acao--sol" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.988558,-34.9187438" rel="noopener" target="_blank">Traçar rota</a>
+            <a class="acao acao--linha" href="paginas/contato.html">Falar com a igreja</a>
+          </div>
         </div>
-        <a class="assista__todas" href="paginas/assista.html">Ver todas as mensagens <i class="seta" aria-hidden="true"></i></a>
-      </div>
-      <div class="videos" data-rodizio="4">
-        <article class="video" data-tag="Cultos">
-          <button class="video__tocar" type="button" data-yt="sXcTBNleJFc" data-titulo="De ruínas à restauração" aria-label="Assistir: De ruínas à restauração">
-            <img src="https://i.ytimg.com/vi/sXcTBNleJFc/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>De ruínas à restauração</h3>
-          <p>Noite de Edificação.</p>
-        </article>
-        <article class="video" data-tag="Conferências">
-          <button class="video__tocar" type="button" data-yt="p0MnLr0j-Fw" data-titulo="Conferência Uma Coisa Nova 2024" aria-label="Assistir: Conferência Uma Coisa Nova 2024">
-            <img src="https://i.ytimg.com/vi/p0MnLr0j-Fw/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>Conferência Uma Coisa Nova 2024</h3>
-          <p>Culto da tarde.</p>
-        </article>
-        <article class="video" data-tag="Conferências">
-          <button class="video__tocar" type="button" data-yt="nMLjfGqogL0" data-titulo="Conferência Sobre Toda Carne 2023" aria-label="Assistir: Conferência Sobre Toda Carne 2023">
-            <img src="https://i.ytimg.com/vi/nMLjfGqogL0/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>Conferência Sobre Toda Carne 2023</h3>
-          <p>Mensagem da conferência.</p>
-        </article>
-        <article class="video" data-tag="Homens">
-          <button class="video__tocar" type="button" data-yt="6AxgsadSyek" data-titulo="Meninos perdidos em corpos masculinos" aria-label="Assistir: Meninos perdidos em corpos masculinos">
-            <img src="https://i.ytimg.com/vi/6AxgsadSyek/hqdefault.jpg" width="480" height="360" loading="lazy" alt="">
-            <span class="video__play" aria-hidden="true"></span>
-          </button>
-          <h3>Meninos perdidos em corpos masculinos</h3>
-          <p>Mensagem para homens.</p>
-        </article>
+        <ul class="chegar__horarios" aria-label="Horários dos encontros" data-horarios>
+          <li><b>Domingo</b> <span>10h30 e 18h30</span></li>
+          <li><b>Terça</b> <span>14h</span></li>
+          <li><b>Quarta</b> <span>19h30</span></li>
+          <li><b>Sábado</b> <span>06h e 19h30</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="faixa faixa--clara">
-    <div class="interno duas-colunas">
-      <div>
-        <h2>Posso orar por você?</h2>
-        <p>Escreva o seu pedido. Quem recebe são os pastores, e fica entre a gente.</p>
-        <div class="acoes">
-          <a class="acao acao--sol" href="paginas/oracao.html">Enviar um pedido</a>
-        </div>
-      </div>
-      <div>
-        <h2>Contribuir</h2>
-        <p>Dízimos e ofertas sustentam os ministérios, a ação social no bairro e a manutenção da casa.</p>
-        <div class="acoes">
-          <a class="acao acao--linha" href="paginas/contribua.html">Ver como contribuir</a>
-        </div>
-      </div>
+  <section class="faixa faixa--pedra" data-mostrar="sobre.historia" hidden>
+    <div class="interno">
+      <h2>Nossa história</h2>
+      <p class="texto-livre" data-texto="sobre.historia" data-rotulo="Nossa história"></p>
     </div>
   </section>
+  <section class="faixa faixa--pedra" data-mostrar="sobre.missao" hidden>
+    <div class="interno">
+      <h2>Nossa missão</h2>
+      <p class="texto-livre" data-texto="sobre.missao" data-rotulo="Nossa missão"></p>
+    </div>
+  </section>
+  <section class="faixa faixa--pedra" data-mostrar="sobre.fe" hidden>
+    <div class="interno">
+      <h2>No que cremos</h2>
+      <p class="texto-livre" data-texto="sobre.fe" data-rotulo="No que cremos"></p>
+    </div>
+  </section>
+  <section class="faixa faixa--pedra" data-mostrar="sobre.liderancas" hidden>
+    <div class="interno">
+      <h2>Quem mais cuida</h2>
+      <p class="texto-livre" data-texto="sobre.liderancas" data-rotulo="Quem mais cuida"></p>
+    </div>
+  </section>
+  <!-- TROCAR: "Nossa história" e "No que cremos" aparecem sozinhas quando o texto for preenchido no painel. -->
 </main>
-
-<footer class="rodape">
-  <div class="interno rodape__simples">
-    <div class="rodape__marca">
-      <svg class="marca marca--rodape" aria-hidden="true"><use href="#ibvs-marca"></use></svg>
-      <p><b>Igreja Batista Vale do Senhor</b><br>
-      <span data-texto="contato.endereco">Rua Compositor Raul Valença, 73</span> &middot; <span data-texto="contato.bairro">Dois Unidos, Recife/PE</span></p>
-    </div>
-    <ul class="rodape__links">
-      <li><a href="https://chat.whatsapp.com/CL65ovxsvcI8uqJXqfyxjv" rel="noopener" target="_blank" data-link="contato.grupo">WhatsApp</a></li>
-      <li><a href="https://www.instagram.com/ibvsoficial" rel="noopener" target="_blank" data-link="contato.instagram">Instagram</a></li>
-      <li><a href="https://youtube.com/@ibvs-igrejabatistavaledose6900" rel="noopener" target="_blank" data-link="contato.youtube">YouTube</a></li>
-      <!-- TROCAR: a igreja confirma este e-mail -->
-      <li><a href="mailto:contato@ibvs.com.br" data-link="contato.email">E-mail</a></li>
-    </ul>
-    <p class="rodape__base">&copy; <span data-ano>2026</span> Igreja Batista Vale do Senhor. Textos bíblicos: Nova Versão Internacional (NVI®), &copy; Biblica, Inc.</p>
-  </div>
-</footer>
 
 <script src="assets/js/banco.js"></script>
 <script src="assets/js/conteudo.js"></script>

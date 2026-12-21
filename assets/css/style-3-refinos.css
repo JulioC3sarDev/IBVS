@@ -838,7 +838,7 @@ body:not([class*="tema-"]) main > .faixa--sol.faixa--sol .interno h2 { margin-to
 .topo .selo > span[aria-hidden="true"] > span { display: block; margin-top: .25rem; font: 600 .7rem/1 var(--display); color: var(--grafite-2); }
 
 /* entre o celular e o computador largo os links apertam, senão o botão de tema sai da barra */
-@media (min-width: 921px) and (max-width: 990px) { .topo .menu.menu a { padding-inline: .32rem; font-size: .84rem; } .topo .menu li:has(> .menu__cta) { margin-left: .2rem; padding-left: .4rem; } .topo .menu .menu__cta.menu__cta { padding-inline: .6rem; } }
+@media (min-width: 921px) and (max-width: 990px) { .topo .menu.menu a { padding-inline: .32rem; font-size: .84rem; } .topo .menu li:has(> .menu__cta) { margin-left: .2rem; padding-left: .4rem; } .topo .menu .menu__cta.menu__cta { padding-inline: .6rem; } .topo .menu.menu li.menu__social { display: none; } }
 
 /* 11be — área do membro: blocos viram cartões (como o resto do site), empilhados em uma coluna */
 body:not([class*="tema-"]) .area-cartao { background: var(--cartao); border: 1px solid var(--areia); border-top: 3px solid var(--ambar); border-radius: 16px; padding: var(--e4); margin-bottom: 0; max-width: none; }

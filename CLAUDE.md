@@ -41,7 +41,7 @@ Instagram @ibvsoficial · YouTube @ibvs-igrejabatistavaledose6900.
 ## Estrutura
 
 ```
-index.html, 404.html          na raiz
+index.html (Quem somos, entrada do site), inicio.html (home), 404.html   na raiz
 paginas/                      agenda, assista, oracao, contribua, contato, entrar,
                               membro, admin, ministerios + ministerios/ (6 páginas)
 assets/css/                   style, style-2-acabamento … style-5-vidro (site, 5 arquivos
@@ -57,8 +57,9 @@ docs/                         SUPABASE, NOVIDADES, supabase*.sql, emails/, HISTO
 Caminhos: raiz `assets/...`; em `paginas/` `../assets/...`; em `paginas/ministerios/`
 `../../assets/...`. O `<nav>` se repete em cada HTML (sem include): **mudar em todas**. O mesmo vale para os 5 `<link>` do site
 (`style.css` … `style-5-vidro.css`), sempre juntos e nessa ordem.
-Menu: Início, Ministérios, Agenda, Assista, Oração, Contribua, Contato + botão
-Entrar (vira "Minha área" com sessão). **Não existe página Sobre** (apagada).
+Menu: Quem somos, A igreja, Ministérios, Agenda, Assista, Oração, Contribua, Contato + botão
+Entrar (vira "Minha área" com sessão). O site abre em "Quem somos" (`index.html`); a home é
+  `inicio.html` (aba "A igreja").
 Aba: `Página · IBVS`. Rodapé só na home.
 
 ## Visual
