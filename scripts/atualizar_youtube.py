@@ -10,7 +10,7 @@ mensagens, trazer o pregador ("... | Pr. Edja Bernardo 13.12.26"). Daí saem o t
 descrição ("Pr. Edja Bernardo, 13 de dezembro de 2026") e a data. O filtro vem de palavras do título.
 Só entra vídeo que ainda não está na lista; nada é apagado nem alterado.
 """
-import json, os, re, sys, urllib.request
+import http.client, json, os, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,13 +58,25 @@ def interpreta(titulo, publicado):
     return nome, descricao, filtro, f"{a:04d}-{mes:02d}-{d:02d}"
 
 
+def baixa_feed(tentativas=4):
+    """O feed do YouTube falha de vez em quando: espera e tenta de novo antes de desistir."""
+    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0"})
+    for n in range(1, tentativas + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return ET.fromstring(r.read())
+        except (OSError, http.client.HTTPException, ET.ParseError) as erro:
+            print(f"tentativa {n} de {tentativas} falhou: {erro}")
+            if n == tentativas:
+                raise
+            time.sleep(20 * n)
+
+
 def main():
     with open(ARQUIVO, encoding="utf-8") as f:
         lista = json.load(f)
     conhecidos = {x[0] for x in lista}
-    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        raiz = ET.fromstring(r.read())
+    raiz = baixa_feed()
     novos = []
     for e in raiz.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", namespaces=NS)
