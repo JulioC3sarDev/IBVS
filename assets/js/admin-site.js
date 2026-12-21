@@ -10,7 +10,7 @@ window.SiteAdmin = (function () {
     "contato.endereco": "Endereço", "contato.bairro": "Bairro, cidade e CEP", "contato.email": "E-mail da igreja",
     "contato.grupo": "Link do grupo no WhatsApp", "contato.instagram": "Link do Instagram", "contato.youtube": "Link do YouTube",
     "pix.chave": "Chave PIX", "pix.banco": "Banco", "pix.agencia": "Agência", "pix.conta": "Conta", "pix.cnpj": "CNPJ",
-    "pastores.foto": "Foto dos pastores", "sobre.banner": "Faixa no alto do Quem somos"
+    "pastores.foto": "Foto dos pastores"
   };
   var TAGS = { H1: "Título da página", H2: "Título de seção", H3: "Subtítulo" };
   var RAIZ = new URL("../", location.href).href;

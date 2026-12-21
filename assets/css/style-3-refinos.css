@@ -749,8 +749,7 @@ body:not([class*="tema-"]) .quadro--pix .pix__chave { font-size: clamp(1.4rem, 9
    11az. Movimento fluido no site inteiro (a pedido)
    Entrada do topo de cada página, sol que nasce nas bandas de título, porta que
    se revela, cartões que respondem ao mouse e sublinhado que cresce nos links.
-   A entrada ao rolar é do main.js ("Revelar ao rolar"), que vale em qualquer
-   navegador; para tirar, apagar aquele bloco.
+   Sem entrada ao rolar (tirada do site inteiro, a pedido).
    Nada atrasa um clique. Tudo some com prefers-reduced-motion.
    ========================================================================== */
 @keyframes sobe-suave { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

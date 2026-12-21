@@ -36,71 +36,6 @@
     Array.prototype.forEach.call(document.querySelectorAll("main > *"), function (el) { observaTela.observe(el); });
   }
 
-  /* ---- Revelar ao rolar ----
-     Só o que começa abaixo da tela entra subindo, uma vez; o que chega junto entra em
-     cascata. Usa a Web Animations API: não deixa classe nem estilo no elemento, e se o
-     navegador não tiver os recursos, tudo simplesmente já aparece parado. */
-  if (!reduzido && "IntersectionObserver" in window && "animate" in Element.prototype && !document.body.hasAttribute("data-pagina")) {
-    var REVELA = [
-      "main > section:not(:first-child) h2", "main > section:not(:first-child) h2 + p",
-      ".quadro", ".destinos li", ".novidade", ".bento__item", ".casa-nomes", ".lista-arco > li", ".encontro",
-      ".mcard", ".video", ".insta-grade > *", ".portinhas > *", ".visita", ".rota", ".canais > *", ".oracao__form", ".oracao__lado",
-      ".faixa--jesus .interno", ".m-pilares li", ".m-cartas li", ".m-participe", ".m-outros__lista li", ".m-versiculo blockquote"
-    ].join(",");
-    var esperando = new Map(), jaVistos = new WeakSet();
-    var observaRevela = new IntersectionObserver(function (itens) {
-      var n = 0;
-      itens.forEach(function (i) {
-        if (!i.isIntersecting) return;
-        var anim = esperando.get(i.target);
-        observaRevela.unobserve(i.target);
-        esperando.delete(i.target);
-        if (!anim) return;
-        anim.effect.updateTiming({ delay: Math.min(n++, 4) * 30 });
-        anim.play();
-      });
-    }, { rootMargin: "0px 0px -6% 0px" });
-    var preparaRevela = function () {
-      // primeiro só mede, depois só anima: intercalar faz o navegador recalcular a página a cada elemento
-      var abaixo = [], dobra = window.innerHeight * .94;
-      Array.prototype.forEach.call(document.querySelectorAll(REVELA), function (el) {
-        if (jaVistos.has(el) || !el.getClientRects().length) return;
-        jaVistos.add(el);
-        if (el.classList.contains("video--entra") || el.closest("[data-todos]") || el.closest(".palco .painel--entra")) return;
-        if (el.getBoundingClientRect().top >= dobra) abaixo.push(el);
-      });
-      abaixo.forEach(function (el) {
-        var pai = el.parentElement.closest(REVELA);
-        if (pai && esperando.has(pai)) return;
-        var anim = el.animate(
-          [{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }],
-          { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }
-        );
-        anim.pause();
-        anim.currentTime = 0;
-        esperando.set(el, anim);
-        observaRevela.observe(el);
-      });
-    };
-    var soltaRevela = function (dentroDe) {
-      esperando.forEach(function (anim, el) {
-        if (dentroDe && !el.contains(dentroDe)) return;
-        anim.cancel(); observaRevela.unobserve(el); esperando.delete(el);
-      });
-    };
-    requestAnimationFrame(preparaRevela);
-    // novidades, vídeos e agenda chegam depois (banco ou JSON); seções escondidas aparecem depois
-    var revelaAgendado = false;
-    new MutationObserver(function () {
-      if (revelaAgendado) return;
-      revelaAgendado = true;
-      requestAnimationFrame(function () { revelaAgendado = false; preparaRevela(); });
-    }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-    // quem navega pelo teclado ou imprime nunca encontra conteúdo invisível
-    document.addEventListener("focusin", function (e) { soltaRevela(e.target); });
-    window.addEventListener("beforeprint", function () { soltaRevela(); });
-  }
-
   /* ---- Menu no celular ---- */
   var botao = document.querySelector(".abre-menu");
   var menu = document.getElementById("menu");
@@ -927,7 +862,6 @@
         for (var i = 0; i < ps.length; i++) { if (i === 0 && r.texto) ps[i].textContent = r.texto; else ps[i].remove(); }
         var v = c.querySelector('.vinculo');
         if (v) v.href = 'https://www.instagram.com/' + perfil + '/reel/' + r.codigo + '/';
-        c.classList.remove('revela');
         b.addEventListener('click', function () { abreReel(b); });
         grade.insertBefore(c, grade.firstChild);
       });

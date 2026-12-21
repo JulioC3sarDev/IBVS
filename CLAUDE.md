@@ -80,7 +80,7 @@ Aba: `Página · IBVS`. Rodapé só na home.
   Páginas internas: a mesma foto atrás da navbar (seção 11bg), posição fixa.
   Sem sol, sem montanha, sem vinheta, sem contagem regressiva no próximo encontro.
 - **Movimento mínimo**: sem animação de entrada nem espera ao trocar de aba ou de
-  página; revelação ao rolar bem discreta (8 px, ~0,4 s). Sem elástico nos botões.
+  página; nada surge ao rolar. Sem elástico nos botões.
   Tudo respeita `prefers-reduced-motion`.
 - Espaçamento pelos tokens `--e1`…`--e6`, `--respiro`, `--meio-vao`.
 - Cada ministério tem `<body class="tema-NOME">` (tokens em `ministerios.css`).
