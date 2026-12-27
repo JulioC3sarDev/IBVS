@@ -777,6 +777,73 @@
       .catch(function () { soltarReservas(); mostrarGrade(); });
   }
 
+  /* Culto ao vivo: se o canal estiver transmitindo, um aviso aparece no pé da tela e o vídeo toca no próprio site.
+     Precisa de uma chave da API de dados do YouTube, travada para o endereço do site no Google Cloud (por isso pode ficar aqui);
+     sem chave, nada é consultado. Cada consulta gasta 2 das 10.000 unidades diárias e a resposta vale por 2 minutos. */
+  (function () {
+    var CHAVE_YOUTUBE = 'AIzaSyAmYVQJh5fmcVOkTWaOaPNVMo8pG8h2It8'; // projeto "Site IBVS" no Google Cloud; só vale no site e em localhost:5599
+    var ENVIOS = 'UUkRlJ3Hdl5txRkcqrfHOSuQ'; // lista de envios do canal (o id do canal com UU no lugar de UC)
+    if (!CHAVE_YOUTUBE || !window.fetch) return;
+    var aviso = null, dispensado = '';
+    var guardar = function (nome, valor) { try { sessionStorage.setItem(nome, valor); } catch (e) {} };
+    var lembrar = function (nome) { try { return sessionStorage.getItem(nome); } catch (e) { return null; } };
+    var api = function (caminho) {
+      return fetch('https://www.googleapis.com/youtube/v3/' + caminho + '&key=' + CHAVE_YOUTUBE)
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); });
+    };
+    function consultar() {
+      var salvo = null;
+      try { salvo = JSON.parse(lembrar('ibvs-ao-vivo')); } catch (e) {}
+      if (salvo && Date.now() - salvo.quando < 120000) return Promise.resolve(salvo.video);
+      return api('playlistItems?part=contentDetails&maxResults=15&playlistId=' + ENVIOS)
+        .then(function (d) {
+          return api('videos?part=snippet&id=' + d.items.map(function (i) { return i.contentDetails.videoId; }).join(','));
+        })
+        .then(function (d) {
+          var v = d.items.filter(function (i) { return i.snippet.liveBroadcastContent === 'live'; })[0];
+          var video = v ? { id: v.id, titulo: v.snippet.title } : null;
+          guardar('ibvs-ao-vivo', JSON.stringify({ quando: Date.now(), video: video }));
+          return video;
+        });
+    }
+    function tirar() { if (aviso) { aviso.remove(); aviso = null; } }
+    function mostrar(video) {
+      if (janelaYt) return; // assistindo: não mexe
+      if (!video || video.id === (dispensado || lembrar('ibvs-ao-vivo-fechado'))) { tirar(); return; }
+      if (aviso && aviso.getAttribute('data-video') === video.id) return;
+      tirar();
+      aviso = document.createElement('aside');
+      aviso.className = 'transmissao';
+      aviso.setAttribute('data-video', video.id);
+      aviso.setAttribute('aria-label', 'Culto ao vivo');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'transmissao__tocar';
+      b.setAttribute('data-yt', video.id);
+      b.setAttribute('data-titulo', video.titulo);
+      var img = document.createElement('img');
+      img.src = 'https://i.ytimg.com/vi/' + video.id + '/mqdefault.jpg';
+      img.width = 320; img.height = 180; img.alt = '';
+      var texto = document.createElement('span');
+      var selo = document.createElement('strong'); selo.textContent = 'Ao vivo agora';
+      var nome = document.createElement('span'); nome.textContent = video.titulo;
+      texto.appendChild(selo); texto.appendChild(nome);
+      b.appendChild(img); b.appendChild(texto);
+      ligarVideo(b);
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'transmissao__fechar'; x.textContent = '×';
+      x.setAttribute('aria-label', 'Dispensar o aviso de culto ao vivo');
+      x.addEventListener('click', function () {
+        dispensado = video.id; guardar('ibvs-ao-vivo-fechado', video.id); tirar();
+      });
+      aviso.appendChild(b); aviso.appendChild(x);
+      document.body.appendChild(aviso);
+    }
+    function conferir() { if (!document.hidden) consultar().then(mostrar, function () {}); }
+    conferir();
+    setInterval(conferir, 180000);
+    document.addEventListener('visibilitychange', conferir);
+  })();
+
   /* Reels do Instagram: abrem numa janela por cima da página (a página não muda de tamanho nem de posição).
      O player oficial só carrega ao tocar (ele traz scripts e cookies do Instagram).
      Fecha com o X, com Esc ou tocando fora; o vídeo para e o foco volta para o cartão que foi tocado. */

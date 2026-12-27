@@ -109,6 +109,8 @@ Aba: sempre só `IBVS`, em todas as páginas. Rodapé só na home.
   `assets/img/artes/reels/`; `main.js` põe os novos no alto da grade das páginas
   Arca, Imersão e Mulheres. Precisa dos secrets `IG_TOKEN_ARCA`, `IG_TOKEN_IMERSAO`,
   `IG_TOKEN_VALIOSAS` (**ainda não criados; nunca testado com a API real**).
+- **Culto ao vivo:** `main.js` consulta a API do YouTube no navegador e mostra o aviso `.transmissao`
+  (seção 11bx). Só funciona com `CHAVE_YOUTUBE` preenchida (chave travada para o endereço do site).
 - **Novidades** da home: `dados/novidades.json` (posts com `#site`), `docs/NOVIDADES.md`.
 - **Agenda, avisos, textos e vídeos editáveis** pelo admin vêm do Supabase
   (`assets/js/banco.js`, `conteudo.js`, `docs/SUPABASE.md`). Texto editável novo leva
